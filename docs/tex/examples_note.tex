@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=2em
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\Nat}{\ensuremath{\mathbb{N}}}
+\newcommand{\Zint}{\ensuremath{\mathbb{Z}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+{\LARGE\bfseries Number-theory problems and the Lean loop}\par
+{\large Worked examples from the evaluation pools}\hfill 21 October 2026\par
+\vspace{2pt}
+{\small Manas Ravulapalli \quad$\cdot$\quad sources: \file{docs/EXPERIMENTS.md}, \file{docs/tex/project_report.tex}}
+
+\vspace{4pt}
+This note takes six problems from the evaluation pools and shows, for each one, what the question asks, what a proof has to establish, and what the system would have to produce to count it as solved.
+The examples come from the 34-question DEV pool and the 82-question TEST pool of the 17 October review pack.
+The final panels are subsets: DEV has 8 theorems and TEST has 21.
+No new Lean, model or GPU run was made for this note. A proof is \emph{solved} below only if Lean accepted it in a recorded run.
+
+\textbf{What the note shows.} Our 0.5B arms close 3 of the 164 selection-set theorems, with two samples each.
+A proof-specialised 0.6B model (Kimina) proves 47 of the same set at eight attempts.
+On the final DEV panel every arm scores 0 of 8.
+The recorded failures are mostly malformed actions and invented lemma names, not wrong mathematics.
+
+\textbf{The final DEV panel.} The eight DEV theorems are: odd powers and factorials modulo 16; factorial product divisibility; no square completion for odd inputs; no mutually adjacent prime divisors; a larger prime does not divide a factorial; a factorial plus a residue is not a square; no solution with an even integer input; four cubes realise every residue modulo nine.
+All eight are divisibility, factorial, parity or Diophantine items.
+The panel contains no Chinese-remainder, primitive-root, totient or quadratic-residue theorem, although the syllabus behind the corpus has eight topics.
+Two of the six examples below are in this panel (Examples 1 and 5).
+
+\section{What the system does with one problem}
+
+\begin{center}
+\begin{tikzpicture}[
+  b/.style={draw=black!60,rounded corners=2pt,align=center,text width=3.1cm,minimum height=0.85cm,inner sep=4pt,font=\small},
+  a/.style={-{Latex[length=2mm]},line width=0.7pt}
+]
+\node[b] (s) at (0,0) {Lean state\\theorem, goals, last error};
+\node[b] (m) at (4.0,0) {Model action\\at most 4 tactics};
+\node[b] (v) at (8.0,0) {Lean verdict\\errors, remaining goals};
+\node[b] (r) at (12.0,0) {Reward\\1 only for a complete proof};
+\draw[a] (s) -- (m);
+\draw[a] (m) -- (v);
+\draw[a] (v) -- (r);
+\draw[a] (v.north) -- ++(0,0.55) -| node[pos=0.25,above,font=\footnotesize]{rejected: keep state, one repair} (s.north);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item \textbf{Admission.} The statement is checked at the pinned Lean and mathlib versions, and its reference proof is replayed.
+A theorem enters a panel only if the replay passes the target-absence and allowed-axiom checks.
+\item \textbf{Representation.} The theorem becomes a task with a header and an initial state.
+The state carries the theorem, the goals, the accepted actions, the last Lean message, the tactics that already failed, and the actions remaining.
+\item \textbf{Action.} The model writes one action: at most 4 tactics and at most 192 tokens.
+An attempt allows at most 6 actions.
+\item \textbf{Verdict.} Lean parses the action and applies it.
+Lean keeps the tactics before the first error.
+\item \textbf{Reward.} The attempt scores 1 only when a complete replay closes every goal, keeps the statement unchanged, and uses no forbidden axiom or shortcut.
+Otherwise the reward is 0, discounted by $\gamma = 0.95$ so that shorter proofs score higher.
+\end{enumerate}
+
+``Solved'' therefore means: at least one accepted attempt on that theorem.
+It does not mean the model found the reference proof, and it does not mean the model would find a proof again.
+
+\section{Six worked examples}
+
+\paragraph{Example 1: factorial divisibility (final DEV).}
+\textbf{Question.} For natural numbers $n$ and $k$ with $k \le n$, prove that $(n-k)!\,k!$ divides $n!$.
+The subtraction is natural subtraction, so it truncates at zero.
+
+\textbf{Why it is true.} The quotient $\frac{n!}{k!\,(n-k)!}$ is the binomial coefficient $\binom{n}{k}$, which counts subsets and is therefore a natural number.
+So $k!\,(n-k)!$ divides $n!$ by definition of divisibility.
+
+\textbf{Formal shape.}
+\begin{center}
+\code{theorem factorial\_dvd (n k : \Nat) (h : k $\le$ n) : (n - k)! * k! $\mid$ n!}
+\end{center}
+
+\textbf{What the model must produce.} A route through the binomial coefficient: rewrite the goal as the factorial identity behind $\binom{n}{k}$, or exhibit the cofactor.
+The hard part is not the mathematics but finding the mathlib name for that identity and keeping every natural-number subtraction in the form the lemma expects.
+This is the kind of problem where one wrong lemma name ends the attempt.
+
+\paragraph{Example 2: a gcd bound with a witness (DEV pool).}
+\textbf{Question.} Prove that every positive natural $n$ satisfies $\gcd(9n+4,\,5n+2) \le 2$, and that some $n$ attains equality.
+
+\textbf{Why it is true.} Any common divisor $d$ divides every integer combination, in particular
+\[
+5(9n+4) - 9(5n+2) = 45n + 20 - 45n - 18 = 2 .
+\]
+So $d \mid 2$ and therefore $\gcd \le 2$.
+At $n = 2$ the pair is $(22, 12)$, whose gcd is $2$, so the bound is attained.
+
+\textbf{Formal shape.} A conjunction: a universal inequality, then an existential with a witness and its equality proof.
+\begin{center}
+\code{$\forall$ n : \Nat, 0 < n $\to$ Nat.gcd (9*n+4) (5*n+2) $\le$ 2}\\
+\code{$\exists$ n : \Nat, 0 < n $\land$ Nat.gcd (9*n+4) (5*n+2) = 2}
+\end{center}
+
+\textbf{What the model must produce.} Two parts in one proof.
+The second part needs a concrete witness; the first needs the integer combination above.
+A model that only proves the inequality gets no credit: the conjunction is not finished.
+
+\paragraph{Example 3: cancellation in a congruence (TEST pool).}
+\textbf{Question.} For integers $a,b,m,x,y$, assume $ax \equiv b$ and $ay \equiv b$ modulo $m$, and $\gcd(a,m) = 1$.
+Prove $x \equiv y$ modulo $m$.
+
+\textbf{Why it is true.} Subtract the two congruences: $a(x-y) \equiv 0 \pmod m$.
+Because $a$ is coprime to $m$, it has an inverse modulo $m$, so $x - y \equiv 0$.
+The coprimality assumption is not decoration: with $a = 2$, $m = 4$, $x = 0$, $y = 2$, the conclusion fails.
+
+\textbf{Formal shape.}
+\begin{center}
+\code{theorem cancel (a b m x y : \Zint) (hm : 0 < m)}\\
+\code{  (h1 : a*x $\equiv$ b [ZMOD m]) (h2 : a*y $\equiv$ b [ZMOD m])}\\
+\code{  (h3 : Int.gcd a m = 1) : x $\equiv$ y [ZMOD m]}
+\end{center}
+
+\textbf{What the model must produce.} A proof that uses $h_3$.
+The tempting wrong move is to divide by $a$ in $\mathbb{Z}$, which is not a valid inference.
+The benchmark contains this problem precisely because the insufficient proof is short and looks right.
+
+\paragraph{Example 4: totient of a prime power (TEST pool).}
+\textbf{Question.} For a natural prime $p$ and a positive exponent $k$, prove $\varphi(p^k) = p^k - p^{k-1}$.
+
+\textbf{Why it is true.} $\varphi(p^k)$ counts the numbers from 1 to $p^k$ that are coprime to $p^k$, which means not divisible by $p$.
+There are $p^k$ numbers in the range and $p^{k-1}$ multiples of $p$, so the count is $p^k - p^{k-1}$.
+Equivalently, $p^{k-1}(p-1)$.
+
+\textbf{Formal shape.}
+\begin{center}
+\code{theorem totient\_prime\_pow (p k : \Nat) (hp : Nat.Prime p) (hk : 0 < k) :}\\
+\code{  Nat.totient (p \^{} k) = p \^{} k - p \^{} (k - 1)}
+\end{center}
+
+\textbf{What the model must produce.} Either the counting argument through the divisor structure of $p^k$, or an appeal to the existing totient lemmas.
+The subtraction is safe only because $k > 0$; dropping that hypothesis loses the proof.
+
+\paragraph{Example 5: a nonexistence statement (final DEV).}
+\textbf{Question.} For every pair of odd integers $x$ and $y$, prove that no integer $z$ satisfies $x^2 + y^2 + z^2 = x^2 y^2$.
+
+\textbf{Why it is true.} Work modulo 8.
+Every odd square is $1 \pmod 8$, so $x^2 y^2 \equiv 1$ and $x^2 + y^2 \equiv 2$.
+Every square is $0$, $1$ or $4 \pmod 8$, so the left side is $2$, $3$ or $6 \pmod 8$.
+No value in that set equals $1$, so no $z$ exists.
+
+\textbf{Formal shape.}
+\begin{center}
+\code{theorem no\_odd\_solution (x y : \Zint) (hx : Odd x) (hy : Odd y) :}\\
+\code{  $\neg$ $\exists$ z : \Zint, x\^{}2 + y\^{}2 + z\^{}2 = x\^{}2 * y\^{}2}
+\end{center}
+
+\textbf{What the model must produce.} A finite case analysis on $z$ modulo 8, or an appeal to a lemma about squares modulo 8.
+This is the pattern that a small model handles badly: the quantifier is negated, and the proof needs a decision over residues rather than a rewrite.
+
+\paragraph{Example 6: the trap (DEV pool).}
+\textbf{Question.} Let $n \ge 4$ and assume $i^2 > 0$ for every natural $i \le n$, and $\sum_{i=0}^{n} i^2 = 2n(n^2-n+2)$.
+Prove $n \mid n(5n-3)$ if and only if $n = 4$.
+
+\textbf{Why it is not real mathematics.} The assumption $i^2 > 0$ for every $i \le n$ is false at $i = 0$.
+Lean confirmed this contradiction in an isolated check.
+From a false premise anything follows, so the statement is proved by contradiction and teaches nothing about divisibility.
+
+\textbf{Why it matters.} Our reward is a Lean verdict, and Lean accepts a proof of a vacuous statement exactly as readily as a real one.
+An AI-only semantic review flagged this and six other premise problems; no human has confirmed the review, and a question without a flag has not necessarily been read by a human.
+This is the clearest example of why data admission and semantic review are separate from proof checking.
+
+\section{What actually happened on these problems}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{4.6cm}YP{3.0cm}@{}}
+\toprule
+Measurement & Result & Source \\
+\midrule
+B, S, R and C on fixed DEV (8 theorems, 4 attempts each) & 0 of 8 proved by every model & README status; \S 4.2 of the data handoff \\
+\code{RL\_filtered} on its 62 TRAIN theorems (pass@1, early to late half) & 0.446 to 0.583 & report, Table of 21 October \\
+R and C accepted TRAIN attempts (of 4,048) & R 164, C 255 & README status; EXP-027 \\
+Local witness pilot (Lean checks the witness only) & validation 0/8 to 6/8 & EXP-011 \\
+Fixed-mixture interactive run (accepted attempts, DEV) & 26/48 against the parent's 18/48 & EXP-019 \\
+Kimina-Prover-Distill-0.6B on the 164-theorem selection set (8 attempts) & 47 and 40 proved in two draws; 56 in either & EXP-028 \\
+Five arms on the same 164 theorems (2 samples, at most 6 actions) & 5 accepted actions; 3 theorems of 164 & EXP-028 lease-1 run records \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Three readings of this table are worth keeping apart.
+
+\textbf{The math is not the bottleneck.} A 0.6B model with proof-oriented training proves 47 of 164 theorems within 8 attempts.
+Our 0.5B model proves none of 8 DEV theorems, and its errors are largely unknown lemma names and malformed actions, not wrong mathematics.
+
+\textbf{The loop works where the reward is not rare.} The witness pilot moved validation accuracy from 0 to 6 of 8, and the fixed-mixture run raised accepted attempts from 18 to 26 of 48.
+Both are settings where the model could already succeed some of the time.
+
+\textbf{Solving a benchmark needs a benchmark that can be solved.} DEV sits at the measurement floor: every arm scores 0 of 8.
+A difference between models cannot be measured there, which is why the 164-theorem selection set exists.
+
+\subsection{What the model actually wrote}
+\label{sec:attempts}
+
+Five arms ran the same 164-theorem selection set in the same week: E0 (S), E5 (S with a second seed), E2 (S with search), E3 (S with premises) and E7 (R).
+Each theorem received two samples of up to six actions.
+Across 9,800 actions Lean accepted five, and those five belong to three theorems.
+Four of the five accepted actions end in \code{omega}; the fifth closes with \code{simpa} and then pads with \code{simp}.
+These theorems are not the six examples above: the selection set is drawn from the training corpus, while the six examples come from the DEV and TEST pools.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Arm & Actions & Accepted & Theorem that closed \\
+\midrule
+E0 (S) & 1,953 & 1 & decimal digits \\
+E5 (S, seed 2) & 1,968 & 0 & --- \\
+E2 (S, search) & 1,951 & 2 & divisible by 5 and 6 implies 30 \\
+E3 (S, premises) & 1,965 & 1 & divisible by 5 and 6 implies 30 \\
+E7 (R) & 1,963 & 1 & cube of a multiple \\
+\midrule
+Total & 9,800 & 5 & 3 distinct theorems \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The accepted actions, verbatim.}
+Subscripts are flattened to plain digits for typesetting.
+
+\begin{verbatim}
+-- E3_S_prem, "5 and 6 imply 30", sample 1, step 2
+-- two earlier rewrites had failed
+omega
+\end{verbatim}
+
+\begin{verbatim}
+-- E0_S, "digits 0 or 1, even", sample 0, step 2
+-- the two earlier steps were a format error and a malformed rw
+simp_all
+omega
+\end{verbatim}
+
+\begin{verbatim}
+-- E7_R_main, "cube of a multiple", sample 1, step 0
+simpa [Int.ModEq] using h2
+simp
+simp
+simp
+\end{verbatim}
+
+The third is worth reading twice.
+It finishes the goal with \code{simpa} and then writes three \code{simp} lines that have nothing left to do.
+The action limit is four tactics, so padding with \code{simp} passes the format check and still collects the reward.
+
+\paragraph{What failure looked like.}
+E0 attacked the cube theorem with a lemma that does not exist:
+
+\begin{verbatim}
+-- E0_S, "cube of a multiple", sample 0, step 0
+exact Int.modEqModCast h2
+ring_nf
+omega
+-- Lean: unknown constant 'Int.modEqModCast'
+\end{verbatim}
+
+It reused that name in three later actions, then produced a tactic name that also does not exist:
+
+\begin{verbatim}
+-- E2_S_search, same theorem, sample 0, step 5
+wavemode
+simp [Int.modEqModCast h2]
+-- Lean: unknown tactic
+\end{verbatim}
+
+R failed earlier, at the format check, on the first theorem of the set:
+
+\begin{verbatim}
+-- E7_R_main, first theorem, sample 0, step 0
+simp
+simp
+simp
+simp
+simp
+simp
+simp
+-- Lean: write at most 4 tactics per action.
+\end{verbatim}
+
+The digits theorem shows the same pattern over a longer trajectory.
+E0 closed its first sample at step 2 with \code{simp\_all} then \code{omega}.
+Its second sample spent all six actions on invented names, including \code{Nat.digits\_eq\_10\_here} and \code{rw [Natoid]}, and never closed.
+
+These are the \code{tactic} fields of the run records, not reconstructions.
+Each record also stores the exact Lean error, the token count and the Lean wall time.
+The records are the \code{rollouts.jsonl} files under \code{exp028\_lease1\_20261018\_v1/out/} on the run host, about 49\,MB in total, and they are not in Git.
+
+\paragraph{What this says about difficulty.}
+This selection set is not beyond a small model: Kimina solves 47 of 164.
+Our arms close 3, and their errors are mostly not mathematical.
+R writes format errors in 1,288 of its 1,963 actions, and the recurrent failure across arms is an invented identifier.
+In these runs the binding constraint is the interface between model and Lean, not the number theory.
+Whether DEV, where every arm scores 0 of 8, is genuinely harder than this set is a separate question, and these runs do not answer it.
+
+\needspace{14\baselineskip}
+\subsection{Which problems are easy}
+\label{sec:easy}
+
+``Easy'' here means easy for these five arms on this set, not easy in general.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lP{8.0cm}r@{}}
+\toprule
+Class & Definition & Theorems \\
+\midrule
+Solved & Lean accepted a complete proof in some arm & 3 \\
+Three deep & some action applied three or more tactics & 20 \\
+Two deep & the best action applied two tactics & 65 \\
+One deep & the best action applied one tactic & 74 \\
+Never moved & every action was malformed or rejected & 2 \\
+\midrule
+Total & & 164 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+141 of the 164 never get a third tactic to stick, and only 3 ever close.
+The opening move explains part of it: of 1,636 first actions, 539 fail the format check before Lean runs, 830 are rejected by Lean, and 2 close the theorem on the spot.
+
+\paragraph{What easy looks like.}
+The three that closed are the easy ones, and each has a one-line argument:
+\begin{itemize}
+\item If $s$ is divisible by 5 and by 6, then $s$ is divisible by 30, because $\gcd(5,6) = 1$. This is the smallest Chinese-remainder case.
+\item If every decimal digit of $n$ is 0 or 1 and $n$ is even, then $n$ ends in 0, because the last digit is 0 or 1 and parity excludes 1.
+\item If $a \equiv 0 \pmod d$ then $a^3 \equiv 0 \pmod{d^3}$, because $a = dk$ gives $a^3 = d^3 k^3$.
+\end{itemize}
+A student writes any of these in one line.
+The arms reached them with automation rather than with the argument, and one arm (E5, the second seed) closed nothing at all.
+
+\paragraph{Near misses.}
+Two theorems that the arms pushed three or four tactics deep still never closed:
+\begin{itemize}
+\item If $ab = 92565$ and $a$ and $b$ have the same decimal digits, then $a = 165$ and $b = 561$.
+\item If $p \ne 2$ is prime, $p \mid n$, and $n \ne 0$, then $\sum_{k=1}^{n} 2k \ne p$.
+\end{itemize}
+Both have a short argument behind them: the first is a finite search over digit permutations, the second is the identity $\sum_{k=1}^{n} 2k = n(n+1)$ plus the divisibility hypothesis.
+The arms found an opening move in each case and lost the thread.
+
+\paragraph{Never moved.}
+Two theorems never moved at all: all 120 of their actions combined were malformed or rejected.
+One is a parity statement about $(p-k)(p+k) = 12q$ with $q$ prime; the other is a contrived existence statement about the digit lengths of $5^{n^2}$ and $2^{n^2}$.
+A model that cannot name a valid lemma for either one learns nothing from the attempt, because no tactic ever runs.
+
+\paragraph{The six examples cannot be placed on this ladder.}
+They come from the DEV and TEST pools, where the runs record aggregate scores only: 0 of 8 on DEV, and no per-theorem action file.
+The ladder describes the 164-theorem selection set, not the examples of \S2.
+
+These labels measure the model, not the mathematics.
+Kimina proves 47 of the same 164, so a theorem this model never moves may be routine for a proof-trained 0.6B model.
+
+\section{The models behind these numbers}
+
+Every number above comes from a model we trained, except the Kimina comparison.
+This section says what each one is.
+
+\paragraph{The main lineage.}
+All five start from \code{Qwen/Qwen2.5-0.5B-Instruct} at revision \code{7ae5576}.
+B is the base, unchanged.
+S is B after supervised fine-tuning on 1,880 examples from 506 TRAIN theorems.
+R and C are S after the same REINFORCE budget, 4,048 attempts over those 506 theorems, in shuffled and prerequisite-first order.
+RL\_filtered is S after REINFORCE on the 62 theorems whose pass rate fell in $(0, 0.75]$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}l l P{4.6cm} r r@{}}
+\toprule
+Model & Built from & Training & DEV & 164 set \\
+\midrule
+B & Qwen 0.5B & none & 0/8 & not run \\
+S & B & SFT, 1,880 examples & 0/8 & 1 \\
+R & S & REINFORCE, 4,048 attempts & 0/8 & 1 \\
+C & S & REINFORCE, prerequisite-first & 0/8 & not run \\
+RL\_filtered & S & REINFORCE, 62 theorems & not run & 2 \\
+Kimina & external & 0.6B, proof-trained & not run & 47 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+DEV is 8 theorems at 4 attempts; the 164 set is 2 samples of up to 6 actions.
+Kimina's 47 uses 8 attempts, so its row is not an equal-budget comparison.
+
+\paragraph{The earlier rounds.}
+Ten rounds came before this lineage.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\small
+\item \textbf{EXP-002.} Base model with a GSM8K LoRA. No accuracy gain.
+\item \textbf{EXP-004--006.} Whole-proof GRPO, prerequisite GRPO, assisted completion. No accepted held-out proof; EXP-005 skipped for zero accepted attempts.
+\item \textbf{EXP-007--009.} Reward-model pretraining (RLP), FP32 rerun, primitive curriculum. No gain; held-out accuracy fell in EXP-009.
+\item \textbf{EXP-011.} Witness GRPO with a Lean-checked reward. Witnesses rise from 0/8 to 6/8; the prose around them stays wrong.
+\item \textbf{EXP-013.} Controlled RLP, shuffled against ordered. Both 0/18 complete; core score 1.056 against 0.500, $p = 0.18$.
+\item \textbf{EXP-014.} Lean SFT on mathlib proofs. 2/43 validation; 0/17 number theory.
+\item \textbf{EXP-019.} Tactic-level REINFORCE. 26/48 accepted attempts against the parent's 18/48, one seed.
+\item \textbf{EXP-020.} Alternating SFT with GRPO and RLP. 6/392 GRPO, 15/392 RLP, 13/392 shared SFT.
+\item \textbf{EXP-021.} Verified distillation before Lean RL. No accepted proof in any arm.
+\item \textbf{EXP-023.} Broader number theory, ordered against shuffled. 0/64 broader DEV; retention 24/48 parent, 20/48 ordered, 21/48 shuffled.
+\end{itemize}
+
+\paragraph{What the sequence shows.}
+Two effects are consistent across runs, and neither is a held-out complete-proof rate.
+Supervision moved the model from no accepted proof to a few: B never produced one in its recorded panels (0 of 63 and 0 of 273), while S produces accepted actions at a low rate.
+RL moved TRAIN acceptance: R accepts 164 of 4,048 attempts, C 255, and the filtered arm lifts its 62 tasks from 0.31 to 0.60.
+The clearest held-out gain is EXP-019's accepted attempts, 26/48 against 18/48, and it is one seed with no complete-proof endpoint.
+Search, lemma retrieval and the second SFT seed did not move the 164 set either.
+The five questions at the end follow from that gap.
+
+\section{Limits of this note}
+
+It does not report a new proof, a new Lean verdict, or a new model score.
+The formal shapes above are paraphrases: variable names are simplified and some hypotheses are folded into prose.
+The exact headers, initial states and reference proofs live in the frozen releases, and the evaluation panels quoted here are subsets of the 34 and 82 question pools.
+The main run is a single run per arm with one seed; the selection-set comparison adds a second seed for S (E5).
+
+\textbf{Provenance of the review.}
+The annotations of the 506 TRAIN theorems name their reviewer as \code{Codex AI source reader}; the same manifest records 536 roots read and 0 human-reviewed.
+The seven contradiction flags and the intent and overlap findings in the evaluation pack name no reviewer identity.
+Both sets of findings are frozen and hashed (\file{semantic_annotations.jsonl}, \file{review_findings.jsonl}), but no prompt, model version, sampling setting or raw output is archived, and the flag list used by \file{annotate_evaluation.py} is a hand transcription of the review agent's report.
+The review is therefore documented as an output and, for the curriculum annotations only, as an agent identity; it is not documented as a reproducible trace.
+
+\section{Five questions the examples raise}
+
+\begin{enumerate}
+\item \textbf{What stops a vacuous theorem from entering a panel?}
+Example 6 is provable from a false premise, so a correct Lean verdict says nothing about number theory.
+What admission rule, and whose signature, should a theorem need before it can be counted?
+\item \textbf{How large must DEV be to separate the arms?}
+Every arm scores 0 of 8, so DEV cannot rank them.
+Would a larger DEV, an easier DEV, or a pass@$k$ endpoint on TRAIN have been the better use of the budget?
+\item \textbf{Is the action limit measuring proof skill or serialization?}
+Only 314 of 516 reference proofs fit the current limits, and 416 fit after relaxing them.
+If the model must compress a known proof into 192-token chunks, which failure are we recording?
+\item \textbf{Why does a 0.6B proof-trained model prove 47 of 164 while our arms close 3?}
+The gap could come from scale, from proof-oriented pretraining, or from our reward and action design.
+Which comparison would separate those three?
+\item \textbf{How many items admit a short, plausible, wrong proof?}
+Example 3 fails if the model divides by $a$ without using coprimality.
+The checker audit found 27 of 87 attack attempts accepted before the fix, so the question is not only whether a proof passes, but why it passes.
+\end{enumerate}
+
+{\small\textbf{Sources.}
+\file{docs/EXPERIMENTS.md} (experiment register and data handoff);
+\file{docs/tex/project_report.tex} (MDP, data, 18--21 October results);
+\file{README.md} (status table).
+Pinned versions: Lean \file{v4.10.0-rc1}, mathlib \file{29dcec074de168ac2bf835a77ef68bbe069194c5}.}
+\end{document}

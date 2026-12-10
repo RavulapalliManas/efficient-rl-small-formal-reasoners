@@ -149,6 +149,7 @@ def run_screen(env, trace):
     except LEAN_ERRORS as exc:
         say(f'Screen failed: the statement does not compile with sorry or Lean did not start.\n{block(exc)}')
         return dict(compiles=False, trivial=None, solved_by=[], error=str(exc), errors=1)
+    goals = list(env.goals)  # How Lean reads the statement, for example with inserted coercions.
     solved, errors = [], 0
     for tactic in SCREEN:
         shown = tactic.replace('\n', '; ')
@@ -162,7 +163,7 @@ def run_screen(env, trace):
         if result['accepted']:
             solved.append(tactic)
     say(f"Screen: compiles with sorry; {'trivial, closed by ' + str(solved) if solved else 'not closed by any fixed tactic'}")
-    return dict(compiles=True, trivial=bool(solved), solved_by=solved, errors=errors)
+    return dict(compiles=True, trivial=bool(solved), solved_by=solved, errors=errors, goals=goals)
 
 
 def run_attempt(env, policy, sample, args, trace, problem_name):

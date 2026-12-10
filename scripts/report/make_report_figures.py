@@ -6,6 +6,8 @@ No model, Lean call, or remote file is read. Peak memory is a few MB.
 Run from the repository root:
     uv run --with matplotlib python scripts/report/make_report_figures.py
 Outputs: docs/tex/figures/*.pdf (vector, editable text).
+Class figures by MDP version (PDF and PNG, docs/tex/figures/fig_mdp_*), and nothing else:
+    uv run --with matplotlib python scripts/report/make_report_figures.py --mdp
 """
 
 from math import sqrt
@@ -55,9 +57,11 @@ def label(ax, s):
     ax.text(-0.18, 1.06, s, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom")
 
 
-def save(fig, name):
+def save(fig, name, png=False):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    if png:
+        fig.savefig(OUT / f"{name}.png", bbox_inches="tight", dpi=200)
     plt.close(fig)
 
 
@@ -543,7 +547,445 @@ def fig_oct20_why():
     save(fig, "oct20_why")
 
 
+# ---------------------------------------------------------------------------
+# Class figures: attempts and accepted proofs for each MDP version, in time order.
+# Slide size (16:9) and larger type. Sources, keyed in the comments:
+#   G3 = `git show 8fc8423:docs/results/03_grpo_proof_pilots.md`
+#   LD = artifacts/notes/2026-10-08_lean_direction_review.md, "Exp 3 failure breakdown"
+#   L0 = artifacts/notes/2026-10-09_phase0_ledger.md, "train200_v3 done" and "Failure taxonomy"
+#   E  = docs/EXPERIMENTS.md (entry named in each comment)
+#   O  = .private/ops/report_recount_20261019_v1/out/
+# Version 2 never ran and version 2.1 ran no training, so neither has a bar.
+# The 13 October final EXP-023 run used environment v2.2 (E, "Environment and learner: environment v2.2").
+# ---------------------------------------------------------------------------
+VERSION_COLOURS = {"A": "#C8742A", "v1": "#14A08A", "v2.2": "#2F6FC4"}  # validated: dataviz validate_palette.js
+VERSION_NAMES = {"A": "Version A\nwrite the whole proof at once",
+                 "v1": "Version 1\none step at a time;\na Lean error ends the attempt",
+                 "v2.2": "Version 2.2\nup to 4 steps at a time;\na Lean error can be retried"}
+PROJECT = ("A small language model (Qwen 0.5B) learns to write Lean proofs of number-theory theorems. "
+           "Lean checks each proof. Reward = 1 if Lean accepts the whole proof, otherwise 0.")
+SLIDE = {"font.size": 11, "axes.titlesize": 12, "axes.labelsize": 11, "xtick.labelsize": 10,
+         "ytick.labelsize": 10, "legend.fontsize": 10}
+PCT = mpl.ticker.PercentFormatter(decimals=0)
+
+
+def header(fig, title):
+    """Figure title plus the one-line project description, for slides."""
+    fig.suptitle(title, x=0.01, y=1.0, ha="left", fontsize=14, fontweight="bold")
+    fig.text(0.01, 0.955, PROJECT, ha="left", va="top", fontsize=10, color="#555555")
+    fig.text(0.01, 0.925, "Every count is a Lean verdict from our run records. The source of each number is "
+             "cited in scripts/report/make_report_figures.py.", ha="left", va="top", fontsize=9,
+             color="#777777", style="italic")
+
+
+def fig_mdp_signal():
+    """Training acceptance and mixed groups for every MDP version, in run order."""
+    # (version, x label, accepted, attempts, mixed groups, groups or a note)
+    runs = (
+        # G3, Experiment 4 pilot: "128 training rollouts ... No sampled group contains both" (per arm, G = 4).
+        ("A", "3 Oct\nmodel with no\nLean practice", 0, 128, 0, 32),
+        # G3, Experiment 5: "The combined record counts 256 sampled proofs. None is accepted." No optimizer arm ran.
+        ("A", "4 Oct\nsame model,\neasier theorems", 0, 256, None, "not trained:\nno proof to\nlearn from"),
+        # L0: "sftfinal: 0/200 solved, 0/1,600 accepted"; "0 mixed groups of 200" (G = 8).
+        ("A", "10 Oct\nafter practice on\nexample proofs", 0, 1600, 0, 200),
+        # E, Decision log 2026-10-11, LeanDojo calibration table: seeds 20261014 and 20261015,
+        # 8/204 + 2/204 accepted, 5/51 + 2/51 mixed (G = 4).
+        ("v1", "11 Oct\nafter practice,\nnow step by step", 8 + 2, 204 + 204, 5 + 2, 51 + 51),
+        # E, "Expanded number-theory preparation, 12 October 2026": whole-theorem stage, ordered arm, 155/528.
+        # This run added one repair and an error penalty to v1. Mixed groups for this stage are not recorded.
+        ("v1", "12 Oct\none retry allowed\nafter an error", 155, 528, None, "not\nrecorded"),
+        # O/p9_exp023.json arms.A.run_json_counts (668/1,136); E, "EXP-023 saved-question recount
+        # outcome": "Training has 142 groups per arm. Mixed-success groups: A 91" (G = 8).
+        ("v2.2", "13 Oct\ntheorems ordered\neasy to hard", 668, 1136, 91, 142),
+        # O/p6_signal.json A.R.total and A.C.total (G = 4).
+        ("v2.2", "18-19 Oct\nharder theorems,\nrandom order", 164, 4048, 81, 1012),
+        ("v2.2", "19 Oct\nharder theorems,\neasy to hard", 255, 4048, 103, 1012),
+    )
+    spans = {"A": (0, 2), "v1": (3, 4), "v2.2": (5, 7)}
+    with plt.rc_context(SLIDE):
+        fig, (a, b) = plt.subplots(2, 1, figsize=(12.5, 8.8), sharex=True,
+                                   gridspec_kw={"hspace": 0.3, "top": 0.78, "bottom": 0.15})
+        header(fig, "In the whole-proof runs shown, no training attempt was correct. The step-by-step runs had correct ones")
+        for i, (v, _, k, n, m, g) in enumerate(runs):
+            colour = VERSION_COLOURS[v]
+            a.bar(i, 100 * k / n, color=colour, width=0.62)
+            a.text(i, 100 * k / n + 1.5, f"{k:,} of {n:,}", ha="center", va="bottom", fontsize=10)
+            if m is None:
+                b.text(i, 2, g, ha="center", va="bottom", fontsize=9.5, color="#606060", style="italic")
+            else:
+                b.bar(i, 100 * m / g, color=colour, width=0.62)
+                b.text(i, 100 * m / g + 1.5, f"{m} of {g:,}", ha="center", va="bottom", fontsize=10)
+        for ax in (a, b):
+            for v, (lo, hi) in spans.items():
+                ax.axvspan(lo - 0.5, hi + 0.5, color=VERSION_COLOURS[v], alpha=0.08, lw=0)
+            ax.yaxis.set_major_formatter(PCT)
+        for v, (lo, hi) in spans.items():
+            a.text((lo + hi) / 2, 73, VERSION_NAMES[v], ha="center", va="bottom", fontsize=10.5,
+                   color=VERSION_COLOURS[v], fontweight="bold")
+        a.set_ylim(0, 72)
+        a.set_ylabel("Proofs Lean accepted\n(% of attempts)")
+        a.set_title("During training, how often was the model's proof correct?", loc="left", pad=62)
+        b.set_ylim(0, 80)
+        b.set_ylabel("Groups the model\ncan learn from (%)")
+        b.set_title("How often did a group (4 or 8 attempts at one theorem) contain both a correct "
+                    "and a wrong proof?\nOnly those groups change the model.", loc="left")
+        b.set_xticks(range(len(runs)), [r[1] for r in runs], fontsize=9.5)
+        fig.text(0.01, 0.005, "Each bar is one training run, in date order. The label under it says what that run "
+                 "changed. The number above it counts correct proofs (top) or useful groups (bottom).",
+                 ha="left", va="bottom", fontsize=9.5, color="#555555")
+        save(fig, "fig_mdp_signal", png=True)
+
+
+def fig_mdp_heldout():
+    """Held-out result of each version: theorems proved and attempts accepted, before and after RL."""
+    # (version, row label, theorems x attempts, (t0, t1, T0, T1) theorems proved, (a0, a1, N0, N1) attempts accepted)
+    rows = (
+        # G3, Experiment 4 validation table: "| Unchanged policy | 0 / 8 | 0 / 32 |", same after random-order GRPO.
+        ("A", "3 Oct, untrained model", "8 theorems × 4 attempts", (0, 0, 8, 8), (0, 0, 32, 32)),
+        # E, "EXP-020 validation recount, 11 October 2026": primary statements solved 13/392 and 6/392.
+        # Attempts: cpu-angad formal_rl/interleaved_eval_20261010_v4/presentation_recount.json,
+        # arms.{common_sft,grpo_3}.primary.categories.accepted = 44 and 21 of 392 x 8 = 3,136.
+        ("A", "11 Oct, after practice on example proofs", "392 theorems × 8 attempts",
+         (13, 6, 392, 392), (44, 21, 3136, 3136)),
+        # E, Decision log 2026-10-11 (EXP-021 recount): "64 attempts across 32 statements and no accepted proof".
+        ("A", "11 Oct, after training on its own correct proofs", "32 theorems × 2 attempts",
+         (0, 0, 32, 32), (0, 0, 64, 64)),
+        # E, "Fixed-mixture midterm completion": attempts 18/48 and 26/48; theorem coverage per seed
+        # parent 2/3 and 3/3, RL 3/3 and 3/3, so 3 of 3 theorems are proved before and after.
+        ("v1", "12 Oct, step by step", "3 theorems × 8 attempts × 2 seeds", (3, 3, 3, 3), (18, 26, 48, 48)),
+        # E, "Expanded number-theory preparation, 12 October 2026": "Parent acceptance is 5 attempts on 3 roots;
+        # ordered acceptance is 1 attempt on 1 root", 784 attempts on 392 roots.
+        ("v1", "12 Oct, step by step, one retry", "392 theorems × 2 attempts", (3, 1, 392, 392), (5, 1, 784, 784)),
+        # E, "EXP-023 saved-question recount outcome": W 258/1,136 and 59/142; A 283/1,136 and 53/142.
+        ("v2.2", "13 Oct, theorems of unseen types", "142 theorems × 8 attempts",
+         (59, 53, 142, 142), (258, 283, 1136, 1136)),
+        # O/p6_signal.json B.runs.E0_S and E7_R_main: 1 of 163 recorded theorems, 1/326; 1 of 164, 1/328.
+        ("v2.2", "18-19 Oct, harder theorems", "164 theorems × 2 attempts", (1, 1, 163, 164), (1, 1, 326, 328)),
+        # O/p6_signal.json B.runs.dev_S and dev_R: 0 of 8 theorems, 0/32 attempts each.
+        ("v2.2", "18 Oct, test theorems", "8 theorems × 4 attempts", (0, 0, 8, 8), (0, 0, 32, 32)),
+    )
+    names = {"A": "Version A", "v1": "Version 1", "v2.2": "Version 2.2"}
+
+    def frac(k, n):
+        return f"{k:,} of {n:,}"
+
+    def dumbbell(ax, y, colour, k0, k1, n0, n1):
+        x0, x1 = 100 * k0 / n0, 100 * k1 / n1
+        ax.plot([x0, x1], [y, y], color=colour, lw=2, alpha=0.5)
+        ax.plot(x0, y, "o", ms=8, mfc="white", mec=colour, mew=2)
+        ax.plot(x1, y, "o", ms=8, color=colour)
+        text = f"{frac(k0, n0)}  →  {frac(k1, n1)}" if n0 != n1 else f"{k0:,} → {k1:,} of {n1:,}"
+        if max(x0, x1) > 60:
+            ax.text(min(x0, x1) - 3, y, text, ha="right", va="center", fontsize=10)
+        else:
+            ax.text(max(x0, x1) + 3, y, text, va="center", fontsize=10)
+
+    with plt.rc_context(SLIDE):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(14, 7.6), sharey=True,
+                                   gridspec_kw={"top": 0.80, "bottom": 0.14, "wspace": 0.12, "left": 0.24})
+        header(fig, "On test theorems, RL never raised the number of theorems proved")
+        ys = list(range(len(rows) + 1, 1, -1))
+        for y, (v, run, size, th, at) in zip(ys, rows):
+            colour = VERSION_COLOURS[v]
+            dumbbell(a, y, colour, th[0], th[1], th[2], th[3])
+            dumbbell(b, y, colour, at[0], at[1], at[2], at[3])
+            a.text(-4, y + 0.12, f"{names[v]}: {run}", ha="right", va="center", fontsize=10, color=colour)
+            a.text(-4, y - 0.22, size, ha="right", va="center", fontsize=9, color="#666666")
+        # O/p1g.json lease3: Kimina-Prover-Distill-0.6B, whole proof, 47 of 164 theorems, 86 of 1,312 attempts.
+        for ax, k, n in ((a, 47, 164), (b, 86, 1312)):
+            ax.plot(100 * k / n, 1, "D", ms=8, color="#555555")
+            ax.text(100 * k / n + 3, 1, frac(k, n), va="center", fontsize=10, color="#555555")
+            ax.axhline(1.5, color=LIGHT, lw=0.8)
+            ax.set_xlim(-2, 105)
+            ax.xaxis.set_major_formatter(PCT)
+            ax.spines["left"].set_visible(False)
+            ax.tick_params(axis="y", length=0)
+        a.text(-4, 1.12, "Comparison: Kimina 0.6B, a model built for proofs", ha="right", va="center",
+               fontsize=10, color="#555555")
+        a.text(-4, 0.78, "164 theorems × 8 attempts", ha="right", va="center", fontsize=9, color="#666666")
+        a.set_yticks([])
+        a.set_ylim(0.4, len(rows) + 1.6)
+        a.set_title("New theorems proved\n(at least one attempt accepted)", loc="left")
+        b.set_title("Attempts accepted\n(every attempt counts)", loc="left")
+        a.set_xlabel("Share of theorems")
+        b.set_xlabel("Share of attempts")
+        b.plot([], [], "o", ms=8, mfc="white", mec="#555555", mew=2, ls="", label="before RL training")
+        b.plot([], [], "o", ms=8, color="#555555", ls="", label="after RL training")
+        b.legend(loc="lower right")
+        fig.text(0.01, 0.01, "Accepted attempts can rise while theorems proved stays flat or falls: the model then "
+                 "proves the same theorems more often. On 12 Oct (3 theorems) and 13 Oct, attempts rose; "
+                 "theorems did not.", ha="left", va="bottom", fontsize=9.5, color="#555555")
+        save(fig, "fig_mdp_heldout", png=True)
+
+
+def hbars(ax, cats, series, title, total_label):
+    """Horizontal bars, one group per category, one bar per series; labels give the counts."""
+    h = 0.8 / len(series)
+    for j, (name, counts, n, colour, fill) in enumerate(series):
+        for i, k in enumerate(counts):
+            y = len(cats) - 1 - i + (len(series) - 1 - 2 * j) * h / 2
+            ax.barh(y, 100 * k / n, height=h * 0.9, color=colour if fill else "white",
+                    edgecolor=colour, lw=1.2)
+            ax.text(100 * k / n + 1, y, f"{k:,}", va="center", fontsize=9.5)
+    ax.set_yticks(range(len(cats) - 1, -1, -1), cats)
+    ax.set_title(title, loc="left")
+    ax.set_xlabel(total_label)
+    ax.xaxis.set_major_formatter(PCT)
+    if len(series) > 1:
+        ax.legend([plt.Rectangle((0, 0), 1, 1, fc=c if f else "white", ec=c) for _, _, _, c, f in series],
+                  [s[0] for s in series], loc="lower right")
+
+
+def fig_mdp_failures():
+    """Where attempts fail, for each version: the failure that motivated the next change."""
+    ca, c1, c2 = VERSION_COLOURS["A"], VERSION_COLOURS["v1"], VERSION_COLOURS["v2.2"]
+    with plt.rc_context(SLIDE):
+        fig, axs = plt.subplots(2, 2, figsize=(13.5, 8.6),
+                                gridspec_kw={"hspace": 0.6, "wspace": 0.85, "top": 0.84})
+        header(fig, "Why each version failed, and what the next version changed")
+        # (a) LD: 63 attempts of the unchanged model: 57 parse/structure, 3 empty, 3 sorry, 0 reach the mathematics.
+        cats = ("Lean could not read it", "Empty proof", "Skipped the proof\n(sorry)", "Lean checked the math")
+        counts = (57, 3, 3, 0)
+        assert sum(counts) == 63
+        hbars(axs[0, 0], cats, (("untrained model", counts, 63, ca, True),),
+              "(a) Version A, untrained model:\nmost proofs are not valid Lean", "Share of 63 attempts")
+        axs[0, 0].set_xlim(0, 105)
+        # (b) L0, "Failure taxonomy, sftfinal on train200_v3": first error of 1,600 attempts.
+        cats = ("Used a lemma that\ndoes not exist", "A rewrite step failed", "Proof too long\n(256-token limit)",
+                "Lean could not read it", "Other")
+        named = (582, 329, 253, 180)
+        counts = named + (1600 - sum(named),)
+        hbars(axs[0, 1], cats, (("after supervised training", counts, 1600, ca, True),),
+              "(b) Version A, after supervised training: mostly\nvalid Lean, but invented lemmas. 0 of 1,600 correct",
+              "Share of 1,600 attempts (first error)")
+        axs[0, 1].set_xlim(0, 50)
+        # (c) E, "Expanded number-theory preparation, 12 October 2026": terminal categories of
+        # 784 validation attempts, parent/ordered.
+        cats = ("Lean could not read it", "Unknown name", "Wrong type", "Proof step failed",
+                "Lean's error message\nwas lost", "Went in a circle\n(same state again)")
+        parent = (186, 136, 126, 227, 63, 6)
+        ordered = (127, 80, 77, 214, 210, 46)
+        hbars(axs[1, 0], cats, (("before RL", parent, 784, c1, False), ("after RL", ordered, 784, c1, True)),
+              "(c) Version 1: fewer syntax errors, but more lost\nmessages and loops. Proofs: 5 → 1 of 784",
+              "Share of 784 test attempts")
+        axs[1, 0].set_xlim(0, 50)
+        # (d) O/p5_errors.json runs.E0_S.status and runs.E7_R_main.status: every model action
+        # on the selection set. "Step kept" = partial + changed; "other" = no_progress + forbidden_construct.
+        cats = ("Broke the answer format\n(more than 4 steps at once)", "Lean rejected the step",
+                "Step worked,\nproof not finished", "Other", "Proof accepted")
+        s_counts = (373, 1411, 123 + 32, 12 + 1, 1)
+        r_counts = (1288, 468, 191 + 13, 2 + 0, 1)
+        assert sum(s_counts) == 1953 and sum(r_counts) == 1963
+        hbars(axs[1, 1], cats, (("before RL", s_counts, 1953, c2, False), ("after RL", r_counts, 1963, c2, True)),
+              "(d) Version 2.2: after RL, the model broke the\nformat more often. Proofs: 1 → 1",
+              "Share of about 1,960 model steps")
+        axs[1, 1].set_xlim(0, 90)
+        save(fig, "fig_mdp_failures", png=True)
+
+
+def fig_mdp_pmix_measured():
+    """Measured mixed-group share against Equation pmix, one point per training run."""
+    # (label, version, accepted, attempts, mixed, groups, G); sources as in fig_mdp_signal.
+    pts = (
+        ("3 Oct", "A", 0, 128, 0, 32, 4),
+        ("10 Oct", "A", 0, 1600, 0, 200, 8),
+        ("11 Oct", "v1", 10, 408, 7, 102, 4),
+        ("18-19 Oct, random order", "v2.2", 164, 4048, 81, 1012, 4),
+        ("19 Oct, curriculum", "v2.2", 255, 4048, 103, 1012, 4),
+        # O/p6_signal.json A.RL_filtered.total: 62 TRAIN theorems chosen by pass rate.
+        ("19 Oct, only theorems it\nsometimes proves", "v2.2", 2082, 4048, 207, 1012, 4),
+        ("13 Oct, easy-to-hard course", "v2.2", 668, 1136, 91, 142, 8),
+    )
+    with plt.rc_context(SLIDE):
+        fig, ax = plt.subplots(figsize=(10.5, 6.8), gridspec_kw={"top": 0.87, "bottom": 0.2})
+        header(fig, "The model learns only when some attempts pass and some fail")
+        ps = [i / 1000 for i in range(1001)]
+        for g, ls in ((4, "-"), (8, "--")):
+            ax.plot([100 * p for p in ps], [100 * (1 - p**g - (1 - p) ** g) for p in ps], color="#888888",
+                    lw=1.4, ls=ls, label=f"expected with {g} attempts per theorem,\nif all theorems were equally hard")
+        # Label positions in percent; the four runs near the origin get leader lines.
+        where = {"3 Oct": None, "10 Oct": (13, 0), "11 Oct": (13, 7), "18-19 Oct, random order": (13, 14),
+                 "19 Oct, curriculum": (13, 21), "19 Oct, only theorems it\nsometimes proves": (53, 13),
+                 "13 Oct, easy-to-hard course": (61, 66)}
+        names = {"A": "Version A", "v1": "Version 1", "v2.2": "Version 2.2"}
+        for name, v, k, n, m, g, _ in pts:
+            x, y = 100 * k / n, 100 * m / g
+            ax.plot(x, y, "o", ms=9, color=VERSION_COLOURS[v])
+            if where[name] is None:
+                continue
+            text = "Version A, 3 and 10 Oct: no correct proof, nothing to learn" if name == "10 Oct" \
+                else f"{names[v]}, {name}"
+            ax.annotate(text, (x, y), xytext=where[name], fontsize=9.5, va="center", color=VERSION_COLOURS[v],
+                        arrowprops={"arrowstyle": "-", "color": VERSION_COLOURS[v], "lw": 0.6} if x < 10 else None)
+        ax.set_xlim(-2, 100)
+        ax.set_ylim(-3, 102)
+        ax.xaxis.set_major_formatter(PCT)
+        ax.yaxis.set_major_formatter(PCT)
+        ax.set_xlabel("Training attempts that Lean accepted")
+        ax.set_ylabel("Groups the model can learn from")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
+        save(fig, "fig_mdp_pmix_measured", png=True)
+
+
+# Simple class figures: one message each, large type. Same sources as the detailed figures above.
+BIG = {"font.size": 15, "axes.titlesize": 17, "axes.labelsize": 15, "xtick.labelsize": 14,
+       "ytick.labelsize": 14, "legend.fontsize": 14}
+
+
+def big_header(fig, title, sub=None):
+    fig.suptitle(title, x=0.02, y=0.98, ha="left", fontsize=21, fontweight="bold")
+    if sub:
+        fig.text(0.02, 0.905, sub, ha="left", va="top", fontsize=14, color="#555555")
+
+
+def fig_mdp_simple_story():
+    """One column per version: what the model does, one number, the problem, the next change."""
+    cols = (
+        # Number: L0 "sftfinal: 0/200 solved, 0/1,600 accepted". 13 -> 6 of 392: E, "EXP-020 validation recount".
+        ("A", "Version A", "Write the whole proof.\nLean checks it once.",
+         "0 of 1,600", "attempts correct\n(200 practice theorems)",
+         "Reward almost always 0.\nWhen RL did run, test theorems\nproved fell from 13 to 6 of 392.",
+         "Next: let Lean check\none step at a time"),
+        # Number: E, Decision log 2026-10-11, LeanDojo calibration, 8/204 + 2/204.
+        # Problem: E, "Expanded number-theory preparation, 12 October 2026", opaque internal error 63/210 of 784.
+        ("v1", "Version 1", "Write one step.\nLean checks each step.",
+         "10 of 408", "attempts correct\n(51 practice theorems)",
+         "Enough correct attempts to learn.\nBut one error ends the attempt,\nand Lean's message is often lost.",
+         "Next: show the error,\nallow a retry"),
+        # Number: O/p6_signal.json B.runs.E0_S and E7_R_main, 1 of 163 and 1 of 164 theorems.
+        # Problem: O/p5_errors.json format_error 373 (S) and 1,288 (R).
+        ("v2.2", "Version 2.2", "Write up to 4 steps.\nAn error can be retried.",
+         "1 → 1 of 164", "new theorems proved\nbefore → after RL",
+         "RL did not add new theorems.\nBroken-format steps rose\nfrom 373 to 1,288 (of ~1,960).",
+         "Open question:\nwhat would help?"),
+    )
+    with plt.rc_context(BIG):
+        fig = plt.figure(figsize=(13.33, 7.5))
+        big_header(fig, "Three ways to set up the problem, and why each one failed",
+                   "A small model (Qwen 0.5B) writes Lean proofs. Lean checks them. Reward = 1 for a correct proof, else 0.")
+        for i, (v, name, how, number, unit, problem, nxt) in enumerate(cols):
+            c = VERSION_COLOURS[v]
+            x = 0.04 + i * 0.325
+            ax = fig.add_axes([x, 0.06, 0.27, 0.78])
+            ax.axis("off")
+            ax.add_patch(mpl.patches.FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0.0,rounding_size=0.04",
+                                                    fc=c, alpha=0.08, ec="none", transform=ax.transAxes))
+            ax.text(0.5, 0.94, name, ha="center", va="top", fontsize=20, fontweight="bold", color=c)
+            ax.text(0.5, 0.84, how, ha="center", va="top", fontsize=14)
+            ax.text(0.5, 0.64, number, ha="center", va="center", fontsize=32, fontweight="bold", color=c)
+            ax.text(0.5, 0.53, unit, ha="center", va="top", fontsize=13, color="#555555")
+            ax.text(0.5, 0.40, problem, ha="center", va="top", fontsize=13.5)
+            ax.text(0.5, 0.10, nxt, ha="center", va="center", fontsize=13.5, fontstyle="italic", color=c)
+            if i < 2:
+                fig.patches.append(mpl.patches.FancyArrowPatch((x + 0.275, 0.45), (x + 0.32, 0.45),
+                                   transform=fig.transFigure, arrowstyle="-|>", mutation_scale=25,
+                                   color="#888888", lw=2))
+        save(fig, "fig_mdp_simple_story", png=True)
+
+
+def fig_mdp_simple_version_a():
+    """Version A after practice on example proofs: why the 1,600 attempts failed."""
+    # L0, "Failure taxonomy, sftfinal on train200_v3": first error of 1,600 attempts; 0 accepted.
+    rows = (("Used a lemma that does not exist", 582), ("A rewrite step failed", 329),
+            ("Proof too long", 253), ("Lean could not read it", 180), ("Other errors", 256),
+            ("Correct proof", 0))
+    assert sum(k for _, k in rows) == 1600
+    c = VERSION_COLOURS["A"]
+    with plt.rc_context(BIG):
+        fig, ax = plt.subplots(figsize=(13.33, 7.5), gridspec_kw={"top": 0.8, "left": 0.3, "right": 0.95})
+        big_header(fig, "Version A: 0 of 1,600 whole proofs were correct",
+                   "The model wrote 8 proofs for each of 200 theorems. Every one failed, so RL had nothing to learn from.")
+        for i, (name, k) in enumerate(rows):
+            y = len(rows) - 1 - i
+            ax.barh(y, k, color=c if k else "white", edgecolor=c, height=0.65)
+            ax.text(k + 12, y, f"{k:,}", va="center", fontsize=15, fontweight="bold" if not k else None)
+        ax.set_yticks(range(len(rows) - 1, -1, -1), [r[0] for r in rows])
+        ax.set_xlim(0, 680)
+        ax.set_xlabel("Number of attempts (out of 1,600)")
+        save(fig, "fig_mdp_simple_version_a", png=True)
+
+
+def before_after(ax, title, before, after, totals, unit, colour, note=None, ymax=115):
+    """Two big bars, before and after RL, with the counts written on them."""
+    (n0, n1) = totals
+    ax.bar([0, 1], [100 * before / n0, 100 * after / n1], color=["white", colour],
+           edgecolor=colour, lw=2, width=0.6)
+    for x, k, n in ((0, before, n0), (1, after, n1)):
+        ax.text(x, 100 * k / n + ymax / 60, f"{k:,} of {n:,}", ha="center", va="bottom", fontsize=15,
+                fontweight="bold")
+    ax.set_xticks([0, 1], ["Before RL", "After RL"])
+    ax.set_ylim(0, ymax)
+    ax.yaxis.set_major_formatter(PCT)
+    ax.set_ylabel(unit)
+    ax.set_title(title, loc="left", pad=14)
+    if note:
+        ax.text(0.5, -0.2, note, transform=ax.transAxes, ha="center", va="top", fontsize=13, color="#555555")
+
+
+def fig_mdp_simple_version_1():
+    """Version 1: theorems proved before and after RL, on a familiar set and on a test set."""
+    c = VERSION_COLOURS["v1"]
+    with plt.rc_context(BIG):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(13.33, 7.5), sharey=True,
+                                   gridspec_kw={"top": 0.74, "bottom": 0.2, "wspace": 0.3})
+        big_header(fig, "Version 1: more theorems proved on familiar ones, fewer on new ones",
+                   "Lean checks one step at a time. Two separate Version 1 runs; each bar counts theorems "
+                   "proved at least once.")
+        # E, "Fixed-mixture midterm completion": "| Original native roots | 15/128 | 9/128 | 7/32 | 4/32 |"
+        # (RL, parent). The catalogue calls native roots "a training-domain diagnostic".
+        before_after(a, "32 theorems from the same source\nas training (4 attempts each)", 4, 7, (32, 32),
+                     "Share of theorems proved", c, "Up by 3 theorems", ymax=30)
+        # E, "Expanded number-theory preparation, 12 October 2026": 784 attempts on 392 roots;
+        # parent 5 attempts on 3 roots, ordered RL 1 attempt on 1 root. This run allowed one retry.
+        before_after(b, "392 test theorems never trained on\n(2 attempts each, later run)", 3, 1, (392, 392),
+                     "", c, "Down by 2 theorems", ymax=30)
+        save(fig, "fig_mdp_simple_version_1", png=True)
+
+
+def fig_mdp_simple_version_22():
+    """Version 2.2 on 164 harder theorems: no new theorem; more format errors."""
+    c = VERSION_COLOURS["v2.2"]
+    with plt.rc_context(BIG):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(13.33, 7.5), gridspec_kw={"top": 0.76, "bottom": 0.2, "wspace": 0.35})
+        big_header(fig, "Version 2.2: after RL, more broken answers and no new theorems",
+                   "Test: 164 harder theorems, 2 attempts each. The model writes up to 4 steps at a time.")
+        # O/p6_signal.json B.runs.E0_S (1 of 163 theorems) and E7_R_main (1 of 164).
+        a.bar([0, 1], [100 * 1 / 163, 100 * 1 / 164], color=["white", c], edgecolor=c, lw=2, width=0.6)
+        for x, (k, n) in enumerate(((1, 163), (1, 164))):
+            a.text(x, 100 * k / n + 2, f"{k} of {n}", ha="center", va="bottom", fontsize=15, fontweight="bold")
+        a.set_xticks([0, 1], ["Before RL", "After RL"])
+        a.set_ylim(0, 115)
+        a.yaxis.set_major_formatter(PCT)
+        a.set_ylabel("Share of theorems")
+        a.set_title("Theorems proved", loc="left")
+        a.text(0.5, -0.2, "Same: 1 theorem before and after", transform=a.transAxes, ha="center", va="top",
+               fontsize=13, color="#555555")
+        # O/p5_errors.json runs.E0_S.status.format_error = 373 of 1,953 steps; E7_R_main 1,288 of 1,963.
+        a2 = b
+        a2.bar([0, 1], [100 * 373 / 1953, 100 * 1288 / 1963], color=["white", c], edgecolor=c, lw=2, width=0.6)
+        for x, (k, n) in enumerate(((373, 1953), (1288, 1963))):
+            a2.text(x, 100 * k / n + 2, f"{k:,} of {n:,}", ha="center", va="bottom", fontsize=15, fontweight="bold")
+        a2.set_xticks([0, 1], ["Before RL", "After RL"])
+        a2.set_ylim(0, 115)
+        a2.yaxis.set_major_formatter(PCT)
+        a2.set_ylabel("Share of steps")
+        a2.set_title("Steps with a broken answer format", loc="left")
+        a2.text(0.5, -0.2, "Up: mostly more than 4 steps at once", transform=a2.transAxes, ha="center",
+                va="top", fontsize=13, color="#555555")
+        save(fig, "fig_mdp_simple_version_22", png=True)
+
+
+MDP_FIGURES = (fig_mdp_signal, fig_mdp_heldout, fig_mdp_failures, fig_mdp_pmix_measured,
+               fig_mdp_simple_story, fig_mdp_simple_version_a, fig_mdp_simple_version_1, fig_mdp_simple_version_22)
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--mdp"]:
+        for f in MDP_FIGURES:
+            f()
+        print("wrote", sorted(p.name for p in OUT.glob("fig_mdp_*")))
+        sys.exit(0)
     fig_pmix()
     fig_rlp()
     fig_interleaved()

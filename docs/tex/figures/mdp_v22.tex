@@ -1,0 +1,56 @@
+% The final MDP (environment version 2.2), simple version for slides.
+% Settings: docs/tex/project_report.tex, Table tab:mdp-v22 and Equation eq:v22-adv.
+% The full definition and the per-action flowchart are in the report (tab:mdp-v22, fig:v22-action).
+% Build: latexmk -pdf -interaction=nonstopmode mdp_v22.tex
+\documentclass[border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[none]{hyphenat}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\tikzset{
+  step/.style={draw, very thick, rounded corners=6pt, align=center, font=\large,
+               minimum width=3.8cm, minimum height=1.9cm, fill=#1},
+  step/.default=gray!6,
+  arr/.style={-{Latex[length=3mm]}, very thick},
+  fail/.style={-{Latex[length=3mm]}, very thick, dashed, red!65!black},
+  lab/.style={font=\normalsize, align=center},
+  sym/.style={font=\small, text=black!55},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+\node[font=\bfseries\LARGE, anchor=west] at (-2.0, 3.6) {How the model writes a proof with Lean};
+
+\node[step=blue!7] (state) at (0, 0) {\textbf{Proof so far}\\[2pt]\normalsize goals left, last error\\[1pt]\small\color{black!55} state $s_t$};
+
+\node[step] (model) at (5.6, 0) {\textbf{Model writes}\\[2pt]\normalsize up to 4 Lean steps\\[1pt]\small\color{black!55} action $a_t$};
+
+\node[step=yellow!12] (lean) at (11.2, 0) {\textbf{Lean checks}\\[2pt]\normalsize each step};
+
+\node[step=green!15] (win) at (17.4, 0) {\textbf{Proof complete}\\[2pt]\normalsize reward $= 1$\\[1pt]\small\color{black!55} episode ends};
+
+\draw[arr] (state) -- (model);
+\draw[arr] (model) -- (lean);
+\draw[arr] (lean) -- node[above, lab] {all goals\\closed} (win);
+
+% Progress: back to the state with new goals.
+\draw[arr] (lean.north) to[bend right=28]
+  node[above, lab] {\textbf{Progress}: keep the steps that worked, new goals} (state.north);
+
+% Error: back to the same state with the error message.
+\draw[fail] (lean.south) to[bend left=28]
+  node[below, lab, text=red!65!black] {\textbf{Error}: same goals, and the model now sees Lean's error message} (state.south);
+
+\node[draw, rounded corners=6pt, fill=red!8, align=center, font=\normalsize, inner sep=7pt]
+  at (17.4, -3.0) {After \textbf{6 turns} with no proof:\\reward $= 0$, episode ends};
+
+\node[font=\normalsize, text=black!65, anchor=west, align=left] at (-2.0, -4.4)
+  {The model only gets a reward for a complete proof that Lean accepts. A shorter proof is worth a little more ($0.95^{t}$).};
+
+\end{tikzpicture}
+\end{document}

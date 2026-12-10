@@ -50,6 +50,7 @@ Settings of evaluations, probes and grading.
 | [`eval/decomposition_notation_check.json`](eval/decomposition_notation_check.json) | – | not recorded | not recorded |
 | [`eval/decomposition_probe_v2.json`](eval/decomposition_probe_v2.json) | – | EXP-010 | catalogue |
 | [`eval/knowledge_inventory_v1.json`](eval/knowledge_inventory_v1.json) | – | EXP-010 | catalogue |
+| [`eval/live_demo_presets.json`](eval/live_demo_presets.json) | Sample questions (easy, medium, hard, new) for the live proof demo, with their selection rule and checks. | not an experiment | 21 October demo entry in the decision log |
 | [`eval/local_operator_probe_v1.json`](eval/local_operator_probe_v1.json) | – | not recorded | not recorded |
 | [`eval/mathematical_grader_calibration_v1.json`](eval/mathematical_grader_calibration_v1.json) | – | not recorded | not recorded |
 | [`eval/mathematical_grading_v1.json`](eval/mathematical_grading_v1.json) | Development calibration and reference-informed mathematical admission/evaluation. | not recorded | not recorded |

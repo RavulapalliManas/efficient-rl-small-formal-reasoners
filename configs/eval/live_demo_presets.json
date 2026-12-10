@@ -1,0 +1,150 @@
+{
+  "purpose": "Sample questions for scripts/eval/live_demo_server.py. Demo illustrations, not an accuracy estimate.",
+  "selection_rule": "Fixed before candidates were listed, on held-out questions (families no EXP-023 model trained on). Easy: C_final >= 7/8 and W >= 12/16. Medium: C_final 3-5/8. Hard: every EXP-023 model 0 and a reference proof exists. Two per level, chosen for short English statements. New: written for the demo; absent from our question banks and SFT data; no single screen tactic closes it.",
+  "recorded_counts_source": "cpu-angad formal_rl/proof_graph_viz_20261021_v1/inventory/eval_by_model.json (EXP-023 held-out records; W has two seeds)",
+  "lean_check": "cpu-angad formal_rl/live_demo_20261021_v1/preset_check_v1/report.json: every statement compiles, every reference proof is accepted, a wrong proof is rejected",
+  "duplicate_check": "new question: no exact match in 137 files (126,597 lines) of curriculum_final_inputs_20261013_v4, sft_v21_20261013_v3b, nt_curriculum_data_20261018_v1, answer_tasks_v1 and demo problems; Qwen pretraining exposure is not checked",
+  "presets": [
+    {
+      "level": "easy",
+      "name": "ho2_crt_01",
+      "recorded": {
+        "C_final": [
+          8,
+          8
+        ],
+        "W": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "level": "easy",
+      "name": "ho2_digitsum9_01",
+      "recorded": {
+        "C_final": [
+          8,
+          8
+        ],
+        "W": [
+          13,
+          16
+        ]
+      }
+    },
+    {
+      "level": "medium",
+      "name": "ho_parityclosure_02",
+      "recorded": {
+        "C_final": [
+          3,
+          8
+        ],
+        "W": [
+          9,
+          16
+        ]
+      }
+    },
+    {
+      "level": "medium",
+      "name": "ho2_nonres_04",
+      "recorded": {
+        "C_final": [
+          4,
+          8
+        ],
+        "W": [
+          14,
+          16
+        ]
+      }
+    },
+    {
+      "level": "hard",
+      "name": "ho2_dvdscale_01",
+      "recorded": {
+        "C_final": [
+          0,
+          8
+        ],
+        "W": [
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "level": "hard",
+      "name": "ho2_cubesum9_03",
+      "recorded": {
+        "C_final": [
+          0,
+          8
+        ],
+        "W": [
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "level": "new",
+      "name": "new_sq_add_one_mod5",
+      "informal": "If an integer a leaves remainder 2 when divided by 5, then a^2 + 1 is divisible by 5.",
+      "header": "theorem new_sq_add_one_mod5 (a : ℤ) (h : a % 5 = 2) : (a ^ 2 + 1) % 5 = 0",
+      "recorded": {}
+    }
+  ],
+  "models": {
+    "W": {
+      "title": "Fine-tuned only, before RL",
+      "group": "High-school number theory (13 October)",
+      "letter": "W",
+      "detail": "Qwen2.5-0.5B after supervised fine-tuning on Lean proofs. The starting point of the three RL models below."
+    },
+    "A_final": {
+      "title": "After RL, curriculum order",
+      "group": "High-school number theory (13 October)",
+      "letter": "A",
+      "detail": "The fine-tuned model after RL with Lean as the judge, practising the stages in order from simple to complex proofs."
+    },
+    "B_final": {
+      "title": "After RL, random order",
+      "group": "High-school number theory (13 October)",
+      "letter": "B",
+      "detail": "The same RL on the same practice theorems, shuffled into random order."
+    },
+    "C_final": {
+      "title": "After RL, adaptive task choice",
+      "group": "High-school number theory (13 October)",
+      "letter": "C",
+      "detail": "The same RL, but the next practice theorem is picked from families the model solves only some of the time."
+    },
+    "A_mid": {
+      "title": "After RL, curriculum order, halfway",
+      "group": "High-school number theory (13 October)",
+      "letter": "A, group 71",
+      "detail": "A halfway through training (group 71 of 142)."
+    },
+    "B_mid": {
+      "title": "After RL, random order, halfway",
+      "group": "High-school number theory (13 October)",
+      "letter": "B, group 71",
+      "detail": "B halfway through training (group 71 of 142)."
+    },
+    "C_mid": {
+      "title": "After RL, adaptive task choice, halfway",
+      "group": "High-school number theory (13 October)",
+      "letter": "C, group 71",
+      "detail": "C halfway through training (group 71 of 142)."
+    },
+    "S": {
+      "title": "Fine-tuned only, harder set",
+      "group": "Undergraduate number theory (18 October)",
+      "letter": "S",
+      "detail": "Qwen2.5-0.5B after supervised fine-tuning on undergraduate number theory (validated_v2). Proves 1 of 164 held-out theorems in the records."
+    }
+  }
+}

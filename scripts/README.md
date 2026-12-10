@@ -177,6 +177,7 @@ Evaluations, baselines, probes and scoring checks.
 | [`eval/false_hypothesis_sweep.py`](eval/false_hypothesis_sweep.py) | False-hypothesis sweep: which statements of the number-theory pool have hypotheses that prove False. | EXP-029 | 0 |
 | [`eval/grade_mathematical_responses.py`](eval/grade_mathematical_responses.py) | Prepare blinded review packets and recount independent mathematical grades. | EXP-013 | 0 |
 | [`eval/lean_eval_statements.py`](eval/lean_eval_statements.py) | Lean-checked whole-proof evaluation of frozen models on curriculum-validation theorems. | EXP-015 | 2 |
+| [`eval/live_demo_server.py`](eval/live_demo_server.py) | Serve a live proof demo: pick one of our questions, run one of our models against Lean, watch the state graph grow. | – | 0 |
 | [`eval/nearest_proof_baseline.py`](eval/nearest_proof_baseline.py) | Nearest-proof baseline: how many held-out statements a copied train proof proves, with no learning. | – | 0 |
 | [`eval/pass_rate_map.py`](eval/pass_rate_map.py) | Pass-rate map of one checkpoint over the task bank: a group of attempts per unit, by steps remaining. | EXP-019 | 0 |
 | [`eval/probe_nt_pool.py`](eval/probe_nt_pool.py) | Pass rates of frozen models and a single-tactic baseline on sampled statements of the number-theory pool. | EXP-015 | 22 |
@@ -234,4 +235,5 @@ Figures for the report.
 
 | Script | Purpose | Experiments | Imported by |
 | --- | --- | --- | ---: |
-| [`report/make_report_figures.py`](report/make_report_figures.py) | Draw the data figures of docs/tex/project_report.tex from recorded counts. | – | 0 |
+| [`report/make_report_figures.py`](report/make_report_figures.py) | Draw the data figures of docs/tex/project_report.tex from recorded counts. With `--mdp`, draw only the class figures `fig_mdp_*` (attempts and accepted proofs for each MDP version). | – | 0 |
+| [`report/render_proof_graph.py`](report/render_proof_graph.py) | Render recorded Lean episodes of one theorem as an animated HTML page: model action, Lean reply, state graph. | – | 0 |

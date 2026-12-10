@@ -671,16 +671,43 @@ Strongest alternative explanation for a gain: removing negative credit from part
 - Prediction, declared now: the P minus T difference is small, by the 1.4-point gain at 7B in the prior work. A null result at 0.8B is informative and is reported as a null.
 - Readouts without a threshold: the masked share of negative tokens, the gradient norm, cap hits, repeated-line bodies, the outside-support share and the importance weight at each step.
 - Estimates: 8 groups and 16 attempts per step, about 2 min per step, 100 steps, about 3.3 h per run. 10 runs need about 33 GPU-hours, about 17 h of wall time on two lanes.
-- Engineering needed before launch, with a test for each: `fast_grpo.py` keeps `first_error_body_line` from the verifier in each row (it drops it now); the line-to-token map for the P and M masks; the R arm in the same loop.
+- Engineering needed before launch, with a test for each: the line-to-token map for the P and M masks, and the R arm in the same loop. Correction, same day: the rows already keep `first_error_body_line`; an earlier text of this line said that the loop drops it. In the 242 rejected lane rows of jobs 2563 to 2565, 218 have the line and 24 (10%) put the first error on the theorem line, so P gives them the T credit.
 
 Contingency if EXP-035 gives fewer than 24 usable groups: resample a failed attempt from its last verified line, as in the truncate-and-resume mechanism of DeepSeek-Prover-V1.5 ([arXiv:2408.08152](https://arxiv.org/abs/2408.08152)), so that hard groups give some accepted proofs. This changes the sampling distribution, so it needs its own registration and an off-policy correction.
 
 Review before presenting (plan-gap-review, by Claude on its own plan): the ranked risks are (1) no contrast after SFT, which EXP-035 tests first; (2) a DEV floor, which EXP-036 tests on the start checkpoint; (3) the gradient-balance confound, which arm M controls; (4) the first error line can be later than the real mistake, for example an unsolved goal at the end of the proof. Then P blames the end of the proof, not the step that caused the failure. The distribution of error lines in the EXP-035 rows shows how often. (5) The prior work owns the concept, so the claim is a measurement. This review is not independent.
 
+### EXP-035 to EXP-037 amendment: cheap process credit, 10 December 2026
+
+Status: proposed by Claude after Manas asks for better credit assignment, longer RL, PPO or a better GRPO, and cheap process rewards. Not approved and not launched.
+
+Order of the questions. Credit assignment moves the gradient between tokens of a group. With 0 accepted of 864 fresh attempts (EXP-033), every group is flat and no credit rule gives a gradient. So the EXP-035 gate stays first. A process signal can help a flat group only if it differs between failed attempts.
+
+Long RL. Published evidence disagrees. Yue et al. ([arXiv:2504.13837](https://arxiv.org/abs/2504.13837)) find that RL with verifiable rewards raises pass@k at small k, while the base model matches or passes it at large k. ProRL ([arXiv:2505.24864](https://arxiv.org/abs/2505.24864)) reports new strategies after long RL with KL control and reference resets, and also some math benchmarks with no gain. Our readout that decides it: the pass@k curve of the start checkpoint, k from 1 to 16, by group (EXP-035). A group at pass@16 of 0 gives GRPO no signal at any run length. A long run is worth its compute only if the start has many groups between 0 and 1, and only for the arm that wins a short run.
+
+PPO. A learned critic for a 0.8B policy with a binary reward is the part that fails most often: VinePPO ([arXiv:2410.01679](https://arxiv.org/abs/2410.01679)) reports that PPO value networks rank alternative steps poorly, and replaces them with Monte Carlo estimates from resampled continuations. Lean gives us the same ingredient cheaply: a verified prefix that the policy can continue. So the plan keeps GRPO and adds a Monte Carlo prefix value, not a critic.
+
+Revised EXP-037 arms, from the same start, groups, seeds and budget:
+- T, P and M as above.
+- V (Monte Carlo prefix value): for each rejected attempt with a first error after line 1, sample 4 continuations from its last verified line. The share of accepted continuations estimates the value of the prefix. Tokens of the prefix get the advantage of that value against the group mean; tokens from the error onward get the reward minus that value. The extra samples count against the arm's token budget, so the arms stay matched in sampled tokens.
+- R as above. Arm M stays the control for the gradient-balance confound.
+
+Cheap process signals, each from the Lean call the attempt already gets, so they add no Lean calls. Each is a heuristic, not a Lean-verified reward, and none counts as a proof:
+- Verified prefix share: the lines before the first error, over all lines.
+- Error kind: parse or name errors (unexpected token, unknown identifier or constant) against tactic failures on a well-formed proof.
+- Goals at the first error: one extra `state` call on the verified prefix (the `diagnostics` path of `verify.Verifier`) gives the open goals. This costs one Lean call per rejected attempt.
+
+Validation before any of them becomes a reward (global rule 5.3, a metric on a known answer first). On the rejected attempts of EXP-035, compute each signal and the Monte Carlo prefix value from 8 continuations. Report the rank correlation of each signal with the Monte Carlo value, and the same correlation after the signal is shuffled within groups. A signal is a reward candidate only if its correlation is clearly above the shuffled control. The likely hack of each signal, checked in winning runs: for prefix share, valid filler lines such as trivial `have` steps; for error kind, proofs that parse but do nothing; for goals, steps that split goals without closing any.
+
+Metrics of a run, every step: the share of groups with reward contrast (signal coverage), the accepted share, pass@k on the training groups at fixed intervals, the cheap signals with the Lean verdict next to them (a rising signal with a flat verdict is a hack), the masked share of negative tokens, the gradient norm, cap hits, repeated-line bodies, the outside-support share and the importance weight. Cost per accepted proof: sampled tokens, Lean calls and GPU seconds, from the run records. The decision metric stays DEV pass@8 at the final step (EXP-036).
+
+GRPO checks already in the loop: the leave-one-out advantage has no division by the group standard deviation, and flat groups are skipped. Not in the loop: resampling a flat group until it has contrast, as DAPO does. It changes the training distribution, so it needs a registration.
+
 ## Decision log
 
 Entries from 20 October back to 11 October run newest first. Below them, entries from 24 September to 11 October run oldest first.
 
+- 2026-12-10: Amend the EXP-035 to EXP-037 plan ([amendment](#exp-035-to-exp-037-amendment-cheap-process-credit-10-december-2026)): keep GRPO, add a Monte Carlo prefix-value arm V in place of a PPO critic, validate cheap Lean-derived process signals against Monte Carlo prefix values before any becomes a reward, and decide long RL from the pass@k curve of the start. Correction: the rows already keep `first_error_body_line`. Not approved and not launched.
 - 2026-12-10: Proposed EXP-035 to EXP-037 ([plan](#exp-035-to-exp-037-plan-of-the-rl-comparison)): an SFT gate for reward contrast, a DEV set of the V4 DEV groups outside the pilot panel, and GRPO with first-error credit against terminal credit, a random-mask control and rejection-sampling fine-tuning. Not approved and not launched.
 - 2026-12-10: EXP-034 lane checks pass on both lanes ([lane checks](#exp-034-lane-checks-10-december-2026)). Later RL runs use the registered proof-cap rule (2,048 tokens, reward 0 without a Lean call at the cap), the stop rules, and the environment lock; the job environment comes from `vllm_env.sh` only. Open decisions for Manas: a heartbeat limit for the 1 Lean verdict in 648 that does not repeat, and whether `#`, `hint` and `observe` stay forbidden (review finding P2).
 - 2026-12-10: EXP-034 registered ([registration](#exp-034)). Manas asks for fast and reliable generation, Lean checking and policy updates before more RL. The saved Qwen rows show where the time goes: generation is 13,384 s and Lean is 369 s for 432 attempts, the old generator samples 49.2 tokens/s at batch size 1, and 134 of 432 attempts reach the 4096-token proof cap with 549k of 658k sampled tokens. Setup jobs 2545 to 2549 install vLLM 0.35.0 in its own environment; job 2549 loads Qwen3.5-0.8B. Decision: measure vLLM and a Lean REPL pool against the saved arms before any RL code moves to them.

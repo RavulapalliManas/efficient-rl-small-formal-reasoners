@@ -160,6 +160,9 @@ Current execution status appears in the README, not in this register.
 | EXP-030 | Exploratory pilot | Do per-action Lean-error penalties make REINFORCE close more proofs than the terminal proof reward alone? | [Protocol](#exp-030) | Not run; [stop](#exp-030-stop) | [§10](tex/project_report.pdf#page=33) |
 | EXP-031 | Data build | Which corpus statements and proofs survive the pinned Lean with `autoImplicit` off and strict checks, overlap no evaluation statement, and form a grouped dev split; and how many evaluation statements fall to automation, vacuous hypotheses or a provable negation? | [Registration](#exp-031) | [Outcome](#exp-031-outcome-15-november-2026-ist): 47,464 of 49,377 proofs pass; 131 of 1,070 reference statements close with one tactic. [Goal-only 13-gram amendment](#exp-031-amendment-goal-only-13-gram-rule-and-the-exported-splits-15-november-2026-ist): train 37,227 statements (45,154 proofs), dev 500 (599); export in [`data/exp031_splits_v1/`](../data/exp031_splits_v1/) | Not in the report |
 | EXP-033 | Exploratory pilot | On which fresh TRAIN theorem groups do the Qwen3.5-0.8B and Ouro-1.4B SFT students give both a Lean-accepted and a Lean-rejected whole proof, and what is the standalone acceptance rate by concept and reference-length band? | [Registration](#exp-033); [launch record](#exp-033-launch-record-9-december-2026); [controls amendment](#exp-033-amendment-controls-on-the-frozen-students-9-december-2026); [fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026); [seed amendment](#exp-033-amendment-separate-sampling-seeds-9-december-2026); [audit addendum](#exp-033-audit-addendum-records-of-earlier-runs-9-december-2026); [known-answer test, proposed and not launched](#exp-033-amendment-known-answer-test-of-the-generation-path-9-december-2026) | [Screen result](#exp-033-screen-result-9-december-2026): no usable group. [Control result](#exp-033-control-result-10-december-2026), recount job 2544: Qwen 6 accepted of 972 attempts (2 of 108 SFT groups sampled, 0 of 216 fresh groups sampled, 1 of 216 fresh groups greedy), label `weak_fit`. Ouro 0 accepted of 288 attempts, label `fence_not_sufficient` | Not in the report |
+| EXP-035 | Exploratory screen | Does a larger whole-proof SFT give the Qwen student reward contrast on fresh TRAIN groups? | [Plan](#exp-035) | Proposed 10 December, not approved | – |
+| EXP-036 | Evaluation set | Freeze the DEV evaluation set for the RL comparison: the V4 DEV groups outside the pilot panel | [Plan](#exp-036) | Proposed 10 December, not approved | – |
+| EXP-037 | Experiment | Does first-error credit beat terminal credit for GRPO on a 0.8B Lean prover, against a matched random-mask control? | [Plan](#exp-037) | Proposed 10 December, not approved; needs EXP-035 and EXP-036 | – |
 | EXP-034 | Engineering benchmark | On the theorems, seeds and token caps of two saved Qwen control arms, how much faster are batched vLLM sampling and a pool of warm Lean REPLs, and do they keep the Lean verdicts and the sampling distribution? | [Registration](#exp-034) | Done 10 December (jobs 2556 to 2562). vLLM samples 3,710 and 4,182 tokens/s against 49.9 and 49.2; log-probability parity passes; Lean verdict check fails on 1 of 648 saved bodies (timeout boundary); policy-update smoke test passes | [Job 2557](#exp-034-result-of-job-2557-10-december-2026) |
 
 Results links the outcome entries. Report names the section of `docs/tex/project_report.pdf` in its build of 20 October 2026 and links that page.
@@ -626,10 +629,59 @@ Scientific owner and reviewer: Manas. Execution owner: Codex.
 
 Implementation source: [TRL 0.24 PPO trainer](https://huggingface.co/docs/trl/v0.24.0/ppo_trainer) and its [pinned source](https://github.com/huggingface/trl/blob/v0.24.0/trl/trainer/ppo_trainer.py). Reuse the library optimizer and advantage calculation.
 
+## EXP-035 to EXP-037: plan of the RL comparison
+
+Status on 10 December 2026: proposed by Claude, not approved by Manas, not launched. No job is submitted. Scientific owner: Manas. Execution: Claude. Reviewer: none assigned. The B200 allocation is unpaid course compute. Time estimates come from the EXP-034 lane checks and job 2403; they are estimates, not measurements.
+
+Question of the program: for a 0.8B Lean prover trained with GRPO, does credit from the first Lean error (no negative credit on the proof text before the first error) give more Lean-accepted proofs on DEV than terminal credit, at the same reward, data and compute? The reward is the Lean verdict of the whole proof in every arm, so it is Lean-verified. Only the credit changes.
+
+Closest prior work: Kim and Yun, "Process-Verified Reinforcement Learning for Theorem Proving via Lean" ([arXiv:2606.20068](https://arxiv.org/abs/2606.20068), submitted 18 June 2026). They add a tactic-level advantage on top of the outcome advantage: tactics before the first error get -0.05, tactics at or after it get -0.1, on the first token of each tactic. At 7B (STP-Lean), outcome-only GRPO gives 55.7% and their method 57.1% on miniF2F-test at pass@32 (Table 2). A random-position control was not found in the part of the text that was read. The contribution of EXP-037 is therefore a measurement, not a new concept: the same idea at 0.8B, in a low pass-rate regime, with a control matched in the number of masked tokens.
+
+Strongest alternative explanation for a gain: removing negative credit from part of each failed proof shifts the balance of positive and negative gradient, whatever the position. Arm M tests it.
+
+### EXP-035
+
+- Question: does a larger whole-proof SFT give the Qwen student reward contrast on fresh TRAIN groups? EXP-033 found 0 accepted of 864 fresh attempts and an in-sample fit of 2 of 108 groups for the 576-group adapter (`weak_fit`). Without contrast, GRPO has no gradient, so EXP-037 cannot run.
+- Arms: the base model with no adapter; the 576-group adapter of job 2403; a new adapter on about 8,000 frozen V4 TRAIN groups, one verified proof per group, with the SFT code, format and optimizer settings of job 2403.
+- Exclusions for the new adapter: the 216 groups of the fresh panel (`b35f08db…`), every DEV group, and the 9 groups of the pilot DEV panel. The 108 in-sample groups stay in, because they are SFT groups of the 576-group adapter.
+- Held-out loss: the teacher-forced loss on 200 TRAIN groups that no adapter fits, after each pass. This separates a weak fit from a decoding fault.
+- Screen: 16 sampled attempts on each group of the fresh panel and of the 108 in-sample groups, with the EXP-034 sampler, temperature 0.65, top-k 50, top-p 0.9, 4,096 thinking and 2,048 proof tokens, separate seeds.
+- Primary readout: usable groups, that is, groups with at least 1 accepted and at least 1 rejected attempt of 16, for each arm. Also the accepted share, the solver-portfolio covariate, cap hits and repeated-line bodies.
+- Decision rule, declared now: if the best arm has 24 or more usable fresh groups, EXP-037 trains on these groups. With fewer, EXP-037 does not run, and the next step is a contrast remedy (see Contingency).
+- Confound: the new adapter changes data and optimizer steps together. That is acceptable for a gate, and no claim about data size follows from it.
+- Estimates: the fit takes about 1.6 h for each pass over 8,000 rows at the 650 target tokens/s of job 2403; the plan uses 2 passes. The screen has 5,184 attempts for each arm, about 20 min with the fast sampler.
+
+### EXP-036
+
+- Purpose: a DEV set large enough to separate the arms of EXP-037. The pilot DEV panel holds 9 groups. At the fresh pass rates of EXP-033, it cannot show a difference.
+- Set: all V4 DEV groups (493 in the manifest) outside the 9 groups of the pilot panel, which stay unscored. Each group enters only if the pinned verifier accepts its stored reference.
+- Readout: pass@8 by group, with the EXP-034 sampler and the EXP-035 settings. One run takes about 4,000 attempts, about 15 min.
+- Use: the final-step checkpoint of each EXP-037 run is scored once. No checkpoint is chosen by DEV inside a run. TEST stays unscored.
+- Risk: if the SFT start has a DEV pass rate near 0, every arm sits at the floor and the comparison is null by construction. The DEV score of the EXP-035 start checkpoint, measured before EXP-037, shows this.
+
+### EXP-037
+
+- Arms, all from the best EXP-035 adapter, on the same usable groups, seeds, steps and sampled-token budget:
+  - T: GRPO with the leave-one-out advantage on every sampled token (the EXP-034 loop).
+  - P: the same, except that a rejected proof with a first Lean error gets its negative advantage only on the proof tokens from the line of that error onward. Thinking tokens and proofs at the cap keep the T credit.
+  - M: the same masked token count as P in each attempt, at a random line instead of the error line.
+  - R: rejection-sampling fine-tuning, that is, SFT on the accepted attempts of the same samples.
+- Seeds: 3 training seeds for T and P, 2 for M and R.
+- Primary metric: DEV pass@8 (EXP-036) at the final step, with the group as the unit. Uncertainty: the spread over training seeds, and a bootstrap over DEV groups. The bootstrap does not measure training-run stability.
+- Prediction, declared now: the P minus T difference is small, by the 1.4-point gain at 7B in the prior work. A null result at 0.8B is informative and is reported as a null.
+- Readouts without a threshold: the masked share of negative tokens, the gradient norm, cap hits, repeated-line bodies, the outside-support share and the importance weight at each step.
+- Estimates: 8 groups and 16 attempts per step, about 2 min per step, 100 steps, about 3.3 h per run. 10 runs need about 33 GPU-hours, about 17 h of wall time on two lanes.
+- Engineering needed before launch, with a test for each: `fast_grpo.py` keeps `first_error_body_line` from the verifier in each row (it drops it now); the line-to-token map for the P and M masks; the R arm in the same loop.
+
+Contingency if EXP-035 gives fewer than 24 usable groups: resample a failed attempt from its last verified line, as in the truncate-and-resume mechanism of DeepSeek-Prover-V1.5 ([arXiv:2408.08152](https://arxiv.org/abs/2408.08152)), so that hard groups give some accepted proofs. This changes the sampling distribution, so it needs its own registration and an off-policy correction.
+
+Review before presenting (plan-gap-review, by Claude on its own plan): the ranked risks are (1) no contrast after SFT, which EXP-035 tests first; (2) a DEV floor, which EXP-036 tests on the start checkpoint; (3) the gradient-balance confound, which arm M controls; (4) the first error line can be later than the real mistake, for example an unsolved goal at the end of the proof. Then P blames the end of the proof, not the step that caused the failure. The distribution of error lines in the EXP-035 rows shows how often. (5) The prior work owns the concept, so the claim is a measurement. This review is not independent.
+
 ## Decision log
 
 Entries from 20 October back to 11 October run newest first. Below them, entries from 24 September to 11 October run oldest first.
 
+- 2026-12-10: Proposed EXP-035 to EXP-037 ([plan](#exp-035-to-exp-037-plan-of-the-rl-comparison)): an SFT gate for reward contrast, a DEV set of the V4 DEV groups outside the pilot panel, and GRPO with first-error credit against terminal credit, a random-mask control and rejection-sampling fine-tuning. Not approved and not launched.
 - 2026-12-10: EXP-034 lane checks pass on both lanes ([lane checks](#exp-034-lane-checks-10-december-2026)). Later RL runs use the registered proof-cap rule (2,048 tokens, reward 0 without a Lean call at the cap), the stop rules, and the environment lock; the job environment comes from `vllm_env.sh` only. Open decisions for Manas: a heartbeat limit for the 1 Lean verdict in 648 that does not repeat, and whether `#`, `hint` and `observe` stay forbidden (review finding P2).
 - 2026-12-10: EXP-034 registered ([registration](#exp-034)). Manas asks for fast and reliable generation, Lean checking and policy updates before more RL. The saved Qwen rows show where the time goes: generation is 13,384 s and Lean is 369 s for 432 attempts, the old generator samples 49.2 tokens/s at batch size 1, and 134 of 432 attempts reach the 4096-token proof cap with 549k of 658k sampled tokens. Setup jobs 2545 to 2549 install vLLM 0.35.0 in its own environment; job 2549 loads Qwen3.5-0.8B. Decision: measure vLLM and a Lean REPL pool against the saved arms before any RL code moves to them.
 - 2026-12-10: EXP-033 control result. The registered recount (job 2544) ends with exit code 0 and equals the job logs ([control result](#exp-033-control-result-10-december-2026)). Qwen has 6 accepted of 972 attempts: 2 of 108 SFT groups in the sampled arm, 0 of 216 fresh groups with separate seeds and 1 of 216 fresh groups with greedy decoding. Ouro has 0 accepted of 288 attempts. Labels: `weak_fit` for Qwen, `fence_not_sufficient` for Ouro, and the shared seed explains neither zero. The accepted Qwen proofs rule out a fault that makes acceptance impossible for Qwen, but not for Ouro. Manas sets a new goal on 9 December: prove as many TRAIN theorems as possible, with Lean process rewards and counterfactual credit for each span. Manas approves steps 1 to 3 of the plan in the session: a check of a Lean progress reward on saved attempts, one-step repair data at the first Lean error, and a matched training comparison. These need a registered experiment before any job. Decision: no terminal-reward RL from the current students. Not decided: the arms of that comparison and the known-answer test.

@@ -33,6 +33,7 @@
 - Run small local checks only. Each paid GPU launch needs Manas's approval with its cost; a budget ceiling is not launch approval.
 - Keep one writer per output. Use the established managed remote runner with memory and resource caps.
 - Keep private infrastructure identifiers out of tracked files and user-facing text.
+- Run Qwen pilot RL on the B200 lanes with `scripts/pilot/fast_grpo.py` and its lane scripts (EXP-034). Each job must first pass `engine_checks.py env` against `scripts/pilot/vllm-env-v1.lock.txt`. Keep the registered proof cap, stop rules and resume. Change them only through a registered amendment in `docs/EXPERIMENTS.md`.
 
 ## Research controls
 - Keep training, DEV, curriculum-validation, and held-out test theorems separate. Choose checkpoints and task mixes on DEV only.

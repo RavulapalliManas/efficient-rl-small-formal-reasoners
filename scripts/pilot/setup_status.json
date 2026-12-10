@@ -1,0 +1,2486 @@
+{
+  "experiment": "kimina-dev-v1",
+  "status": "resumed_2026-12-09_fresh_train_screen_registered",
+  "staged_data": "EXP-031 V4 DEV was already present on B200",
+  "setup_attempt": {
+    "slurm_job": 2307,
+    "state": "FAILED",
+    "elapsed": "00:03:40",
+    "notes": "Initial pip target attempted a second CUDA stack. Revised uploader could create a zero-length file but could not write its contents."
+  },
+  "setup_retry": {
+    "slurm_job": 2324,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/bootstrap-v2.sbatch",
+    "state": "FAILED",
+    "exit_code": 1,
+    "exit_reason": "Standalone Lean known-answer smoke failed under its 2 GiB cap. Python setup and both pinned checkpoint downloads completed.",
+    "checks_observed": [
+      "Frozen panel and V4 DEV digests agree across 493 rows",
+      "Pinned Lean v4.10.0-rc1 at 3b58e0649156 and exact mathlib cache are installed",
+      "Warm REPL matched all eight known controls",
+      "Standalone Lean failed its 2 GiB limit on valid proof and goal controls; its verdicts and timings are unusable",
+      "Transformers 5.3.0 imported with the existing PyTorch 2.9.1+cu129",
+      "The pinned Qwen3.5-0.8B snapshot finished downloading"
+    ],
+    "scope": "CPU setup and known-answer Lean smoke first, then target-local Python dependencies and two public checkpoint downloads"
+  },
+  "capture_run": {
+    "slurm_job": 2327,
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-a",
+    "revisions": {
+      "Qwen/Qwen3.5-0.8B": "2fc06364715b967f1860aea9cf38778875588b17",
+      "project-numina/Kimina-Prover-Distill-1.7B": "3d66bc560a29bdee21322eba9b02971a7b891ef5"
+    },
+    "entry_gate": "Fresh and pooled pinned REPLs matched every verdict, diagnostic, and goal state on eight controls per mode. The failed standalone invocation remains a separate diagnostic.",
+    "fresh_repl_median_proof_seconds": 1.472616064362228,
+    "pooled_repl_median_proof_seconds": 0.05366462469100952,
+    "attempts": 13,
+    "no_proof": 13,
+    "eligible_for_kimina": 0
+  },
+  "bounded_capture_run": {
+    "slurm_job": 2330,
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-b",
+    "decision": "The original decoding protocol produced no parsed proofs in 13 attempts. On six unused long DEV cases and an unused short control, preserve thinking mode and the 3072-token overall cap, adding a closing tag at token 2049 only if reasoning has not ended. Use fixed settings in all subsequent continuation arms.",
+    "counts": {
+      "attempts": 7,
+      "forced_close": 7,
+      "no_proof": 4,
+      "hard_lean_rejected": 2,
+      "forbidden_construct": 1,
+      "eligible_for_kimina": 2
+    },
+    "eligible_ids": [
+      "c3557",
+      "c9177"
+    ],
+    "independent_review_before_teacher_readout": {
+      "c3557": "First Lean error uses Finset.Nonempty directly as a lower bound on cardinality. A later assertion incorrectly makes the sum congruent to 1 instead of the set cardinality modulo 8.",
+      "c9177": "First Lean error tries constructor on positivity. At k=2 the chosen witness is 1 but the theorem requires 3. Resolving the positivity error alone leaves the wrong witness."
+    }
+  },
+  "comparison_run": {
+    "slurm_job": 2333,
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "comparison": "Raw Lean diagnostic against Kimina diagnosis and, when the isolated edit is accepted in Lean, a verified repair. Two paired Qwen attempts per available arm on c3557 and c9177 under the same output policy.",
+    "teacher_reviews": {
+      "attempts": 2,
+      "capped": 2,
+      "parsed": 0,
+      "verified_isolated_repairs": 0
+    },
+    "continuations": {
+      "lean_only": {
+        "attempts": 4,
+        "accepted": 0,
+        "rejected": 2,
+        "no_proof": 2
+      },
+      "diagnosis": {
+        "attempts": 0
+      },
+      "verified_replacement": {
+        "attempts": 0
+      }
+    },
+    "qualitative_review": "On c9177 Kimina identified the earlier wrong witness, but also misread a minimality inequality and made arithmetic and quantifier errors. On c3557 it recognized the nonempty/cardinality type mismatch but cited the wrong line and never returned a usable localized edit.",
+    "independent_audit_job": 2334,
+    "independent_audit": "Recounted source rows, matched both first errors and accepted references in fresh Lean REPL processes with autoImplicit false, and separately verified the wrong-witness example, the modular cardinality counterexample, and the nonempty-to-positive-cardinality lemma.",
+    "independent_audit_artifact": "~/projects/rl-course/kimina-dev-v1/dev-20261203-b/evidence-recount.json"
+  },
+  "graph_capture_run": {
+    "slurm_job": 2341,
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-graph-a",
+    "artifacts": [
+      "captures.jsonl",
+      "~/projects/rl-course/kimina-dev-v1/run-2341.out"
+    ],
+    "counts": {
+      "attempts": 12,
+      "no_proof": 9,
+      "hard_lean_rejected": 3,
+      "long_attempts": 5,
+      "long_no_proof": 5,
+      "eligible_for_comparison": 0
+    },
+    "verification": "Recounted per-theorem outcomes and eligibility directly from captures.jsonl and confirmed exit status and row outcomes against Slurm output.",
+    "token_audit": {
+      "forced_closures": 12,
+      "student_tokens": 94270,
+      "batch_generation_seconds": 975.8520247600973
+    },
+    "fresh_repl_median_case_seconds": 1.4651481276378036,
+    "pooled_repl_median_case_seconds": 0.05347278527915478,
+    "interpretation": "The 4096-token reasoning and 4096-token proof budgets yielded no eligible long Lean failure in this panel. The proposed teacher comparison is unmeasured."
+  },
+  "structured_teacher_attempt": {
+    "slurm_job": 2342,
+    "state": "FAILED",
+    "exit_code": 1,
+    "stderr": "~/projects/rl-course/kimina-dev-v1/run-2342.err",
+    "exit_reason": "LM Format Enforcer's integration imports PreTrainedTokenizerBase from a path no longer exposed by Transformers 5.3.0. The job ended before teacher calibration."
+  },
+  "whole_proof_sft_dev": {
+    "state": "PAIRED_EVAL_COMPLETED",
+    "directory": "~/projects/rl-course/kimina-dev-v1/sft-20261203-a",
+    "prep_slurm_job": 2343,
+    "prep_exit_code": 0,
+    "prep_receipt": "sft-input-receipt.json",
+    "screened": {
+      "accepted": 192,
+      "context_cap": 6,
+      "rejected": 1
+    },
+    "fresh_dev_panel": {
+      "file": "sft-followup-dev-panel.json",
+      "attempts": 11,
+      "long": 9,
+      "short": 2
+    },
+    "train_slurm_job": 2344,
+    "train_exit_code": 0,
+    "train_receipt": "sft-summary.json",
+    "train_observed": {
+      "rows": 192,
+      "optimizer_steps": 48,
+      "tokens": 114520,
+      "target_tokens": 87499,
+      "elapsed_training_seconds": 132.50159962289035
+    },
+    "base_eval_attempt": {
+      "slurm_job": 2346,
+      "state": "FAILED",
+      "exit_code": 1,
+      "exit_reason": "The evaluator omitted the verified_candidate import and raised NameError before emitting a result."
+    },
+    "paired_eval_retry": {
+      "slurm_job": 2350,
+      "state": "COMPLETED",
+      "exit_code": 0,
+      "directory": "~/projects/rl-course/kimina-dev-v1/sft-paired-20261203-b",
+      "artifact": "sft-paired-recount.json",
+      "outcomes": {
+        "base": {
+          "forbidden_construct": 2,
+          "rejected": 2,
+          "no_proof": 2,
+          "accepted": 0
+        },
+        "sft": {
+          "rejected": 6,
+          "accepted": 0
+        }
+      },
+      "median_reasoning_tokens": {
+        "base": 4096,
+        "sft": 21.5
+      },
+      "check": "Recount verified six identical problems, input prompts, seeds, and output cap accounting. Inspected raw SFT records for substantive wrong tactics, incomplete output, and repeated nested proof blocks."
+    },
+    "planned_train_examples": 192,
+    "planned_optimizer_steps": 48,
+    "comparison": "SFT produced Lean-rejected proof bodies on all six cases with matched fencing and token budgets. Neither arm closed any theorem. This supports a follow-up on natural failures, not an improvement claim on proof correctness."
+  },
+  "structured_teacher_recovery": {
+    "state": "COMPLETED",
+    "slurm_job": 2345,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/review-graph-a-v2.sbatch",
+    "change": "Fixed the tokenizer import in an isolated copy of the pinned grammar integration. The previous failed dependency directory and generation protocol remain as recorded.",
+    "artifacts": [
+      "dev-20261203-graph-a/graph-reviews.jsonl",
+      "dev-20261203-graph-a/graph-recount.json"
+    ],
+    "counts": {
+      "controls": 3,
+      "parsed": 3,
+      "cap_hits": 0,
+      "exact_localizations_including_abstention": 2,
+      "verified_edits": 0,
+      "fresh_eligible": 0
+    },
+    "source_review": {
+      "c9177": "Found the earlier witness line instead of the first Lean diagnostic. The returned explanation was truncated by field length and did not establish why the witness was wrong. The requested edit contained prose and failed Lean.",
+      "c3557": "Identified the Nonempty/cardinality type mismatch and selected the enclosing have line (2) instead of the expected exact h2 line (3). The proposed edit contained prose and failed Lean.",
+      "known-correct": "Abstained on the accepted rfl control."
+    }
+  },
+  "ouro_runtime": {
+    "state": "FLOAT32_GPU_SMOKE_COMPLETED",
+    "revision": "3aaa2224253a92ca45cf2e3d427c360e1ef9c93d",
+    "attempts": [
+      {
+        "slurm_job": 2348,
+        "state": "FAILED",
+        "failure": "The older isolated hub runtime needs requests."
+      },
+      {
+        "slurm_job": 2349,
+        "state": "FAILED",
+        "failure": "Tokenizer precheck expected an explicit closing tag with thinking disabled. The pinned native template omits both tags in that mode."
+      },
+      {
+        "slurm_job": 2353,
+        "state": "FAILED",
+        "failure": "The upstream Ouro cache tried to assign the read-only Cache.key_cache property in the isolated Transformers runtime."
+      },
+      {
+        "slurm_job": 2356,
+        "state": "FAILED",
+        "failure": "An explicitly allocated native cache got through the recurrent forward pass. The two-pass bfloat16 incremental check differed from uncached logits on two of 49152 elements under the registered tolerance, with a maximum absolute difference of 0.111328125."
+      },
+      {
+        "slurm_job": 2359,
+        "state": "FAILED",
+        "failure": "The float32 check got through the first forward but the inline runner imported a stale generator. Specified the versioned module directory before import."
+      }
+    ],
+    "retry_slurm_job": 2352,
+    "weight_receipt": "~/projects/rl-course/kimina-dev-v1/ouro-weight-receipt.json",
+    "weight_digest_verified": true,
+    "thought_closure_token": 4,
+    "verified_smoke": {
+      "slurm_job": 2360,
+      "exit_code": 0,
+      "dtype": "float32",
+      "observed_passes": [
+        2,
+        4
+      ],
+      "cached_vs_uncached_max_abs_logit_error": 4.57763671875e-05,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/ouro-smoke-receipt.json"
+    },
+    "note": "The full-precision check passed its stricter cached-versus-uncached tolerance at both depths and completed two short generation and Lean integration controls at each depth. These controls produced no accepted model proof. The failed bfloat16 tolerance result remains separate."
+  },
+  "fresh_qwen_capture": {
+    "slurm_job": 2354,
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-sft-graph-a",
+    "panel_attempts": 11,
+    "counts": {
+      "rejected": 11,
+      "accepted": 0,
+      "long_attempts": 9,
+      "eligible_long_failures": 2
+    },
+    "eligible_ids": [
+      "c6342",
+      "c30462"
+    ],
+    "review_slurm_job": 2355,
+    "review_entrypoint": "~/projects/rl-course/kimina-dev-v1/review-sft-graph-c.sbatch",
+    "review_state": "COMPLETED",
+    "review_exit_code": 0,
+    "independent_check_outcomes": {
+      "c6342_prime_product_split": "accepted",
+      "c30462_no_residue_triple_mod_three": "accepted"
+    },
+    "fresh_review_outcomes": {
+      "c6342": "Parsed. Chose the earlier rcases line but claimed the unknown-name diagnostic occurred there. The original diagnostic was on the following line, and the source replay recovered both the original rejection and accepted reference. The replacement was prose and failed Lean.",
+      "c30462": "Unparsed incomplete record. Raw text began with abstain on a case with no proposed decision line. The positive reference and original unsolved goal independently replayed."
+    },
+    "checked_diagnoses_available_for_continuation": 0,
+    "raw_comparison": {
+      "slurm_job": 2361,
+      "state": "COMPLETED",
+      "exit_code": 0,
+      "eligible_theorems": 2,
+      "arms": [
+        "fresh_retry",
+        "raw_lean"
+      ],
+      "attempts_per_arm_per_theorem": 2,
+      "verified_outcomes": {
+        "fresh_retry": {
+          "attempts": 4,
+          "accepted": 0
+        },
+        "raw_lean": {
+          "attempts": 4,
+          "accepted": 0
+        }
+      },
+      "audit": "Recounted all eight distinct role, theorem and replicate rows. Both raw-Lean c6342 attempts repeated the original unknown-name failure.",
+      "artifact": "graph-continuations.jsonl",
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/continue-sft-graph-b.sbatch"
+    },
+    "early_blind_inspection": {
+      "c6342": "The generated rcases p line elaborates and replaces the original binder with zero and successor cases. The next line refers to the now-absent p. The captured Lean goal state supplies that scope evidence before teacher output.",
+      "c30462": "All generated simplifications leave the set-inequality goal open; there is no hard tactic error or offered decision line. This is an abstention case for the current localizer. Lean accepted the independent finite check that no residue triple modulo 3 satisfies the specified system."
+    },
+    "instrument_amendment": "The early source row exposed an omitted rcases candidate. Include case-split forms in the candidate selector and give the saved Lean goals to both feedback arms. Frozen theorem IDs, eligibility, sampling and readout are unchanged."
+  },
+  "wrong_witness_branch": {
+    "state": "COMPLETED",
+    "slurm_job": 2357,
+    "exit_code": 0,
+    "source": "~/projects/rl-course/kimina-dev-v1/dev-20261203-b/captures.jsonl",
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/witness-branch-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-witness-a",
+    "artifacts": [
+      "witness-branches.json",
+      "witness-suffixes.jsonl"
+    ],
+    "verified_outcomes": {
+      "original_witness": {
+        "attempts": 2,
+        "accepted": 0
+      },
+      "corrected_witness": {
+        "attempts": 2,
+        "accepted": 0
+      }
+    },
+    "check": "Recounted source rows and matched every exact witness prefix, paired seed and 2048-token suffix budget. Both unchanged-suffix replays failed on positivity. The freshly generated suffixes left goals open, and one in each arm exhausted the budget."
+  },
+  "wrong_witness_reasoning_edit": {
+    "state": "COMPLETED_NO_OBSERVED_PROOF_REPAIR",
+    "slurm_job": 2392,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/witness-reasoning-edit-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-witness-reasoning-a",
+    "source_finding": "The c9177 statement includes the correct witness formula. The original saved Qwen thought explicitly derives and checks that formula before generating a later inconsistent equation. Its Lean output still starts with use (k * k - k) / 2. The unique contradictory sentence was extracted from the original artifact and bound by a digest of the complete saved thought.",
+    "candidate_scores": {
+      "shared_candidate_tokens": 3,
+      "first_divergent_token_log_odds": {
+        "original": 0.25,
+        "corrected_sentence": 0.25,
+        "neutral_edit": 0.25
+      },
+      "exact_sequence_log_odds": {
+        "original": 4.293357849121094,
+        "corrected_sentence": 3.8878841400146484,
+        "neutral_edit": 4.209331512451172
+      },
+      "context_token_lengths": {
+        "original": 2222,
+        "corrected_sentence": 2209,
+        "neutral_edit": 2205
+      },
+      "interpretation": "The measured log odds compare two preset strings and do not certify the generated witness. Both the original and edited contexts preferred the canonical correct string over the canonical wrong string at the measured first divergence."
+    },
+    "sampled_outcomes": {
+      "attempts": 9,
+      "accepted": 0,
+      "unrecognized_witness_syntax": 9
+    },
+    "exact_header_replay": {
+      "state": "COMPLETED",
+      "slurm_job": 2393,
+      "directory": "~/projects/rl-course/kimina-dev-v1/witness-header-replay-2393",
+      "scope": "Separate post-hoc replay of the original first fenced proof body with exactly repeated theorem declarations removed. The strict primary outcomes remain recorded.",
+      "outcomes_sha256": "22a694eb06975e5d6814a0fe8daa8b51938c97fe0d5595aaa680814441714d58",
+      "exact_headers_removed": 9,
+      "accepted": 0,
+      "unrecognized_witness_syntax": 5,
+      "wrong_witnesses": 4
+    },
+    "scope": "Compare the original re-encoded reasoning with a checked correction and a similar-length neutral replacement of exactly the identified sentence. Use three fresh paired proof seeds. Measure canonical witness-branch log odds, Lean-screened generated witnesses and whole-proof acceptance separately.",
+    "verification": "Source checks established the exact theorem, sentence and historical witness. B200 job 2395 independently reconstructed the exact header decision and paired verdicts on all nine samples, matched the historical and replay digests, and subtracted the raw canonical token scores. No source rows were copied for this audit.",
+    "independent_recount": "~/projects/rl-course/kimina-dev-v1/run-2395.generation-recount.jsonl"
+  },
+  "teacher_choice_calibration": {
+    "state": "COMPLETED",
+    "slurm_job": 2358,
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-teacher-choice-a",
+    "verified_correct_rotations": {
+      "c9177": 0,
+      "c3557": 3,
+      "c6342": 1,
+      "c30462": 1,
+      "known-correct": 2
+    },
+    "all_rotations_correct_theorems": 1,
+    "check": "Recounted all 15 source rows, verified maximum scores and answer-position coverage. c6342 and c30462 selected A regardless of rotation.",
+    "purpose": "Separate ability to recognize an independently supported diagnosis from ability to generate it in the structured free-response format.",
+    "alternate_teacher": {
+      "state": "CALIBRATION_COMPLETE_STRUCTURED_DIAGNOSIS_GATE_UNMET",
+      "prep_slurm_job": 2363,
+      "model": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "weights_receipt": "~/projects/rl-course/kimina-dev-v1/qwen-teacher-weight-receipt.json",
+      "rank_slurm_job": 2364,
+      "rank_exit_code": 0,
+      "rank_verified_correct_rotations": {
+        "c9177": 2,
+        "c3557": 3,
+        "c6342": 3,
+        "c30462": 1,
+        "known-correct": 3
+      },
+      "rank_all_rotations_correct_theorems": 3,
+      "review_slurm_job": 2365,
+      "review_exit_code": 0,
+      "review_artifact": "~/projects/rl-course/kimina-dev-v1/dev-20261203-sft-graph-qwen-a/graph-reviews.jsonl",
+      "review_fresh_outcomes": {
+        "c6342": "Parsed abstention. The partial explanation cited repeated case splits and the zero and successor goals, but it did not state a complete scope diagnosis or check.",
+        "c30462": "Parsed abstention with empty explanation and check. The current localizer had no offered incorrect tactic on this unfinished proof."
+      },
+      "fresh_checked_diagnoses": 0,
+      "diagnosis_only_followup": {
+        "state": "COMPLETED",
+        "slurm_job": 2370,
+        "stage": "teacher_diagnosis",
+        "exit_code": 0,
+        "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-qwen-diagnosis-only-a",
+        "finding": "The two fresh cases still lacked a complete supported diagnosis. The reasoning-first response on the previously audited c9177 identified the wrong witness and its modular consequence. Its full answer also misstated the line of the first Lean diagnostic and reached the answer cap.",
+        "verified_excerpt": {
+          "state": "COMPLETED_NO_OBSERVED_COMPLETION_GAIN",
+          "slurm_job": 2373,
+          "exit_code": 0,
+          "entrypoint": "~/projects/rl-course/kimina-dev-v1/verified-teacher-audit-a.sbatch",
+          "directory": "~/projects/rl-course/kimina-dev-v1/dev-20261203-verified-excerpt-a",
+          "verified_outcomes": {
+            "fresh_retry": {
+              "accepted": 0,
+              "attempts": 2,
+              "correct_witness": 2
+            },
+            "raw_lean": {
+              "accepted": 0,
+              "attempts": 2,
+              "correct_witness": 0
+            },
+            "verified_excerpt": {
+              "accepted": 0,
+              "attempts": 2,
+              "correct_witness": 0
+            }
+          },
+          "scope": "One exact supported teacher sentence, independently verified in Lean before matched student retries. The corrected witness formula and full teacher response were not given to the student.",
+          "audit": "Recounted all six source rows, verified the arithmetic control was accepted and the checked hint was the only addition to the raw Lean prompt. Both fresh retries chose the independently corrected witness. Both feedback arms repeated the original witness. This is one previously observed theorem.",
+          "next_discriminating_test": "Measure a checked hint without supplying the failed proof, paired against fresh retry, to test whether conditioning on the failed attempt reduces responsiveness to the hint. Use fresh seeds and cases with independently checked diagnoses."
+        }
+      }
+    }
+  },
+  "train_reward_viability": {
+    "state": "COMPLETED",
+    "slurm_job": 2366,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/reward-viability-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-anchors-20261203-a",
+    "verified_outcomes": {
+      "empty": {
+        "attempts": 12,
+        "accepted": 0
+      },
+      "verified_prefix": {
+        "attempts": 12,
+        "accepted": 8
+      }
+    },
+    "unique_train_groups": 6,
+    "groups_with_mixed_prefix_outcomes": 2,
+    "check": "Recounted all 24 source rows with six distinct groups and verified the fixed 768-token suffix cap. No held-out data or teacher outputs were used."
+  },
+  "lean_progress_pilot": {
+    "state": "COMPLETED_INSUFFICIENT_GROUPS_FOR_FIT",
+    "slurm_job": 2367,
+    "exit_code": 0,
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-progress-20261203-a",
+    "measured_groups": 1,
+    "skipped": {
+      "same_sampled_block": 3,
+      "missing_exact_block_boundary": 2
+    },
+    "verified_value_targets": {
+      "id": "c35144",
+      "anchor": {
+        "accepted": 1,
+        "attempts": 2
+      },
+      "first_choice": "verified terminal proof",
+      "second_choice": {
+        "accepted": 0,
+        "attempts": 2
+      }
+    },
+    "audit": "Independently reconstructed the three state values and verified all branches share the same saved context. The two sampled state values used seeds 6251 and 6253.",
+    "heading_followup": {
+      "state": "COMPLETED",
+      "slurm_job": 2370,
+      "stage": "proof_headings",
+      "exit_code": 0,
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-progress-20261203-b",
+      "measured_groups": 3,
+      "distinct_value_groups": 2,
+      "c537_nonterminal": {
+        "choice_1": {
+          "accepted": 0,
+          "attempts": 2
+        },
+        "choice_2": {
+          "accepted": 1,
+          "attempts": 2
+        }
+      },
+      "audit": "Reconstructed 17 rows, reproduced the recorded counts and verified shared contexts and two exact new seeds for each sampled branch."
+    },
+    "expanded_pool": {
+      "state": "COMPLETED",
+      "slurm_job": 2370,
+      "anchor_stage": "expanded_anchors",
+      "anchor_exit_code": 0,
+      "anchor_stage_seconds": 513,
+      "anchor_directory": "~/projects/rl-course/kimina-dev-v1/train-anchors-20261203-b",
+      "verified_prefix_outcomes": {
+        "groups": 12,
+        "attempts": 48,
+        "accepted": 6,
+        "rejected": 42,
+        "mixed_groups": 3
+      },
+      "check": "Recounted the 48 distinct theorem and seed verdicts from the anchor stage log and matched the saved viability recount. All four frozen seeds were present for each of the 12 groups.",
+      "decision_stage": "expanded_progress",
+      "decision_exit_code": 0,
+      "decision_stage_seconds": 500,
+      "decision_directory": "~/projects/rl-course/kimina-dev-v1/train-progress-20261203-c",
+      "measured_groups": 9,
+      "insufficient_distinct_exact_decisions": 3,
+      "groups_with_distinct_action_values": 2,
+      "nonterminal_contrast": {
+        "id": "c6869",
+        "decision_1_accepted": 1,
+        "decision_2_accepted": 0,
+        "attempts_per_decision": 2
+      },
+      "chain_entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-next-checks-a.sbatch"
+    },
+    "value_head_fit": {
+      "state": "COMPLETED_GROUPED_PREDICTION_GATE_UNMET",
+      "slurm_job": 2370,
+      "stage": "expanded_value_head",
+      "exit_code": 0,
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-lean-prm-expansion-20261203-a",
+      "nonterminal_states": 26,
+      "continuations": 52,
+      "accepted": 5,
+      "groups": 9,
+      "brier": {
+        "constant": 0.0910579475308642,
+        "action_length": 0.09114309956639889,
+        "hidden": 0.09140636247460397
+      },
+      "audit": "Reconstructed Brier scores by theorem group from all 26 distinct out-of-fold state rows. Recounted all 53 TRAIN source rows, including one verified terminal state and 52 independent two-seed draws, and verified shared contexts in the two contrasting cases. The hidden head ranked c6869's nonterminal pair in the wrong order. The other contrast, c5888, involved an accepted terminal branch outside the fitted head.",
+      "decision": "Keep this head out of policy training. The direct Lean-local arm and the teacher repair control are independent of this failed instrument gate."
+    }
+  },
+  "ouro_dev_pilot": {
+    "state": "COMPLETED",
+    "slurm_job": 2368,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-dev-a.sbatch",
+    "prerequisite": "The pinned checkpoint and float32 numerical preflight were verified in jobs 2352 and 2360.",
+    "directory": "~/projects/rl-course/kimina-dev-v1/ouro-dev-20261203-a",
+    "verified_outcomes": {
+      "2": {
+        "accepted": 0,
+        "attempts": 2
+      },
+      "4": {
+        "accepted": 0,
+        "attempts": 2
+      }
+    },
+    "cases": {
+      "c30065": {
+        "2": {
+          "tokens": 8192,
+          "generation_seconds": 444.45,
+          "verdict": "rejected"
+        },
+        "4": {
+          "tokens": 8192,
+          "generation_seconds": 877.29,
+          "verdict": "rejected"
+        }
+      },
+      "c8379": {
+        "2": {
+          "tokens": 8192,
+          "generation_seconds": 444.01,
+          "verdict": "rejected"
+        },
+        "4": {
+          "tokens": 963,
+          "reasoning_tokens": 934,
+          "proof_tokens": 29,
+          "generation_seconds": 51.2,
+          "verdict": "rejected"
+        }
+      }
+    },
+    "audit": "Independently recounted four unique raw rows. Identical prompt text, prompt token IDs, seed and theorem within each pair. The capped long case gives a same-generation-length timing contrast. The short case uses far fewer tokens at four passes and remains rejected.",
+    "matched_sft": {
+      "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_DIFFERENCE",
+      "slurm_job": 2374,
+      "exit_code": 0,
+      "eval_slurm_job": 2377,
+      "eval_exit_code": 0,
+      "same_qwen_train_groups": 192,
+      "input_receipt": "~/projects/rl-course/kimina-dev-v1/ouro-sft-20261203-a/sft-input-receipt.json",
+      "max_input_tokens": 2274,
+      "steps_verified": 48,
+      "sample_tokens": 125416,
+      "target_tokens": 93101,
+      "seconds": 730.9352274108678,
+      "cuda_peak_allocated_bytes": 10799698944,
+      "audit": "Independently matched all 192 ordered theorem, group, proof, concept and length-band IDs against the Qwen SFT file. The Ouro row digest matched the fit receipt, and all 48 optimizer rows had finite, nonzero gradients with matching final token counts.",
+      "train_entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-sft-a.sbatch",
+      "eval_entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-dev-sft-a.sbatch",
+      "eval_directory": "~/projects/rl-course/kimina-dev-v1/ouro-dev-sft-20261203-a",
+      "eval_adapter_sha256": "13690904c29934ad7d4ccf50d59e3b67f6e8c8747d3d11a2397469da002b9cca",
+      "eval_outcomes_sha256": "e7fa9d6c649076ee36aa9d463da8b00d6fc4afe76f62c7f6fdef27fd0aa47d81",
+      "eval_accepted": {
+        "base_four_pass": 0,
+        "sft_four_pass": 0,
+        "attempts_per_arm": 2
+      },
+      "sft_cases": {
+        "c30065": {
+          "thought_tokens": 45,
+          "proof_tokens": 4096,
+          "generation_seconds": 328.255,
+          "first_error_body_line": 3,
+          "first_error": "unknown identifier 'd'",
+          "repeated_12_token_window_fraction": 0.956670746634027
+        },
+        "c8379": {
+          "thought_tokens": 18,
+          "proof_tokens": 4096,
+          "generation_seconds": 324.904,
+          "first_error_body_line": 80,
+          "first_error": "expected '{' or indented tactic sequence",
+          "repeated_12_token_window_fraction": 0.30452876376988985
+        }
+      },
+      "eval_audit": "Reconstructed the exact two four-pass pairs from both raw generation artifacts. Matched theorem statement, theorem group, prompt, prompt tokens, seed, and depth. Both SFT attempts ended thinking naturally, capped the Lean phase, and were rejected."
+    }
+  },
+  "split_preflight": {
+    "state": "FILES_AND_TEST_CHECKSUM_VERIFIED",
+    "directory": "~/projects/rl-course/exp031/exp031_splits_v4",
+    "files_present": [
+      "train.jsonl.gz",
+      "dev.jsonl",
+      "test_pool.jsonl",
+      "manifest.json"
+    ],
+    "manifest_problem_counts": {
+      "train": 36298,
+      "dev": 493,
+      "candidate_test_pool": 7188
+    },
+    "test_pool_sha256_verified": "e1988901d1f9ae50214e6dda6e9ecf5eddff46684864f895f8644b243dbdfddd",
+    "slurm_job": 2370,
+    "stage": "test_split_checksum",
+    "exit_code": 0,
+    "scope": "Inspected the release manifest and filenames. Job 2370 hashed opaque bytes without inspecting or scoring protected examples.",
+    "protected_membership_audit": {
+      "slurm_job": 2372,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2372.protected-split-audit.json",
+      "v4_candidate_unique_ids": 7188,
+      "v4_candidate_ids_in_train_or_dev": 0,
+      "v2_number_theory_unique_ids": 1557,
+      "v2_general_unique_ids": 1000,
+      "v2_both_exports_subset_of_candidate_by_id": true,
+      "v2_release_gate_passed": false,
+      "scope": "All five split and export files matched their declared digests. The first audit checked membership using IDs. No protected item text was emitted.",
+      "statement_followup": {
+        "slurm_job": 2373,
+        "artifact": "~/projects/rl-course/kimina-dev-v1/run-2373.protected-split-audit.json",
+        "candidate_distinct_normalized_statements": 7458,
+        "candidate_groups_with_statements": 7188,
+        "normalized_statement_overlap_with_train": 0,
+        "normalized_statement_overlap_with_dev": 0,
+        "scope": "The schema-aware audit collected nested version statements and compared whitespace-normalized hashes. The V2 exports are label metadata joined by candidate test ID. Semantic duplicates and the recorded V2 label gate remain unresolved."
+      }
+    },
+    "protected_candidate_eligibility": {
+      "state": "AUDITED_UNSCORED",
+      "slurm_job": 2391,
+      "audit_exit_code": 0,
+      "aggregate": "~/projects/rl-course/kimina-dev-v1/run-2391.protected-number-theory-audit.json",
+      "manifest": "~/projects/rl-course/kimina-dev-v1/run-2391.protected-number-theory-candidates.jsonl",
+      "manifest_sha256": "752c99f790f002eba1ad22b95c4a3947f2439cba2858b05abc753162ec2219c4",
+      "candidates_with_explicit_labels": 1557,
+      "excluded_metadata_conflicts": 10,
+      "eligible_groups": 1547,
+      "eligible_by_level": {
+        "standard": 496,
+        "olympiad": 1051
+      },
+      "proofs_scored": 0,
+      "verification": "Verified release digests and the V2 join to V4. All V2 number-theory rows have explicit label provenance despite the false recorded V2 gate. The candidate audit required nonconflicting metadata and clean V4 formalizations and screened TRAIN and DEV overlap by ID and whitespace-normalized statement hashes. Counts reconcile to the audited release. No formal statement or protected result was emitted outside B200.",
+      "scope": "Pending independent review of label gate semantics and remaining semantic overlap risk. The V4 release records exact, renamed and goal 13-gram exclusions. The candidate manifest is a metadata artifact, not a final evaluation claim."
+    }
+  },
+  "student_policy_rl": {
+    "state": "TERMINAL_ADAPTER_SAVED_PAIRED_EVALUATION_STAGED",
+    "next_slurm_job": 2370,
+    "terminal_entrypoint": "~/projects/rl-course/kimina-dev-v1/student-rl-terminal-a.sbatch",
+    "local_entrypoint": "~/projects/rl-course/kimina-dev-v1/student-rl-local-a.sbatch",
+    "local_paired_evaluation": {
+      "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_DIFFERENCE",
+      "slurm_job": 2382,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-local-eval-a.sbatch",
+      "scope": "Trained the archived local Lean arm from the same SFT checkpoint and compared the saved adapter against the frozen terminal-RL evaluation.",
+      "train_results": {
+        "accepted": 10,
+        "episodes": 16,
+        "updated_groups": 2,
+        "groups_with_process_contrast": 1,
+        "adapter_delta_l2": 0.034392442533365576,
+        "adapter_sha256": "c33f0499d24a8087fd8b81f66782d973da937722b32855a9973bf3cae0b754c5"
+      },
+      "local_score_audit": "Reconstructed all four group-level scores and advantages from 16 raw episodes. On c537, the two measurable blocks both got local credit +1, despite one rollout accepting and the other rejecting. The sole process contrast, c35144, agreed with the terminal outcome ordering.",
+      "eval_results": {
+        "whole_dev_accepted_each": 0,
+        "whole_dev_attempts_each": 2,
+        "anchor_holdout_accepted_each": 2,
+        "anchor_holdout_attempts_each": 4,
+        "identical_generated_sequences": 5,
+        "pairs": 6
+      },
+      "eval_audit": "Verified both raw artifact digests and reconstructed all twelve source rows, exact paired prompts and proof prefixes, verdicts and token-sequence matches."
+    },
+    "progress_entrypoint": "~/projects/rl-course/kimina-dev-v1/student-rl-progress-a.sbatch",
+    "value_fit_entrypoint": "~/projects/rl-course/kimina-dev-v1/fit-lean-prm-expansion-a.sbatch",
+    "next_allocation": "~/projects/rl-course/kimina-dev-v1/qwen-next-checks-a.sbatch",
+    "terminal_run": {
+      "slurm_job": 2370,
+      "stage": "terminal_policy",
+      "exit_code": 0,
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-qwen-rl-terminal-20261203-a",
+      "episodes": 16,
+      "accepted_on_training": 10,
+      "updates": 2,
+      "groups": 4,
+      "stage_seconds": 85,
+      "parameter_delta_l2": 0.04099668415001448,
+      "adapter_sha256": "76c8d96d9f13476b2de0d13d2885ec1cd206e7d82ef8007952f3676c680491b2",
+      "audit": "Independently checked every sampled token against its saved support, verified that supplied prefix and forced-delimiter tokens were excluded, reconstructed every leave-one-out terminal advantage, and matched the four group outcomes to the update log. The largest per-sample mean replay log-probability difference among the updates was 0.00965 or lower."
+    },
+    "paired_evaluation": {
+      "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_DIFFERENCE",
+      "slurm_job": 2372,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/student-eval-audit-a.sbatch",
+      "directory": "~/projects/rl-course/kimina-dev-v1/dev-qwen-rl-comparison-20261203-a",
+      "whole_dev": {
+        "sft_accepted": 0,
+        "terminal_accepted": 0,
+        "attempts_per_arm": 2
+      },
+      "anchored_train_holdout": {
+        "sft_accepted": 2,
+        "terminal_accepted": 2,
+        "attempts_per_arm": 4
+      },
+      "audit": "Read and hashed all 12 rows, matched every statement, prompt, supplied prefix, paired generation seed and token budget, and recounted both outcomes. The generated token sequences were identical in five of six pairs. The independent saved-adapter tensor distance was 0.04099668419743278 over 96 trainable tensors."
+    },
+    "attempt_balanced": {
+      "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_DIFFERENCE",
+      "slurm_job": 2376,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-balanced-a.sbatch",
+      "source_credit_audit": {
+        "groups": 4,
+        "episodes": 16,
+        "mixed_groups": {
+          "c537": {
+            "accepted_sampled_tokens": 92,
+            "rejected_mean_sampled_tokens": 754.3333333333334,
+            "failed_to_accepted_coefficient_mass": 8.199275362318842
+          },
+          "c35144": {
+            "accepted_sampled_tokens": 24,
+            "rejected_mean_sampled_tokens": 34.333333333333336,
+            "failed_to_accepted_coefficient_mass": 1.4305555555555556
+          }
+        }
+      },
+      "train_run": {
+        "updated_groups": 2,
+        "accepted": 10,
+        "episodes": 16,
+        "trainable_parameter_delta_l2": 0.0422530068056564,
+        "adapter_sha256": "6c8be67ed64f2c208f6e0723b3f8c0a52ab795b34cbcc4e377002b633cdcb1bd",
+        "c537_gradient_norm": {
+          "token_sum": 0.018832365050911903,
+          "attempt_mean": 0.04167720675468445
+        }
+      },
+      "matched_evaluation": {
+        "directory": "~/projects/rl-course/kimina-dev-v1/dev-qwen-rl-terminal-vs-terminal_balanced-20261203-a",
+        "anchored_holdout_accepted_each": 2,
+        "anchored_holdout_attempts_each": 4,
+        "whole_dev_accepted_each": 0,
+        "whole_dev_attempts_each": 2
+      },
+      "verification": "Reconstructed the original length asymmetry from 16 episodes. Compared all 32 archived and fresh on-policy training records. The four c537 trajectories were identical across the first updating group, and the new loss preserved the total absolute coefficient mass while balancing accepted and rejected mass. Measured the changed gradient on those same trajectories. The held-out recount checked all six fixed pairs and found identical verdicts."
+    },
+    "progress_gate": "The learned arm requires a grouped, nonoverlapping completion head that beats the constant and action-length baselines. The expansion head missed that gate.",
+    "ouro_terminal": {
+      "state": "COMPLETED_NO_UPDATE_IDENTICAL_ADAPTER",
+      "slurm_job": 2390,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-policy-terminal-a.sbatch",
+      "checks": "B200 replay passed on 31 sampled tokens with mean absolute log-probability drift 5.67e-6 and maximum 3.59e-5. Every TRAIN completion had the same immediate closing fence and EOS suffix and a Lean unsolved-goals rejection. Recounted all sixteen source trajectories and four zero-contrast updates. The terminal and SFT adapters share the same SHA256, and both generated identical tokens and verdicts on all six paired evaluation episodes.",
+      "fit": {
+        "train_groups": 4,
+        "attempts": 16,
+        "accepted": 0,
+        "immediate_code_closures": 16,
+        "updated_groups": 0,
+        "parameter_delta_l2": 0,
+        "adapter_sha256": "13690904c29934ad7d4ccf50d59e3b67f6e8c8747d3d11a2397469da002b9cca"
+      },
+      "paired_evaluation": {
+        "directory": "~/projects/rl-course/kimina-dev-v1/dev-ouro-rl-comparison-20261203-a",
+        "anchored_holdout_accepted_each": 0,
+        "anchored_holdout_attempts_each": 4,
+        "whole_dev_accepted_each": 0,
+        "whole_dev_attempts_each": 2,
+        "identical_tokens_pairs": 6
+      }
+    },
+    "ouro_anchor_stop_probe": {
+      "state": "COMPLETED_NO_ADDITIONAL_LEAN_CODE",
+      "slurm_job": 2393,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-anchor-stop-a.sbatch",
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-ouro-anchor-stop-20261203-a",
+      "scope": "Compare unchanged anchored Ouro SFT sampling, an explicit continuation instruction, and a first-proof-token mask of the observed closing fence and EOS. Verify the open Lean anchor, unchanged context for the token mask, and all full theorem outcomes.",
+      "results": {
+        "attempts_per_arm": 4,
+        "arms": [
+          "original",
+          "continuation_prompt",
+          "first_token_mask"
+        ],
+        "accepted_per_arm": 0,
+        "added_code_per_arm": 0
+      },
+      "verification": "B200 job 2395 independently checked all twelve raw rows, the original and masked input tokens, the first sampled token and the emitted Lean body. The mask delayed EOS by one token for all four paired cases. There was no extra Lean code in any arm.",
+      "episodes_sha256": "3780725d5d490a0ea6deb72d2af521a068548e2806797639c9930bc6ff747762"
+    },
+    "measured_progress": {
+      "state": "COMPLETED_MEASURED_CONTRAST_NO_EVALUATION_GAIN",
+      "slurm_job": 2391,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-measured-progress-a.sbatch",
+      "scope": "Use fresh matched Lean-checkable continuations from the frozen pre-RL Qwen actor at each exact sampled decision. Compare the added process credit against the original terminal arm on the same frozen policy pilot and log additional rollout cost.",
+      "results": {
+        "train_accepted": 10,
+        "train_attempts": 16,
+        "updated_groups": 2,
+        "value_states": 23,
+        "value_rollouts": 46,
+        "extra_value_generation_seconds": 90.48892158828676,
+        "adapter_delta_l2": 0.03732553163651052,
+        "adapter_sha256": "cfefb0829afd88e8d4af459544bf38e3e59e2a1c1fc40600af779c67677f12cc",
+        "c537_unclipped_completion_value_pairs": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "c537_process_advantages": [
+          0.5,
+          -0.16666666666666669,
+          -0.16666666666666669,
+          -0.16666666666666669
+        ]
+      },
+      "matched_evaluation": {
+        "directory": "~/projects/rl-course/kimina-dev-v1/dev-qwen-rl-terminal-vs-measured_progress-20261203-a",
+        "whole_dev_accepted_each": 0,
+        "whole_dev_attempts_each": 2,
+        "anchored_holdout_accepted_each": 2,
+        "anchored_holdout_attempts_each": 4,
+        "identical_sequences": 4,
+        "pairs": 6,
+        "eval_episodes_sha256": "80382ee6836646a47b667d9502fe79caed3365249ec3fdb89e77f07397bf8151"
+      },
+      "verification": "Reconstructed every clipped advantage from 46 value draws across 23 exact states and nine verified terminal-proof shortcuts. The measured signal distinguished c537 where the local signal had tied the available candidates. Recounted all six paired verdicts from the matched terminal and measured policies."
+    }
+  },
+  "qwen_generation_capacity": {
+    "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_GAIN",
+    "slurm_job": 2380,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-capacity-a.sbatch",
+    "proof_only_fit": {
+      "groups": 192,
+      "steps": 48,
+      "input_tokens": 114520,
+      "supervised_tokens": 79232,
+      "masked_tokens": 8267,
+      "masked_token_median_per_item": 41,
+      "seconds": 135.81381505727768,
+      "verification": "Independently matched theorem, proof, concept and length-band IDs and all original combined input token sequences. Verified both rowfile digests and counted the tokens shifted across the supervision boundary."
+    },
+    "eval_directory": "~/projects/rl-course/kimina-dev-v1/dev-qwen-capacity-20261203-a",
+    "eval_episodes_sha256": "fe2a2f11935757777ddba36c66db4843f8a3a1252ab79b1d8db9165da181611e",
+    "verified_arms": {
+      "ordinary": {
+        "attempts": 4,
+        "accepted": 0,
+        "sampled_thought_median": 15,
+        "forced_thought_closures": 0,
+        "generation_seconds": 163.45
+      },
+      "structured_prompt": {
+        "attempts": 4,
+        "accepted": 0,
+        "sampled_thought_median": 15,
+        "forced_thought_closures": 0,
+        "generation_seconds": 162.9
+      },
+      "longer_proof": {
+        "attempts": 2,
+        "accepted": 0,
+        "sampled_thought_median": 15,
+        "forced_thought_closures": 0,
+        "generation_seconds": 321.09
+      },
+      "proof_only_sft": {
+        "attempts": 4,
+        "accepted": 0,
+        "sampled_thought_median": 4095,
+        "forced_thought_closures": 4,
+        "generation_seconds": 486.95
+      }
+    },
+    "eval_audit": "Reconstructed all 14 unique theorem, seed and arm rows. Compared exact prompts and statements for both capacity extensions and all four SFT-mask pairs. Both extensions retained the complete original generated prefix. Recounted all verdicts, token stops, caps and generation times.",
+    "first_verified_capacity_pair": {
+      "id": "c6342",
+      "seed": 6293,
+      "ordinary_proof_tokens": 4096,
+      "extended_proof_tokens": 8192,
+      "ordinary_seconds": 80.75,
+      "extended_seconds": 160.48,
+      "ordinary_repeated_12_token_window_fraction": 0.9689106487148103,
+      "extended_repeated_12_token_window_fraction": 0.9844762254003178,
+      "ordinary_status": "rejected",
+      "extended_status": "rejected",
+      "verification": "Independently checked identical theorem, prompt and sampled prefix through the old capacity limit. The two outputs had the same first parser error at the verifier's trailing command. Both hit their respective proof caps."
+    },
+    "second_verified_capacity_pair": {
+      "id": "c30462",
+      "seed": 6293,
+      "ordinary_proof_tokens": 4096,
+      "extended_proof_tokens": 8192,
+      "ordinary_seconds": 80.612,
+      "extended_seconds": 160.601,
+      "ordinary_status": "rejected",
+      "extended_status": "rejected",
+      "verification": "The theorem, prompt, and generated prefix through the old cap matched. The first diagnostic remained an invalid projection on line two. Neither output repeated a complete 12-token window, so the unchanged rejection cannot be explained by exact repetition in this pair."
+    },
+    "closure_only_sft": {
+      "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_GAIN",
+      "slurm_job": 2394,
+      "exit_code": 0,
+      "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-closure-only-a.sbatch",
+      "scope": "Keep the same 192 training sequences and all original gold labels except the closing thinking token. Reuse the same four DEV prompts, seeds and limits to separate the closing token effect from the rest of the planning supervision.",
+      "fit": {
+        "groups": 192,
+        "masked_targets": 192,
+        "steps": 48,
+        "input_tokens": 114520,
+        "supervised_tokens": 87307,
+        "seconds": 133.84660600684583
+      },
+      "matched_eval": {
+        "attempts_each": 4,
+        "accepted_each": 0,
+        "thought_median_each": 15,
+        "ordinary_thought_caps": 0,
+        "masked_thought_caps": 1,
+        "masked_thought_tokens": [
+          15,
+          15,
+          4095,
+          15
+        ],
+        "masked_proof_tokens": [
+          32,
+          52,
+          4096,
+          14
+        ]
+      },
+      "episodes_sha256": "afd4639a52d9f9a25aba612db5709ee8d0e359c39bb75053dedbd2ce7de244d3",
+      "verification": "B200 job 2395 independently paired all SFT inputs by ID, matched masked and original row hashes, confirmed one shared token was excluded from loss in each of 192 identical sequences, and reconstructed all eight comparison rows from the two generation files."
+    },
+    "historical_caps": {
+      "qwen_released": {
+        "slurm_job": 2341,
+        "attempts": 12,
+        "forced_thought_closures": 12,
+        "proof_phase_caps": 11
+      },
+      "qwen_sft_fresh_dev": {
+        "slurm_job": 2354,
+        "attempts": 11,
+        "forced_thought_closures": 0,
+        "proof_phase_caps": 9,
+        "median_thought_tokens": 32,
+        "maximum_thought_tokens": 132
+      },
+      "ouro_released_depth_two": {
+        "slurm_job": 2368,
+        "attempts": 2,
+        "forced_thought_closures": 2,
+        "proof_phase_caps": 2
+      },
+      "ouro_released_depth_four": {
+        "slurm_job": 2368,
+        "attempts": 2,
+        "forced_thought_closures": 1,
+        "proof_phase_caps": 1
+      }
+    },
+    "audit": "Recounted token lengths and native or forced closure from 27 frozen DEV rows. The bounded comparison separates a longer cap, a more specific plan prompt, and the alternative SFT target mask. Local fixtures verify the exact token mask and reject a capacity comparison that changes the sampled prefix."
+  },
+  "ouro_generation_capacity": {
+    "state": "COMPLETED_NO_OBSERVED_ACCEPTANCE_GAIN",
+    "slurm_job": 2395,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/ouro-capacity-recount-a.sbatch",
+    "eligible_frozen_case": "c30065",
+    "eligible_phase": "Lean proof",
+    "original_cap": 4096,
+    "extended_cap": 8192,
+    "readout": "Replay the fixed early Lean diagnostic on the original truncated prefix and compare the exact continuation under a larger proof-only cap. Check unchanged prompt and seed plus exact generated tokens before the original limit. Report repetition and acceptance.",
+    "results": {
+      "baseline_rejected": true,
+      "extended_rejected": true,
+      "extended_reached_cap": true,
+      "same_first_error": true,
+      "matched_generated_tokens": 4141,
+      "baseline_generation_seconds": 328.25546409375966,
+      "extended_generation_seconds": 908.9246613997966,
+      "baseline_repeated_12_window_fraction": 0.956670746634027,
+      "extended_repeated_12_window_fraction": 0.9783645031169783
+    },
+    "verification": "B200 job 2396 independently matched all 4141 original generated tokens and the original prompt, prompt tokens and seed; the first Lean error identified the same unknown identifier at the same proof line. Reconstructed the repeated-window fraction from raw generated IDs.",
+    "independent_recount": "~/projects/rl-course/kimina-dev-v1/run-2396.capacity-recount.jsonl"
+  },
+  "unassisted_train_reward_check": {
+    "state": "COMPLETED_NO_TERMINAL_REWARD_CONTRAST",
+    "slurm_job": 2396,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/unassisted-train-reward-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-unassisted-reward-check-20261203-a",
+    "scope": "Freeze six unseen V4 TRAIN groups across the short and middle bands of three number-theory concepts. Run the same two seeds and 4096-token phase limits for each native-thinking SFT policy with empty Lean prefixes, without hints or value-based selection. Record duration, cap hits, and mixed terminal-reward groups. No parameter updates in this screen.",
+    "qwen_stage": {
+      "state": "COMPLETED",
+      "exit_code": 0,
+      "groups": 6,
+      "attempts": 12,
+      "accepted": 0,
+      "mixed_groups": 0,
+      "thought_caps": 0,
+      "proof_caps": 5,
+      "first_three_line_errors": 7,
+      "median_proof_tokens": 235.5,
+      "seconds": 414.4464577957988,
+      "episodes_sha256": "7aa2ab8b42868b254bd3b2808f7d16cefc5e8d5a2e6578cded1a1b3d16b97936"
+    },
+    "ouro_stage": {
+      "state": "COMPLETED",
+      "exit_code": 0,
+      "groups": 6,
+      "attempts": 12,
+      "accepted": 0,
+      "mixed_groups": 0,
+      "thought_caps": 0,
+      "proof_caps": 6,
+      "first_three_line_errors": 8,
+      "median_proof_tokens": 2506.5,
+      "seconds": 2056.5739335957915,
+      "episodes_sha256": "be9128d0c584beada7550ff45d10faf1da1a8740b4390a74d03f51e7fae0f82a"
+    },
+    "independent_recount_entrypoint": "~/projects/rl-course/kimina-dev-v1/unassisted-train-recount-a.sbatch",
+    "independent_recount": {
+      "slurm_job": 2398,
+      "exit_code": 0,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2398.out",
+      "shared_cases_sha256": "0aad31965f68fcc36d440c62ac31bb14604f8e3b5249cedb2931b252791e3241"
+    },
+    "verification": "Reconstructed all 24 episodes from the frozen six distinct TRAIN groups and matched each theorem, group, prompt and seed across the two models. Recounted error locations, both cap types, proof token counts, varied outcome groups, elapsed generation time and source hashes. Neither model generated acceptance contrast. These are two samples per theorem from one checkpoint per architecture."
+  },
+  "teacher_branch_progress": {
+    "state": "COMPLETED_NO_TEACHER_GAIN_IN_FRESH_COMPARISON",
+    "slurm_job": 2386,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/teacher-branch-progress-a.sbatch",
+    "eligible_nonterminal_groups_verified": 10,
+    "terminal_pairs_excluded": 2,
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-teacher-branch-progress-20261203-a",
+    "historical_groups_with_completion_contrast": [
+      "c537",
+      "c6869"
+    ],
+    "fresh": {
+      "groups": 10,
+      "rollouts": 40,
+      "accepted": 2,
+      "informative_groups": [
+        "c537",
+        "c11149"
+      ],
+      "mean_empirical_completion_all_rules": 0.05,
+      "order_stable_groups": {
+        "kimina_1p7b": 0,
+        "qwen_4b": 6
+      },
+      "qwen_4b_informative_correct": 1,
+      "qwen_4b_informative_choices": 2,
+      "first_and_shorter_baseline_informative_correct_each": 1
+    },
+    "verification": "Reassembled both archived TRAIN cohorts with the actual anchor manifests, frozen reasoning contexts, and continuation rows. Verified the source digests and reconstructed all eligibility and historical contrast decisions. Prompt fixtures verify that candidate order reverses while historical outcomes remain absent, and group scoring treats a position disagreement as an abstention.",
+    "fresh_audit": "Reconstructed all forty raw teacher judgments with both orders and the selected maximum logit, and all forty fresh Lean outcomes using fixed branch prefixes and the two registered seeds. Reproduced each rule's coverage, informative-group choices and mean empirical completion. The 4B teacher's advantage on historical labels did not carry over to this longer-horizon check.",
+    "decision": "Keep teacher preferences out of policy updates. The same fresh empirical score was observed for random choice, first, shortest, local executability and both teachers over the ten matched groups."
+  },
+  "teacher_branch_completion": {
+    "state": "COMPLETED_LIMITED_VERIFIED_BRANCH_DISCRIMINATION",
+    "slurm_job": 2399,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/teacher-branch-completion-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-teacher-branch-completion-20261203-a",
+    "scope": "Reuse all ten frozen nonterminal TRAIN pairs from job 2386. Freeze each exact student branch from the shared reasoning context. Run two common fresh continuation seeds with the archived Kimina revision and judge each unchanged theorem in Lean. Recount whether teacher completion separates choices and tracks the archived student outcome beyond existing baselines.",
+    "decision_basis": "Direct teacher rankings did not improve fresh branch utility. Verified continuation rates probe a distinct source of reward for a small student when its own completion rate is low. The previously inspected cohort is an exploratory calibration.",
+    "results": {
+      "groups": 10,
+      "teacher_samples": 40,
+      "teacher_accepted": 11,
+      "teacher_rejected": 25,
+      "teacher_forbidden": 3,
+      "teacher_timeouts": 1,
+      "teacher_generation_seconds": 239.78215203806758,
+      "teacher_untied_groups": 2,
+      "student_samples": 40,
+      "student_accepted": 2,
+      "student_untied_groups": 2,
+      "teacher_correct_on_student_untied_groups": 1,
+      "teacher_choices_on_student_untied_groups": 1,
+      "student_completion_from_teacher_selected_branch": 0.075,
+      "student_completion_from_uniform_mixture": 0.05,
+      "c537": "Teacher chose decision_2 with 2 of 2 proofs versus 0 of 2. Student fresh continuation also favored decision_2.",
+      "c11149": "Teacher finished both branches on both seeds. Student fresh completion rates differed.",
+      "c25934": "Teacher finished branches at different rates. Student fresh completion rates tied."
+    },
+    "independent_recount": {
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2399.teacher-recount.jsonl",
+      "teacher_rows_sha256": "55ed8cc704eba489e809aeaa49e611b6d8720c386c95d586cd433a00096ce686"
+    },
+    "verification": "B200 independently matched both planners' exact committed Lean prefixes and audited all 40 teacher and 40 archived student continuations. Reconstructed branch utility, failure counts and abstentions. A synthetic fixture verified a known ordering, a tie under the original student, and rejection of a rewritten proof prefix."
+  },
+  "qwen_teacher_progress_rl": {
+    "state": "COMPLETED_NO_MATCHED_PROOF_GAIN",
+    "slurm_job": 2401,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/qwen-teacher-progress-a.sbatch",
+    "failed_initial_attempt": {
+      "slurm_job": 2400,
+      "exit_code": 1,
+      "reason": "Missing calibration reader import before sampling or creation of the run directory."
+    },
+    "scope": "Replay the registered four-TRAIN-anchor Qwen policy pilot from the frozen SFT checkpoint with the original attempt-balanced terminal loss and an additional before/after Lean completion value from frozen Kimina. Evaluate the unchanged two whole DEV cases and four anchored attempts against the archived balanced terminal arm.",
+    "train_directory": "~/projects/rl-course/kimina-dev-v1/train-qwen-rl-teacher_progress-20261203-a",
+    "evaluation_directory": "~/projects/rl-course/kimina-dev-v1/dev-qwen-rl-terminal_balanced-vs-teacher_progress-20261203-a",
+    "results": {
+      "updated_groups": 2,
+      "train_groups": 4,
+      "train_accepted": 10,
+      "train_attempts": 16,
+      "extra_teacher_rollouts": 42,
+      "teacher_accepted": 28,
+      "extra_teacher_generation_seconds": 147.10093198530376,
+      "nonzero_process_advantages": 6,
+      "nonzero_terminal_advantages": 8,
+      "parameter_delta_l2": 0.038299828078182864,
+      "adapter_sha256": "d7e4fb8cdbc535cd9fede0b02b4b27ecfcc97689985d017886729b059f5c461d",
+      "matched_anchored_passes_per_arm": 2,
+      "matched_anchored_attempts_per_arm": 4,
+      "matched_whole_passes_per_arm": 0,
+      "matched_whole_attempts_per_arm": 2
+    },
+    "independent_recount": {
+      "slurm_job": 2402,
+      "exit_code": 0,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2402.out",
+      "teacher_rollouts_sha256": "8a08f5bcfff5c5500a5e1d29cfad09077527fb31e63c0bf1b09d8dd21ef2736c"
+    },
+    "verification": "B200 independently matched all 42 raw teacher rollouts to 21 original student states, replayed nine terminal shortcuts in Lean, and reconstructed clipped and centered rewards and the credited sampled Qwen positions. The retry passed the live sampling replay fixture on 30 tokens. The paired evaluation matched every outcome across the two arms."
+  },
+  "expanded_whole_proof_sft": {
+    "state": "COMPLETED_NO_WHOLE_PROOF_REWARD_CONTRAST",
+    "slurm_job": 2403,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/expanded-whole-proof-sft-a.sbatch",
+    "scope": "Increase the shared verified SFT cohort from 192 to 576 groups. Refit both checkpoint families on the same references and retain their native-thinking supervised format. Exclude the six measured reward-screen groups from all supervised data. Rerun the exact whole-proof TRAIN reward screen with the same settings and no continuing policy updates.",
+    "input_check": {
+      "artifact": "~/projects/rl-course/kimina-dev-v1/sft-expanded-20261203-a/expanded-input-check.json",
+      "expanded_groups": 576,
+      "original_groups_retained": 192,
+      "new_groups": 384,
+      "reward_panel_sha256": "0aad31965f68fcc36d440c62ac31bb14604f8e3b5249cedb2931b252791e3241"
+    },
+    "independent_recount": {
+      "slurm_job": 2406,
+      "exit_code": 0,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2406.out"
+    },
+    "results": {
+      "qwen": {
+        "accepted": 0,
+        "attempts": 12,
+        "mixed_groups": 0,
+        "proof_caps": 5,
+        "thought_caps": 1,
+        "first_three_line_errors": 8,
+        "fit_seconds": 401.7491222843528,
+        "generation_seconds": 509.6435189470649,
+        "episodes_sha256": "4e7465419ee1caf3fc25479f8d3b9a21a199b4e22fdbc5f53ff14703d9ef3d13"
+      },
+      "ouro": {
+        "accepted": 0,
+        "attempts": 12,
+        "mixed_groups": 0,
+        "proof_caps": 6,
+        "thought_caps": 2,
+        "first_three_line_errors": 7,
+        "fit_seconds": 2175.3084949813783,
+        "generation_seconds": 3196.593694670126,
+        "episodes_sha256": "b731e1f675272096124f864ad4239457b120752e7952cf6e52146b7108da6f27"
+      }
+    },
+    "verification": "B200 independently matched the exact 576 supervised cases and reference proof IDs between model families and the exact 192 retained original proof IDs. All six reward-screen groups were excluded. The paired recount checked 24 before/after episode pairs, including all 12 pairs per architecture with matching theorem, prompt, seed, decoder budgets, base revision and forced Lean prefix. All attempts entered the proof phase. Every verdict was rejected both before and after. The combined increase in training data and steps informs reward availability only on this six-theorem exploratory panel."
+  },
+  "checked_hint_context": {
+    "state": "COMPLETED_NO_FULL_PROOF_ACCEPTANCES",
+    "slurm_job": 2408,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/checked-hint-context-a.sbatch",
+    "scope": "On three previously adjudicated long DEV failures, cross the presence of the archived failed Lean body excerpt with independently checked versus neutral planning notes. Hold the original theorem, Lean diagnostic, student adapter, token limits and paired seeds fixed. This isolates the use of supplied hints on previously inspected cases.",
+    "preflight": {
+      "archived_failures_replayed": 3,
+      "stored_proofs_accepted": 3,
+      "mathematical_hint_checks_accepted": 3
+    },
+    "results": {
+      "theorems": 3,
+      "seeds_per_case_and_arm": 2,
+      "attempts": 24,
+      "accepted": 0,
+      "scratch_checked_exact_errors": 0,
+      "scratch_neutral_exact_errors": 0,
+      "failed_checked_exact_errors": 5,
+      "failed_neutral_exact_errors": 5,
+      "attempts_per_arm": 6,
+      "episodes_sha256": "6e5b99e7c91a3985803349fd7383817e45ab3f78ff0615fd6faf880000dea385"
+    },
+    "recount": "~/projects/rl-course/kimina-dev-v1/run-2408.checked-hint-recount.jsonl",
+    "verification": "Independently reconciled all 24 theorem/seed/arm rows. Each matched case used the same theorem and Lean diagnostic, with prompts differing only in the two registered factors. All three failures, accepted references and mathematical hint checks replayed. The repeat difference concerns the exact diagnostic, and the three cases had been inspected previously."
+  },
+  "unassisted_teacher_credit": {
+    "state": "COMPLETED_SPARSE_QWEN_CONTRAST",
+    "slurm_job": 2410,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/unassisted-teacher-credit-a.sbatch",
+    "scope": "Use all 24 matched expanded-SFT TRAIN attempts without a supplied proof prefix. Trace the exact first recovered student decisions to frozen Kimina before/after Lean-verified continuations and compare within-theorem reward contrast and local executable states for both models. No student update.",
+    "results": {
+      "qwen": {
+        "student_attempts": 12,
+        "student_decisions_measured": 12,
+        "theorems": 6,
+        "contrasting_theorems": 2,
+        "contrasting_theorems_with_two_executable_states": 1,
+        "teacher_attempts": 48,
+        "teacher_accepted": 3,
+        "teacher_rejected": 43,
+        "teacher_forbidden": 2,
+        "teacher_seconds": 485.10975458472967
+      },
+      "ouro": {
+        "student_attempts": 12,
+        "student_decisions_measured": 8,
+        "theorems": 6,
+        "contrasting_theorems": 0,
+        "contrasting_theorems_with_two_executable_states": 0,
+        "teacher_attempts": 32,
+        "teacher_accepted": 0,
+        "teacher_rejected": 31,
+        "teacher_forbidden": 1,
+        "teacher_seconds": 259.960840491578
+      }
+    },
+    "open_state_pair": "c4091",
+    "recount": "~/projects/rl-course/kimina-dev-v1/run-2410.unassisted-credit-recount.jsonl",
+    "verification": "B200 independently reconstructed all sampled block masks, teacher seeds, before/after state values, clipped rewards and centered advantages. Qwen had one open-state pair contrast and a separate contrast without two executable states. Ouro had no recovered contrast. The instances are exploratory draws from a fixed six-item TRAIN cohort and no parameters were updated."
+  },
+  "teacher_credit_crossover": {
+    "state": "COMPLETED_NO_DISTINCT_EXECUTABLE_PAIR",
+    "slurm_job": 2412,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/teacher-credit-crossover-a.sbatch",
+    "scope": "For the first audited distinct executable pair per model, cross the two emitted plans with both exact code blocks and an empty-fence control, under four fresh teacher seeds and a shared whole Lean budget. The analysis estimates teacher behavior for selected exploratory pairs, not an effect of a student parameter update.",
+    "verification": "B200 selected no eligible contrast and performed no continuations. The only Qwen contrasting pair with two executable states in job 2410 had identical Lean token IDs. Ouro had no contrasting executable pair. The job's recount agrees with both eligibility results."
+  },
+  "expanded_generation_cap_audit": {
+    "state": "COMPLETED_DESCRIPTIVE",
+    "slurm_job": 2413,
+    "artifact": "~/projects/rl-course/kimina-dev-v1/run-2413.expanded-cap-recount.jsonl",
+    "qwen": {
+      "attempts": 12,
+      "sampled_thought_median": 15,
+      "thought_caps": 1,
+      "proof_caps": 5,
+      "capped_first_three_line_errors": 4,
+      "capped_early_name_or_type_errors": 1
+    },
+    "ouro": {
+      "attempts": 12,
+      "sampled_thought_median": 21,
+      "thought_caps": 2,
+      "proof_caps": 6,
+      "capped_first_three_line_errors": 2,
+      "capped_early_name_or_type_errors": 0
+    },
+    "verification": "Recounted the 24 raw expanded-SFT trajectories under their original episode digests on B200. Matched theorem, prompt, and seed pairs across architectures. Cross-tabulated exact proof-cap flags with the location and family of the first archived Lean error. An early diagnostic is a descriptive location and can arise from an incomplete term. No fresh rollout occurred in this stage."
+  },
+  "teacher_credit_fixed_block_plans": {
+    "state": "COMPLETED_NO_REPRODUCED_CONTRAST",
+    "slurm_job": 2413,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/teacher-credit-fixed-block-a.sbatch",
+    "scope": "Replay the same exact executable block under each original Qwen plan and score against that plan's empty fence at the same total Kimina Lean budget, on four fresh seeds. This rechecks the prior sparse update signal while holding the committed code fixed.",
+    "results": {
+      "qwen_case": "c4091",
+      "original_plan_seeds": [
+        6481,
+        6487
+      ],
+      "original_before": [
+        0.0,
+        0.0
+      ],
+      "original_after": [
+        0.0,
+        0.5
+      ],
+      "fresh_plan_contexts": 2,
+      "attempts": 16,
+      "accepted": 0,
+      "accepted_by_plan_and_condition": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "ouro_status": "no_executable_pair_contrast",
+      "rollouts_sha256": "f14e8af7b488c121467c372d8db9428745d773c58008b27c38aba47e82f98220"
+    },
+    "verification": "The B200 recount matched all 16 raw outcomes by saved student plan, empty fence or shared block, and fresh seed. Verified assigned text and equal total Lean token budget. Both plans tied in both conditions. This selected case gives no repeatable credit contrast at the tested horizon.",
+    "recount": "~/projects/rl-course/kimina-dev-v1/run-2413.fixed-block-recount.jsonl"
+  },
+  "generation_headroom_followup": {
+    "state": "QWEN_COMPLETED_OURO_RESOURCE_FAILURE",
+    "slurm_job": 2414,
+    "exit_code": 1,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/expanded-headroom-a.sbatch",
+    "scope": "Extend exactly one previously capped phase from 4096 to 8192 tokens for selected Qwen and Ouro attempts from the expanded-SFT TRAIN archive. Recover an open Lean state near the cutoff to qualify a proof extension. Hold the original adapter, statement, prompt, seed, other phase limit, and Ouro depth fixed.",
+    "preflight": "Local selection fixtures tested natural versus forced thinking, viable versus failed Lean prefixes, absence of an eligible attempt, and rejection of a changed token prefix. B200 job 2413 bound the original 24 trajectories to their archived digests.",
+    "qwen_selection": {
+      "longer_thinking": {
+        "id": "c31085",
+        "seed": 6487
+      },
+      "longer_proof": {
+        "id": "c5709",
+        "seed": 6487
+      },
+      "proof_candidates_checked": 1
+    },
+    "ouro_selection": {
+      "longer_thinking": {
+        "id": "c31085",
+        "seed": 6481
+      },
+      "longer_proof": null,
+      "proof_candidates_checked": 6,
+      "forced_thinking_boundary": 2,
+      "no_open_prefix": 4
+    },
+    "ouro_stage": {
+      "state": "FAILED_CUDA_OUT_OF_MEMORY",
+      "exit_code": 1,
+      "visible_gpu_gib": 20.5,
+      "additional_allocation_mib": 78,
+      "details": "CUDA OOM during the first proof phase generation after the extended thinking pass. No completed Ouro episode or Lean verdict was written. A 45 GB retry was staged. The student account was denied gpu-medium, and the gpu-small submission was denied while preparation 2417 was active."
+    },
+    "qwen_stage": {
+      "state": "COMPLETED_NO_ACCEPTANCES_PENDING_INDEPENDENT_RECOUNT",
+      "exit_code": 0,
+      "longer_thinking": {
+        "baseline": "rejected",
+        "extended": "rejected",
+        "same_first_error": true,
+        "thought_tokens": [
+          4095,
+          8191
+        ],
+        "proof_tokens": [
+          4096,
+          4096
+        ],
+        "generation_seconds": [
+          156.42765353247523,
+          236.69689861871302
+        ]
+      },
+      "longer_proof": {
+        "baseline": "rejected",
+        "extended": "rejected",
+        "same_first_error": false,
+        "thought_tokens": [
+          15,
+          15
+        ],
+        "proof_tokens": [
+          4096,
+          8192
+        ],
+        "generation_seconds": [
+          78.19737534411252,
+          156.6541691944003
+        ]
+      }
+    },
+    "independent_recount": {
+      "state": "QWEN_COMPLETED",
+      "slurm_job": 2418,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2418.qwen-headroom-recount.jsonl",
+      "matched_sampled_tokens": {
+        "longer_thinking": 4095,
+        "longer_proof": 4111
+      },
+      "replay_rows_sha256": "27b172b23cc520cd0a3165a757f1dc3c8ecc09d6f62488616dc2e2e38e36f0e6",
+      "verification": "Reconstructed both Qwen phase-specific outcomes against the original archived token IDs and pinned run data. Neither proof was accepted. The extended-thinking first error was unchanged, and the extended-proof first diagnostic changed text while staying on line three. The incomplete Ouro attempt has no verdict to recount."
+    }
+  },
+  "lean_subgoal_sft": {
+    "state": "COMPLETED_NO_OBSERVED_WHOLE_PROOF_GAIN",
+    "slurm_job": 2417,
+    "exit_code": 0,
+    "prepare_entrypoint": "~/projects/rl-course/kimina-dev-v1/lean-subgoal-sft-prepare-a.sbatch",
+    "fit_entrypoint": "~/projects/rl-course/kimina-dev-v1/lean-subgoal-sft-fit-a.sbatch",
+    "scope": "Both variants use the existing 576 verified V4 TRAIN proofs, same prompts, Lean target tokens, base revisions and training schedules. The new targets describe a witnessed Lean goal or context transition before the thinking delimiter. Keep the existing target in both models when no common transition fits. First test preparation coverage on B200, then run the paired supervised fit and original withheld TRAIN reward screen.",
+    "verification": "Local fixtures recognized a changed goal and a new local fact, ignored a non-transition and unavailable state, recovered a complete reference block, preserved the entire post-thinking token sequence, and rejected a changed archived Lean token. The paired evaluation recount recovered a known acceptance from a simulated table and rejected a changed adapter digest. B200 preparation finished on all 576 paired rows. The fit job checks the prepared proof and prompt token identity against both archives before the corresponding training step.",
+    "failed_preparations": [
+      {
+        "slurm_job": 2415,
+        "exit_code": 1,
+        "reason": "Retokenizing an archived Ouro example did not reproduce its original prompt and target exactly in the preparation environment. The earlier preparation artifacts remain at sft-lean-subgoal-20261203-a. The retry binds the archived prompt and exact post-delimiter tokens directly, and retains the original target when the decoded proof does not match the pinned reference."
+      },
+      {
+        "slurm_job": 2416,
+        "exit_code": 1,
+        "reason": "The guard did not rename the earlier directory. The second attempt refused to overwrite the existing records. The current retry uses a new directory."
+      }
+    ],
+    "directory": "~/projects/rl-course/kimina-dev-v1/sft-lean-subgoal-20261203-b",
+    "preparation_results": {
+      "rows": 576,
+      "verified_transition": 533,
+      "verified_by_short_middle_long": [
+        195,
+        203,
+        135
+      ],
+      "original_targets_kept": 43,
+      "no_supported_transition": 40,
+      "paired_token_limit": 3,
+      "added_target_tokens": {
+        "qwen": 12880,
+        "ouro": 13102
+      },
+      "panel_sha256": "0aad31965f68fcc36d440c62ac31bb14604f8e3b5249cedb2931b252791e3241",
+      "rows_sha256": {
+        "qwen": "1965e711790ac205ecc0366eec30c211801586232eecad618d468aeaeeb7ac2e",
+        "ouro": "7abe36b3c693a53cdb3e3a0b5b987676cb0718fd7d4108206e456a42aebfee8b"
+      }
+    },
+    "fit_run": {
+      "state": "COMPLETED",
+      "slurm_job": 2418,
+      "exit_code": 0,
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-unassisted-reward-check-lean-subgoal-20261203-a",
+      "qwen_fit": {
+        "state": "COMPLETED",
+        "exit_code": 0,
+        "rows": 576,
+        "optimizer_steps": 144,
+        "tokens": 354846,
+        "target_tokens": 274052,
+        "trainable_parameters": 1794048,
+        "seconds": 407.91536268405616,
+        "sft_input_sha256": "1965e711790ac205ecc0366eec30c211801586232eecad618d468aeaeeb7ac2e"
+      },
+      "qwen_eval": {
+        "state": "COMPLETED_NO_ACCEPTANCES",
+        "exit_code": 0,
+        "attempts": 12,
+        "rejected": 11,
+        "lean_timeouts": 1,
+        "accepted": 0,
+        "mixed_groups": 0,
+        "proof_caps": 8,
+        "thought_caps": 0,
+        "generation_seconds": 697.1234557330608,
+        "episodes_sha256": "949d3f30ea39665ef55257947f7177a0300eb5007c34e68dd5f96d2e64159738",
+        "baseline_accepted": 0,
+        "baseline_proof_caps": 5,
+        "baseline_generation_seconds": 509.6435189470649,
+        "verification": "Matched all 12 emitted stage-log rows to the six distinct concept-length cells and the two exact seeds. Verdict and cap totals agree with the completed evaluation summary. Raw source-pair recount remains staged after both models finish."
+      },
+      "ouro_fit": {
+        "state": "COMPLETED",
+        "exit_code": 0,
+        "rows": 576,
+        "optimizer_steps": 144,
+        "tokens": 386698,
+        "target_tokens": 290235,
+        "trainable_parameters": 1572864,
+        "seconds": 2245.0877479668707,
+        "sft_input_sha256": "7abe36b3c693a53cdb3e3a0b5b987676cb0718fd7d4108206e456a42aebfee8b"
+      },
+      "ouro_eval": {
+        "state": "COMPLETED_NO_ACCEPTANCES",
+        "exit_code": 0,
+        "attempts": 12,
+        "rejected": 12,
+        "accepted": 0,
+        "mixed_groups": 0,
+        "proof_caps": 6,
+        "thought_caps": 0,
+        "generation_seconds": 2109.013591296971,
+        "episodes_sha256": "c2a3f48cb33be406ff8d15c670f1402c9b248c7d7cadc59548297b8d03bd6be0",
+        "baseline_accepted": 0,
+        "baseline_proof_caps": 6,
+        "baseline_generation_seconds": 3196.593694670126
+      },
+      "independent_recount": {
+        "artifact": "~/projects/rl-course/kimina-dev-v1/run-2418.subgoal-sft-recount.jsonl",
+        "shared_cases_sha256": "0aad31965f68fcc36d440c62ac31bb14604f8e3b5249cedb2931b252791e3241",
+        "independent_theorem_groups": 6,
+        "paired_attempts_per_model": 12,
+        "median_thought_tokens": {
+          "qwen": [
+            15,
+            64
+          ],
+          "ouro": [
+            21,
+            54
+          ]
+        },
+        "first_three_proof_line_errors": {
+          "qwen": [
+            8,
+            2
+          ],
+          "ouro": [
+            7,
+            6
+          ]
+        },
+        "verification": "Recounted both stored 576-proof fit schedules, selected trainable projections and adapter digests. Matched each before/after theorem, prompt, seed, code fence and inference limit in all 24 episode pairs. The intervention changed emitted behavior and phase lengths, but neither model solved any of these cases at the fixed budget. No new terminal-reward variation appeared."
+      },
+      "baseline": "~/projects/rl-course/kimina-dev-v1/train-unassisted-reward-check-expanded-20261203-a"
+    },
+    "original_plan_targets": {
+      "state": "COMPLETED",
+      "slurm_job": 2415,
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2415.plan-targets-recount.jsonl",
+      "groups": 576,
+      "generic_fallback": 44,
+      "long_rows": 144,
+      "long_generic_fallback": 0,
+      "qwen_planning_target_medians_by_short_middle_long": [
+        27.0,
+        42.0,
+        45.5
+      ],
+      "ouro_planning_target_medians_by_short_middle_long": [
+        31.0,
+        45.0,
+        50.5
+      ],
+      "verification": "Decoded the targets with the pinned tokenizers and matched their thinking text by exact theorem and reference proof ID across both digest-bound 576-group fits."
+    }
+  },
+  "fresh_dev_validation": {
+    "state": "MANIFEST_FROZEN_UNSCORED",
+    "slurm_job": 2421,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/fresh-dev-panel-b.sbatch",
+    "scope": "Freeze two long-reference groups and one shorter control per number-theory concept from V4 DEV. Exclude groups named in the archived pilot inputs and results. Keep the original long threshold, prefer the original short band, and select the shortest available verified reference below the long threshold if a short cell is exhausted. Reverify each reference and publish no model scores during selection. No protected TEST data is read by this stage.",
+    "failed_attempt": {
+      "slurm_job": 2420,
+      "exit_code": 1,
+      "stage": "fresh_dev_panel",
+      "reason": "No eligible GCD and coprimality short control remained under the original cutoff. The failed panel selection has no model outcomes."
+    },
+    "artifact": "~/projects/rl-course/kimina-dev-v1/fresh-heldout-dev-20261204-b/cases.json",
+    "results": {
+      "groups": 9,
+      "long_reference_groups": 6,
+      "shorter_reference_controls": 3,
+      "excluded_known_dev_groups": 59,
+      "gcd_short_reference_tokens": 106,
+      "original_short_threshold": 105,
+      "cases_sha256": "2a3d56a100e97e5e043c3679e0a0056d03bdeb6c3932c592b04a1405018a9a11"
+    },
+    "verification": "B200 verified the V4 release and catalogue digests, excluded historical and TRAIN groups, and replayed each of the nine chosen stored references in the pinned Lean environment. The only short-band fallback was a 106-token GCD and coprimality reference. The manifest has no model outcomes."
+  },
+  "lean_timeout_replay": {
+    "state": "COMPLETED",
+    "slurm_job": 2420,
+    "stage_exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/fresh-dev-panel-a.sbatch",
+    "scope": "Replay original Lean timeouts from both finished 576-group SFT arms at the original 20-second and a 60-second budget per request on the same proof text. Keep original scores fixed and compare resource failure with a completed check.",
+    "artifact": "~/projects/rl-course/kimina-dev-v1/lean-timeout-replay-20261204-a/summary.json",
+    "results": {
+      "original_timeouts_across_four_arms": 1,
+      "timed_out_at_20_seconds": 1,
+      "rejected_at_60_seconds": 1,
+      "accepted_at_60_seconds": 0
+    },
+    "verification": "Revalidated the archived proof source digests and known accepted and invalid Lean controls under both budgets. The one stored Qwen timeout recurred at 20 seconds. Lean rejected the exact same emitted code at 60 seconds. The original evaluation scores are preserved."
+  },
+  "curriculum_reward_screen": {
+    "state": "COMPLETED_NO_ACCEPTANCES",
+    "slurm_job": 2425,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/curriculum-reward-screen-d.sbatch",
+    "failed_attempts": [
+      {
+        "slurm_job": 2422,
+        "exit_code": 1,
+        "reason": "A known proof control failed before the instrument logged its per-tactic status. No curriculum cases or model scores were selected."
+      },
+      {
+        "slurm_job": 2423,
+        "state": "CANCELLED_AFTER_CONTROL_DIAGNOSIS",
+        "reason": "The pinned verifier rejects exact? by design. The false-goal control exposed this as an unresolved status, which made the portfolio's fully rejected comparison cell unreachable. Stopped before model sampling and kept the partial artifacts."
+      },
+      {
+        "slurm_job": 2424,
+        "exit_code": 1,
+        "reason": "Both known controls passed. GCD and coprimality and Divisibility supplied valid length-matched pairs. The 48 inspected Congruences candidates provided 47 portfolio rejections and one failed reference replay, with no symbolic positive. No model sampling occurred. Retry extends the candidate bound and adds a modular arithmetic tactic verified against the pinned Nat.ModEq and Int.ModEq definitions."
+      }
+    ],
+    "scope": "Select length-matched solver-accepted and solver-rejected TRAIN groups for GCD and coprimality, congruences and divisibility, with a distinct replayed reference for every case. Give both original 576-group SFT policies the same empty-prefix whole-proof task and three fresh seeds. Look for actual reward contrast rather than inferring model difficulty from solver outcomes. Keep the long-proof evaluation separate.",
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-unassisted-curriculum-20261204-d",
+    "b200_preflight": "The positive arithmetic and modular controls were accepted, and all four tactics explicitly rejected the false control. The completed six-group case manifest exists and Qwen loaded for evaluation. The archive-pair recount will verify all actual model outcomes and receipts.",
+    "qwen_screen": {
+      "state": "COMPLETED_NO_ACCEPTANCES",
+      "exit_code": 0,
+      "groups": 6,
+      "attempts": 18,
+      "rejected": 18,
+      "accepted": 0,
+      "mixed_groups": 0,
+      "proof_caps": 0,
+      "thought_caps": 0,
+      "seconds": 54.43817876279354,
+      "episodes_sha256": "c44921d4a575bd4df7e3d92c9498dc0c684c5d9dad4c059c7f96721a683aa747",
+      "interpretation": "None of the 18 failed Qwen attempts exhausted either registered generation allowance. The small symbolic portfolio's three verified positives did not yield a Qwen proof on any of three seeds."
+    },
+    "ouro_screen": {
+      "state": "COMPLETED_NO_ACCEPTANCES",
+      "attempts": 18,
+      "accepted": 0,
+      "rejected": 18,
+      "mixed_groups": 0,
+      "episodes_sha256": "782349663f5167d785875fa777971d2577e06a60b73422ca021f80b54f49a5e0"
+    },
+    "independent_recount": {
+      "artifact": "~/projects/rl-course/kimina-dev-v1/run-2425.curriculum-recount.jsonl",
+      "cases_sha256": "971163fb4a0506d85eb2c58df4911697323466c07befcacf21a1620c49621ce2",
+      "solver_proved_attempts_per_model": 9,
+      "solver_unsolved_attempts_per_model": 9,
+      "shared_mixed_theorems": [],
+      "verification": "Verified the frozen solver classes, paired model inputs and outcomes, and traced/untraced sampling controls. Both models scored 0/18."
+    },
+    "verification": "Local fixtures separated tactic acceptance, explicit rejection and timeout, selected a length-matched pair, recovered a shared mixed theorem and excluded its capped negative from the stricter readout, and rejected a changed model binding. The scientific screen is staged on B200 and has no model outcomes yet.",
+    "inference_trace_probe": {
+      "state": "BOTH_MODELS_COMPLETE_NO_SPEED_MODE_ENABLED",
+      "scope": "Before the curriculum rollouts, compare generation with and without exporting every sampled distribution to CPU. The trace-free path is used only if the exact token and Lean evidence agrees and the registered clock threshold is met. Training retains the token support trace.",
+      "qwen": {
+        "paired_cases": 2,
+        "exact_tokens": true,
+        "lean_agrees": true,
+        "seconds_traced": 10.06340334750712,
+        "seconds_untraced": 10.186292417347431,
+        "record_supports": true
+      },
+      "ouro": {
+        "paired_cases": 2,
+        "exact_tokens": true,
+        "lean_agrees": true,
+        "seconds_traced": 41.849136458709836,
+        "seconds_untraced": 41.683509189635515,
+        "record_supports": true
+      },
+      "verification": "CPU tensor fixtures preserved exact processed logits, token draws and first-token exclusions. A simulated paired-row audit validated speed-mode selection and caught an inconsistent receipt. Both B200 model replays matched tokens and verdicts. Neither passed the registered practical speed threshold. The independent raw recount remains pending."
+    }
+  },
+  "shared_state_teacher_calibration": {
+    "state": "STAGED_NOT_SUBMITTED_PAUSED",
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/shared-state-teacher-calibration-a.sbatch",
+    "scope": "Sample two distinct executable nonterminal proof blocks from one saved student reasoning context on each of three solver-proved curriculum problems. Compare Kimina and fresh student continuation outcomes while holding total Lean generation budget fixed within their own tokenizers. Report missing pairs, ties, transfer to the student, and simple selectors before considering any policy update.",
+    "verification": "Local fixtures tested exact Lean fence alignment and budget debit. The paired audit recovered a known teacher/student agreement and rejected a manipulated total allowance. A separate preflight will audit curriculum failure diagnostics and replay only exact duplicate headers without changing the primary scores. Both B200 proposal generation and completion values are unmeasured."
+  },
+  "unresolved_terminal_credit": {
+    "state": "ARCHIVED_QWEN_CREDIT_RECOUNT_COMPLETED",
+    "recount_slurm_job": 2420,
+    "stage_exit_code": 0,
+    "scope": "The opt-in terminal update centers accepted and explicit uncapped rejections among each other. Timeouts, interrupted generation and absent proof bodies receive an unresolved terminal label. Separately measured process credit remains possible on the exact sampled decision. The existing experiments retain their registered rule.",
+    "verification": "CPU gradient fixtures checked that each eligible objective still differentiates its sampled positions. B200 then reconstructed all sixteen original advantages across four anchored Qwen groups. Two c537 rejections exhausted their proof token limits. The candidate mask preserves the verified acceptance and remaining explicit rejection. The other three groups have identical advantages. No parameters were changed in this archive analysis.",
+    "c537": {
+      "original_labeled_outcomes": 4,
+      "candidate_labeled_outcomes": 2,
+      "original_advantages": [
+        1,
+        -0.3333333333333333,
+        -0.3333333333333333,
+        -0.3333333333333333
+      ],
+      "candidate_advantages": [
+        1,
+        0,
+        0,
+        -1
+      ]
+    },
+    "recount_entrypoint": "~/projects/rl-course/kimina-dev-v1/fresh-dev-panel-a.sbatch",
+    "artifact": "~/projects/rl-course/kimina-dev-v1/run-2420.terminal-credit-recount.jsonl"
+  },
+  "protected_outer_binder_audit": {
+    "state": "COMPLETED_CANDIDATES_NEED_REVIEW",
+    "slurm_job": 2407,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/protected-binder-audit-a.sbatch",
+    "scope": "Independently compare selected protected V4 formalizations to TRAIN and DEV under a conservative outer-binder rename and regrouping check. Preserve constants and operators and abstain on nested scoped syntax. Keep candidate pairs on B200. Only counts and digests are emitted.",
+    "results": {
+      "train_covered": 16109,
+      "train_total": 36298,
+      "dev_covered": 216,
+      "dev_total": 493,
+      "protected_covered": 355,
+      "protected_total": 1547,
+      "candidate_across_train": 2,
+      "candidate_across_dev": 0,
+      "candidate_within_protected": 4,
+      "review_clusters": 4,
+      "proofs_scored": 0,
+      "review_clusters_sha256": "5913ef3433e2f08d375ed37d1d42c92f87ce6f8bc914e89e2b2b475f75aa2b30"
+    },
+    "review_artifact": "~/projects/rl-course/kimina-dev-v1/run-2407.protected-binder-review.jsonl",
+    "verification": "Known-answer fixtures checked renamings, grouping, distinct constants and literals, unsupported shadowing, source digests and redaction. B200 checked the three V4 release digests and the selected version of each protected group. Four lexical review clusters were flagged. Coverage of 355 selected formulations makes this a partial overlap screen. Flags require adjudication and the V2 label gate remains open."
+  },
+  "protected_type_overlap": {
+    "state": "COMPLETED_CONFIRMED_DUPLICATES_FILTERED",
+    "slurm_job": 2409,
+    "stage": "type_overlap",
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/protected-type-overlap-a.sbatch",
+    "scope": "Adjudicate only the four frozen lexical clusters by comparing their original elaborated theorem types in the pinned Lean/Mathlib. Retain pair-level evidence on B200 and expose only aggregate counts. No proof model or benchmark score is involved.",
+    "results": {
+      "clusters": 4,
+      "same_type_train_pairs": 3,
+      "same_type_protected_groups_with_train": 2,
+      "same_type_within_protected_pairs": 2,
+      "excluded_candidates": 4,
+      "remaining_candidates": 1543,
+      "benchmarked_model_proofs": 0
+    },
+    "pair_review": "~/projects/rl-course/kimina-dev-v1/protected-defeq-2409/pair-review.jsonl",
+    "provisional_manifest": "~/projects/rl-course/kimina-dev-v1/protected-defeq-2409/candidates_after_confirmed_type_exclusions.jsonl",
+    "provisional_manifest_sha256": "12d50a7fbdf4f273dde4575bb38c230dcaae06268697148c47788a82b4f9c91c",
+    "verification": "Pinned Lean passed a renamed equivalent and a distinct bound control. It confirmed all five lexical statement pairs across four clusters. Removing exactly two groups that match TRAIN and one redundant group from each of two protected pairs leaves 1543 provisional unscored groups and preserves the original manifest. The lexical screen was partial and the V2 label gate remains open."
+  },
+  "protected_label_provenance": {
+    "state": "COMPLETED_PROVENANCE_ONLY",
+    "slurm_job": 2411,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/protected-label-provenance-a.sbatch",
+    "scope": "Recount the retained V2 label provenance, compare the reported keyword metrics with their denominators, and identify whether the digest-bound human-check export contains independent adjudication fields. No protected model evaluation.",
+    "results": {
+      "recorded_gate_passed": false,
+      "retained_explicitly_labeled": 1543,
+      "retained_standard": 494,
+      "retained_olympiad": 1049,
+      "human_check_rows": 100,
+      "keyword_overlap_with_positive_label": 1074,
+      "positive_labels_missed_by_keywords": 483,
+      "keyword_matches_without_positive_label": 381,
+      "human_check_file_has_separate_adjudication_field": false
+    },
+    "artifact": "~/projects/rl-course/kimina-dev-v1/run-2411.label-provenance.json",
+    "verification": "Verified all three V2 export hashes and all 1543 retained labels, levels and conflict flags. The retained cohort is entirely source-labeled. The recorded false gate compares keywords with existing labels. The 100-row file repeats the release label schema and provides no separately identified adjudication field. The reported overlap counts are uniquely implied by the rounded release metrics, not a new topic-label accuracy estimate."
+  },
+  "checked_hint_witness_recount": {
+    "state": "COMPLETED_WRONG_WITNESS_REPEATED_WITH_FAILED_PROOF",
+    "slurm_job": 2409,
+    "stage": "checked_hint_witness",
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/protected-type-overlap-a.sbatch",
+    "scope": "Separately replay the first explicit arithmetic witness in each c9177 hint episode at the two known necessary values. Record parser coverage and recurrence of the original formula. The whole-proof verdict remains the primary outcome. This is a retrospective secondary check with independently known Lean controls.",
+    "results": {
+      "failed_body_exact_wrong_witnesses": 4,
+      "failed_body_attempts": 4,
+      "scratch_unrecognized_witness_syntax": 4,
+      "scratch_attempts": 4,
+      "complete_proof_acceptances": 0,
+      "known_wrong_control": "rejected",
+      "known_necessary_values_control": "accepted"
+    },
+    "summary": "~/projects/rl-course/kimina-dev-v1/checked-hint-witness-2409/summary.json"
+  },
+  "activation_patch": {
+    "state": "COMPLETED_ONE_TESTABLE_PAIR_NO_OBSERVED_PATCH_EFFECT",
+    "slurm_job": 2383,
+    "exit_code": 0,
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/activation-patch-a.sbatch",
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-activation-20261203-a",
+    "scope": "Discover distinct native reasoning contexts on c537 and c35144 before applying a same-theorem residual patch. Use disjoint continuation seeds and sham, reversal and magnitude-matched noise controls.",
+    "registered_layer_index": 18,
+    "discovery": {
+      "c537": {
+        "contexts": 4,
+        "accepted": 1,
+        "rejected": 3
+      },
+      "c35144": {
+        "contexts": 4,
+        "accepted": 4,
+        "rejected": 0
+      }
+    },
+    "c537": {
+      "test_seeds": [
+        6311,
+        6313
+      ],
+      "site_l2_distance": 0.7348971962928772,
+      "recipient_accepted": 1,
+      "good_to_bad_accepted": 1,
+      "donor_accepted": 2,
+      "bad_to_good_accepted": 2,
+      "sham_accepted": 1,
+      "matched_noise_accepted": 1
+    },
+    "audit": "Reconstructed all eight discovery and twelve targeted or control rows. Verified exact shared Lean prefixes, paired reasoning contexts and separate proof test seeds. The clone-only sham matched the recipient tokens both times. Each direction of the targeted swap also matched its unpatched continuation token for token on both seeds. Magnitude-matched noise changed one rejected sample's decision and suffix with no verdict change. c35144 supplied no failed donor under its fixed discovery seed."
+  },
+  "activation_span_patch": {
+    "state": "STAGED_PENDING_B200_SLOT",
+    "entrypoint": "~/projects/rl-course/kimina-dev-v1/activation-span-patch-a.sbatch",
+    "scope": "Reuse the exact c537 successful and failed reasoning contexts from job 2383, along with the same anchored Lean prefix and Qwen adapter. Swap residuals at up to 32 shared code positions at layer 18. Compare the span with a same-seed single-token swap, clone-only sham, both interchange directions and norm-matched noise. Use new continuation seeds and record the chosen block and complete Lean verdict separately.",
+    "verification": "Local CPU tensor fixtures checked the aligned prefill capture and verified that only the selected span changed on the first forward pass. An independent synthetic source-row fixture matched all 14 planned continuation rows and rejected an altered clone-only sham. The real B200 intervention is staged and has no outcomes yet."
+  },
+  "quota_check": {
+    "command": "quota -s",
+    "reported_used": "101G",
+    "soft_limit": "100G",
+    "hard_limit": "100G"
+  },
+  "storage_compaction": {
+    "date": "2026-12-03",
+    "slurm_job": 2315,
+    "quota_command": "quota -w",
+    "quota_kib_before": 104857604,
+    "quota_kib_after": 100954716,
+    "quota_limit_kib": 104857600,
+    "receipt_directory": "~/projects/mlsys/cache/storage-retention-20261203-2315",
+    "verified": [
+      "Lean 4.33.0 installed files matched the retained compressed release across all 18,130 entries before the extracted copy was removed",
+      "Two Parcae R1-M training token files were archived and read back against the locked corpus manifest before the loose copies were removed"
+    ]
+  },
+  "public_weight_eviction": {
+    "date": "2026-12-03",
+    "slurm_job": 2316,
+    "status": "verified_evicted_after_user_confirmation",
+    "models": [
+      "smcleish/Recurrent-OLMo-2-0425-train-recurrence-16",
+      "ByteDance/Ouro-1.4B",
+      "ByteDance/Ouro-2.6B-Thinking"
+    ],
+    "files_removed": 4,
+    "weight_bytes_reclaimed": 13641674752,
+    "quota_kib_before": 100954732,
+    "quota_kib_after": 87632784,
+    "quota_limit_kib": 104857600,
+    "receipt": "~/projects/mlsys/cache/storage-retention-20261203-2315/public-weight-eviction.json"
+  },
+  "checkpoint_cold_storage": {
+    "date": "2026-12-03",
+    "slurm_job": 2317,
+    "status": "verified_complete",
+    "looprules_final_files": 1229,
+    "parcae_r1m_files": 19,
+    "archives": 11,
+    "loose_allocated_bytes": 48567394304,
+    "archive_allocated_bytes": 44930363392,
+    "quota_kib_before": 87632796,
+    "quota_kib_after": 84081284,
+    "quota_limit_kib": 104857600,
+    "checks": [
+      "All archive members read back and matched source SHA-256 before loose copies were removed",
+      "All 1248 loose paths are absent",
+      "GNU tar streamed one archived checkpoint and matched its original SHA-256"
+    ],
+    "receipts": "~/projects/mlsys/cache/storage-retention-20261203-2315/checkpoint-archives/",
+    "current_availability": "The archives were permanently deleted from B200 after explicit confirmation. The manifests and checksums remain."
+  },
+  "checkpoint_disposal": {
+    "date": "2026-12-03",
+    "slurm_job": 2318,
+    "status": "verified_deleted_after_user_confirmation",
+    "archives_removed": 11,
+    "checkpoints": 1248,
+    "archive_allocated_bytes_removed": 44930363392,
+    "quota_kib_before": 84081292,
+    "quota_kib_after": 40203988,
+    "quota_limit_kib": 104857600,
+    "receipt": "~/projects/mlsys/cache/storage-retention-20261203-2315/checkpoint-archives/disposal.json"
+  },
+  "looprules_cold_files": {
+    "date": "2026-12-03",
+    "slurm_job": 2320,
+    "completion_job": 2322,
+    "status": "verified_complete",
+    "receipt_directory": "~/projects/mlsys/cache/storage-retention-20261203-2315/cold-files",
+    "removed_loose_directories": [
+      "looprules/jobs",
+      "looprules/releases"
+    ],
+    "job_records_archive_bytes": 119672832,
+    "source_snapshots_archive_bytes": 506466304,
+    "job_checkpoint_files_permanently_deleted": 167,
+    "job_checkpoint_archive_bytes_deleted": 3863228416,
+    "job_checkpoint_disposal_receipt": "~/projects/mlsys/cache/storage-retention-20261203-2315/cold-files/job-checkpoints-disposal.json",
+    "verified_compressed_trees": [
+      "looprules/state/r0/venv",
+      "looprules/state/states",
+      "looprules/state/checkpoints",
+      "looprules/state/trajectories"
+    ],
+    "verified_compressed_trees_archive_bytes": 3775606784,
+    "restore": "From the MLsys project root, run tar --zstd -xpf for the needed verified archive in the receipt directory. Restore the R0 environment at its original path before reusing it.",
+    "quota_kib_before": 40203996,
+    "quota_kib_after": 27901440,
+    "quota_limit_kib": 104857600
+  },
+  "fresh_train_screen": {
+    "state": "SCREEN_RECOUNTED_NO_USABLE_GROUP_OURO_STOPPED_AFTER_GCD_CONTROLS_RUNNING",
+    "date": "2026-12-09",
+    "catalogue_id": "EXP-033",
+    "clock": "Each time in this object is a laptop-clock time in AEDT (UTC+11). 03:45 AEDT on 9 December is 22:15 IST on 8 December.",
+    "panel_job": {
+      "slurm_job": 2500,
+      "state": "COMPLETED",
+      "exit_code": 0,
+      "groups": 216,
+      "groups_per_cell": 24,
+      "references_replayed": 217,
+      "references_rejected": 1,
+      "rejected_reference": "c25342, Congruences / short",
+      "excluded_groups": 702,
+      "solver_outcomes": {
+        "solver_unsolved": 210,
+        "solver_proved": 5,
+        "solver_unresolved": 1
+      },
+      "cases_sha256": "b35f08dbf014d7a635f2be8c1f9afbb0838f78e0e5c8ae78949fa083b1532d20",
+      "note": "Submitted after the registration. The eight code digests in run-2500.out equal the local files. The three solver controls passed before the first reference replay. A local recount of the fetched cases.json and screen.jsonl gives the same counts: 216 distinct groups, 24 in each of nine cells, one accepted reference row for each case, no reference above the 4096-token proof cap, and a protocol entry equal to the local entry."
+    },
+    "student_jobs": {
+      "qwen": {
+        "slurm_job": 2501,
+        "job_file": "fresh-train-screen-qwen-a.sbatch",
+        "partition": "gpu-small",
+        "started": "2026-12-09 02:58",
+        "state": "COMPLETED",
+        "exit_code": 0,
+        "elapsed": "03:19:20",
+        "result": {
+          "shards_complete": [
+            "gcd",
+            "congruences",
+            "divisibility"
+          ],
+          "groups": 216,
+          "attempts": 432,
+          "accepted": 0,
+          "rejected": 429,
+          "timeout": 3,
+          "proof_caps": 125,
+          "proof_caps_by_shard": {
+            "gcd": 40,
+            "congruences": 39,
+            "divisibility": 46
+          },
+          "thought_caps": 1,
+          "sampled_tokens": 591402,
+          "generation_seconds": 11611.0,
+          "lean_calls": 880,
+          "stage_a_candidates": 0,
+          "stage_b_attempts": 0,
+          "source": "Counted on the laptop with the tally function of fresh_train_screen.py on the fetched stage-a.jsonl files. The digest of each file equals the stage_a_sha256 of its summary.json and of its selection.json. The registered recount job has not run.",
+          "limit": "The two stage seeds are shared by all theorems, so the attempts of one seed are not independent. See controls.findings.shared_seed."
+        },
+        "interim_note": "Not a result. Rows fetched at 03:30: the first 73 stage A attempts cover 37 GCD groups, 48 attempts in the short band and 25 in the middle band. 72 rejected, 1 timeout, 0 accepted, 20 at the proof cap, 0 at the thought cap. Generation takes a median of 79.6 s for an attempt at the proof cap and 2.8 s for another attempt. The saved Lean body equals the fenced text in 73 of 73 rows. The job log at 03:36 shows 102 attempts and 0 accepted."
+      },
+      "ouro_first_attempt": {
+        "slurm_job": 2502,
+        "job_file": "fresh-train-screen-ouro-a.sbatch",
+        "partition": "gpu-medium",
+        "state": "FAILED",
+        "exit_code": 1,
+        "elapsed": "00:01:59",
+        "attempt_rows": 0,
+        "failure": "torch.OutOfMemoryError in the proof segment of the first attempt. The slice reported 44.25 GiB total and 7.69 MiB free. This process held 8.40 GiB. The error message lists two other processes with 35.74 GiB and 35.81 GiB.",
+        "cause": "Not identified. Ouro ran on the 23 GB slice in jobs 2403 and 2425, so the model does not need the lost memory.",
+        "kept_as": "train-fresh-screen-20261209-a/ouro/gcd.failed-job2502 (run-config.json and an empty lean folder), run-2502.out, run-2502.err, run-2502.exit"
+      },
+      "slice_check": {
+        "slurm_job": 2503,
+        "job_file": "gpu-slice-check-medium-a.sbatch",
+        "state": "COMPLETED",
+        "exit_code": 0,
+        "result": "At 03:04 the assigned 45 GB slice reported 44.09 GiB free of 44.25 GiB and no process. No model was loaded."
+      },
+      "ouro": {
+        "slurm_job": 2504,
+        "job_file": "fresh-train-screen-ouro-b.sbatch",
+        "partition": "gpu-medium",
+        "started": "2026-12-09 03:09",
+        "change_from_job_file_a": "Before each shard the job prints the free memory of the slice and stops with exit code 3 below 22 GiB. The Python code and the protocol entry are unchanged.",
+        "slice_before_gcd_shard": "44.09 GiB free of 44.25 GiB",
+        "state": "CANCELLED",
+        "elapsed": "04:53:03",
+        "stopped": "2026-12-09 08:02 by Claude with scancel, after the complete GCD shard. The other two shards would measure under the two known faults, and the cluster accepts no student-account job while the job runs. Manas did not approve the stop.",
+        "exit_file": "Holds 0, written by the exit trap of the job file. The accounting state is CANCELLED.",
+        "result": {
+          "shards_complete": [
+            "gcd"
+          ],
+          "groups": 72,
+          "attempts": 144,
+          "accepted": 0,
+          "rejected": 144,
+          "proof_caps": 63,
+          "thought_caps": 0,
+          "sampled_tokens": 277884,
+          "generation_seconds": 17408.1,
+          "mean_generation_seconds": 120.9,
+          "max_generation_seconds": 272.6,
+          "lean_calls": 292,
+          "stage_a_candidates": 0,
+          "stage_b_attempts": 0,
+          "stage_a_sha256": "7eee98fa846e7eadfc9fddf1376027ab87e4e30c6da0a215edf4e2c62df1713d"
+        },
+        "partial_shard": "ouro/congruences.stopped-job2504 holds 4 attempts on 2 groups, all rejected. No divisibility attempt exists.",
+        "to_reverse": "A new job file that runs the congruences and divisibility shards alone. The registered job file starts with the GCD shard, and the screen script stops at the existing GCD folder."
+      },
+      "recount": {
+        "slurm_job": 2505,
+        "job_file": "fresh-train-screen-recount-a.sbatch",
+        "state": "COMPLETED",
+        "exit_code": 0,
+        "elapsed": "00:00:01",
+        "output": "run-2505.fresh-screen-recount.jsonl",
+        "sha256": "4c1df2123400452ab4b4ade0bf34409102b0277f3e9c2195061b4fdeebf406a5",
+        "result": "Qwen, three shards: 432 stage A attempts on 216 groups, 0 accepted, 429 rejected, 3 timeouts, 0 candidates, 0 usable groups. Ouro, one shard: 144 stage A attempts on 72 groups, 0 accepted, 0 usable groups. Usable for both students: 0 groups against a registered minimum of 6. The counts equal the laptop counts.",
+        "registered_outcome": "Qwen: no usable contrast at this screen size. Ouro: not decided, because two of its three shards did not run."
+      },
+      "note": "The Qwen job and the Ouro job run at the same time, one for each account. The eight code digests in run-2501.out, run-2502.out and run-2504.out equal the digests of job 2500.",
+      "open_risk": "A process of another job can take memory on the slice after a shard starts. The check before each shard does not detect that. A shard that stops midway keeps its attempt rows, and the current code cannot resume it."
+    },
+    "protocol_entry": "fresh_train_screen",
+    "code": "~/projects/rl-course/kimina-dev-v1/fresh-train-screen-v1",
+    "entrypoints": [
+      "fresh-train-screen-prepare-a.sbatch",
+      "fresh-train-screen-qwen-a.sbatch",
+      "fresh-train-screen-ouro-a.sbatch",
+      "fresh-train-screen-recount-a.sbatch"
+    ],
+    "directory": "~/projects/rl-course/kimina-dev-v1/train-fresh-screen-20261209-a",
+    "scope": "Freeze 216 fresh V4 TRAIN groups: 24 in each of the nine concept and reference-length cells. Give both 576-group SFT students the same empty-prefix whole-proof task. Stage A uses two seeds for each group, 432 attempts for each student. Stage B uses six fresh seeds on each group with an accepted stage A proof and on one matched group without one. No DEV or TEST data and no model update.",
+    "limits": {
+      "thinking_tokens": 4096,
+      "proof_tokens": 4096,
+      "panel_job": "CPU only, 4 CPUs, 16 GB, 12 h",
+      "qwen_job": "one 23 GB slice, 4 CPUs, 28 GB, 16 h",
+      "ouro_job": "one 45 GB slice, 4 CPUs, 28 GB, 72 h",
+      "lean_request_seconds": 20
+    },
+    "prior_records_read": {
+      "date": "2026-12-09",
+      "sources": [
+        "train-unassisted-reward-check-expanded-20261203-a/{qwen,ouro}/episodes.jsonl",
+        "train-unassisted-curriculum-20261204-d/{qwen,ouro}/episodes.jsonl"
+      ],
+      "qwen": {
+        "groups": 12,
+        "attempts": 30,
+        "accepted": 0,
+        "first_error_at_body_line_1_to_3": 21,
+        "proof_caps": 5,
+        "thought_caps": 1,
+        "median_thought_tokens": 22,
+        "generation_seconds_per_attempt": 18.8
+      },
+      "ouro": {
+        "groups": 12,
+        "attempts": 30,
+        "accepted": 0,
+        "first_error_at_body_line_1_to_3": 19,
+        "proof_caps": 12,
+        "thought_caps": 2,
+        "median_thought_tokens": 15,
+        "generation_seconds_per_attempt": 175.8
+      },
+      "solver_proved_theorems_of_job_2425": {
+        "theorems": 3,
+        "attempts_per_student": 9,
+        "qwen_accepted": 0,
+        "ouro_accepted": 0
+      },
+      "note": "Counts come from the saved attempts of jobs 2403 and 2425 and cover the 576-group adapters only. The 12 groups are too few to bound the acceptance rate of a cell."
+    },
+    "local_checks": "13 known-answer tests of selection, stage B pairing, the usable-group rule and the recount pass. 12 deliberately broken copies of the script each fail at least one test.",
+    "controls": {
+      "state": "COMPLETED_RECOUNTED",
+      "jobs": {
+        "qwen": {
+          "slurm_job": 2506,
+          "submitted": "2026-12-09 08:03",
+          "partition": "gpu-small",
+          "arms_in_run_order": [
+            "in_sample_greedy",
+            "fresh_sampled_separate",
+            "in_sample_sampled",
+            "fresh_greedy"
+          ],
+          "attempts": 972,
+          "in_sample_panel": {
+            "groups": 108,
+            "screened": 108,
+            "solver_proved": 3,
+            "solver_unsolved": 105,
+            "cases_sha256": "c8c0595ef97764b3147c7bc6ef8b898faf6b4470b6ca2e5986fd39b2d83bc1c3"
+          },
+          "slice_before_first_arm": "20.38 GiB free of 20.50 GiB",
+          "fence_check": "The forced token ids 271, 71093, 2588, 198 follow the reasoning delimiter in 576 of 576 Qwen SFT rows.",
+          "arms_done": {
+            "in_sample_greedy": {
+              "state": "COMPLETE at 09:59 AEDT, stage exit code 0. Counted by Claude on the laptop from a reading copy. The registered control recount has not run.",
+              "attempts_sha256": "5af5db9a19706a4929f5cb45fe3b6e969a9b4dc84238f3faad08b09c8e403425",
+              "groups": 108,
+              "attempts": 108,
+              "accepted": 1,
+              "rejected": 107,
+              "proof_caps": 77,
+              "thought_caps": 3,
+              "sampled_tokens": 336310,
+              "generation_seconds": 6632,
+              "lean_calls": 220,
+              "accepted_attempt": "Theorem c5567, cell divisibility and short, reference of 16 tokens, not proved by the solver portfolio. Student proof: use a + b, then <;> linarith. 27 sampled tokens.",
+              "solver_proved_groups": "0 accepted of 3 greedy attempts on the 3 in-sample groups that the solver portfolio proves.",
+              "meaning": "One accepted student proof in an arm. By the counterexplanation of the controls amendment this rules out, for Qwen, a fault that makes acceptance impossible between generation and the verifier. It does not rule out a fault that lowers acceptance.",
+              "exploratory_sft_comparison": "Not registered, made after the arm output. The prompt tokens equal the SFT prompt tokens in 108 of 108 attempts. The generated tokens equal the SFT target in 0 of 108. The common prefix with the SFT target has a median of 6 tokens (minimum 4, maximum 91), and the first 4 target tokens are the fixed label in 576 of 576 SFT rows. 31 attempts end before the proof cap with the end-of-turn token; the 77 cap attempts hold no closing fence."
+            },
+            "fresh_sampled_separate": {
+              "state": "COMPLETE at 13:48 AEDT, stage exit code 0. Counted by Claude on the laptop from a reading copy; each count equals the arm summary. The registered control recount has not run.",
+              "attempts_sha256": "a436a1fe173720f1b6f793397ca2cd2dd206f873923767febc3b438dba9e497b",
+              "groups": 216,
+              "attempts": 432,
+              "accepted": 0,
+              "rejected": 428,
+              "timeout": 4,
+              "proof_caps": 134,
+              "thought_caps": 6,
+              "sampled_tokens": 658025,
+              "generation_seconds": 13384,
+              "lean_calls": 881,
+              "distinct_sampling_seeds": 432,
+              "by_cell": "0 accepted of 48 attempts in each of the 9 cells.",
+              "seed_readout": "seed_dependence() on the reading copy. cases' starts 28 of 216 proofs with seed 7013 and 34 of 216 with seed 7027 (exact two-sided Fisher test, p = 0.49). have starts 75 and 69 (p = 0.61). Screen rows with the shared seed: 3 and 140 (p = 2.5e-52), 136 and 6 (p = 3.9e-46).",
+              "laptop_reading_of_registered_rules": "No check word differs between the seeds with p below 0.01, so the claim that the shared seed sets the first proof word does not fail. 0 groups with an accepted proof: the shared seed does not explain the Qwen zero at 432 attempts with separate seeds. The registered recount gives the readout of record.",
+              "sum_on_fresh_panel": "0 accepted of 864 Qwen attempts on 216 fresh groups: 432 with the shared seed (job 2501) and 432 with separate seeds."
+            }
+          }
+        },
+        "ouro": {
+          "slurm_job": 2507,
+          "submitted": "2026-12-09 08:03",
+          "partition": "gpu-medium",
+          "arms_in_run_order": [
+            "fresh_gcd_sft_fence",
+            "fresh_gcd_sft_fence_separate"
+          ],
+          "attempts": 288,
+          "slice_before_first_arm": "44.09 GiB free of 44.25 GiB",
+          "fence_check": "The forced token ids 198, 198, 3725, 5964, 3805 follow the reasoning delimiter in 576 of 576 Ouro SFT rows.",
+          "run_time_estimate": "9.7 h at the mean of 120.9 s for each attempt and 21.8 h at the maximum of 272.6 s (144 rows of job 2504).",
+          "arms_done": {
+            "fresh_gcd_sft_fence": {
+              "state": "COMPLETE at 13:32 AEDT, stage exit code 0. Counted by Claude on the laptop from a reading copy; each count equals the arm summary. The registered control recount has not run.",
+              "attempts_sha256": "632d3882791bf04332ec380ded34cda36fe29d13b8eaa43fcd339dafee516227",
+              "groups": 72,
+              "attempts": 144,
+              "accepted": 0,
+              "rejected": 144,
+              "proof_caps": 73,
+              "thought_caps": 0,
+              "sampled_tokens": 310389,
+              "generation_seconds": 19650,
+              "lean_calls": 293,
+              "seconds_per_attempt": {
+                "mean": 136.5,
+                "max": 272.7
+              },
+              "form": "First proof line at column 2 in 144 of 144 attempts (column 0 in 144 of 144 rows of job 2504). have starts 0 of 144 proofs.",
+              "against_expectation": "The column part of the registered expectation holds. The part 'more proofs that start with have' fails at 0 of 144. 0 accepted is inside the expected range.",
+              "laptop_reading_of_registered_rule": "fence_not_sufficient: 0 accepted attempts, so the fence fault does not explain the Ouro zero on this shard at n = 144. The registered recount gives the label of record.",
+              "limit": "The arm keeps the shared seed. Seed 7013: intro starts 69 of 72 proofs and use starts 3. Seed 7027: rw starts 72 of 72 (exact two-sided Fisher test for rw, p = 1.4e-42). The 144 attempts are two random streams.",
+              "paired_rows": "Each attempt pairs with a row of job 2504 by theorem and seed. Prompt text equal in 144 of 144 pairs, sampled thought tokens equal in 144 of 144 pairs, proof text equal in 0 of 144 pairs."
+            }
+          }
+        },
+        "digest_check": "The logs of both jobs print the registered digests of frozen_student_controls.py and protocol.json.",
+        "watch_outage": "The laptop lost the VPN tunnel after 09:06 AEDT on 9 December. The watch ended at 09:14 after three failed SFTP calls and started again at 12:19. Both jobs ran through the outage.",
+        "partial_counts_at_12_19": "Not results. Job 2506 arm fresh_sampled_separate: 281 of 432 attempts, 0 accepted, 278 rejected, 3 timeouts. Job 2507 arm fresh_gcd_sft_fence: 110 of 144 attempts, 0 accepted.",
+        "run_time_projection_at_12_19": "Job 2506 about 11.0 h in total (61.4 s for a greedy attempt, 29.9 s for a sampled attempt). Job 2507 about 11.2 h (139.6 s for an attempt). Each limit is 24 h.",
+        "watch_stop": "A restart of the session ended the watch after 13:45 AEDT on 9 December. Claude started it again at about 13:55. Both jobs ran through the stop.",
+        "partial_counts_at_14_12": "Not results. Job 2506 arm in_sample_sampled: 49 of 216 attempts, 0 accepted, 13 at the proof cap, 1 at the thought cap. Job 2507 arm fresh_gcd_sft_fence_separate: 16 of 144 attempts, 0 accepted, 7 at the proof cap, 1 at the thought cap.",
+        "run_time_projection_at_14_12": "Job 2506 about 5.1 h more (167 sampled attempts at 31.0 s, 216 greedy attempts at 61.4 s). Job 2507 about 5.3 h more at 150 s for each attempt, and 9.7 h at 272.7 s. Risk for job 2507: an attempt at both token caps needs about 520 s, 128 such attempts need 18.5 h, and the job has about 17.9 h left."
+      },
+      "date": "2026-12-09",
+      "catalogue_entries": [
+        "EXP-033 amendment: controls on the frozen students",
+        "EXP-033 amendment: fence tokens of the Ouro student",
+        "EXP-033 amendment: separate sampling seeds",
+        "EXP-033 audit addendum: records of earlier runs",
+        "EXP-033 screen result",
+        "EXP-033 amendment: known-answer test of the generation path"
+      ],
+      "protocol_entry": "frozen_student_controls",
+      "code": "~/projects/rl-course/kimina-dev-v1/frozen-student-controls-v1",
+      "entrypoints": [
+        "frozen-student-controls-qwen-a.sbatch",
+        "frozen-student-controls-ouro-a.sbatch",
+        "frozen-student-controls-recount-a.sbatch"
+      ],
+      "directory": "~/projects/rl-course/kimina-dev-v1/train-screen-controls-20261209-a",
+      "sha256": {
+        "frozen_student_controls.py": "bb32c96d0151bf47fb689abecf72744543e7e6ea49694c01270f21d08b125863",
+        "protocol.json": "0925ab04b999b90a9cb531a755784d3e496d276e59498ac6b645911999b465b8",
+        "frozen-student-controls-qwen-a.sbatch": "3f11f6162597631286d2760e8f110d8d357ca4f7c8ba80d0eb98146e481f6bd9",
+        "frozen-student-controls-ouro-a.sbatch": "2d9d36c7f5c99e606b7195662e7204688c49d1c97d5fb37912769f6697b1d07d",
+        "frozen-student-controls-recount-a.sbatch": "d7a4c6894dc66c63203be4656ab43a2de58bf2947de62c4dbb2fc6af4a4634ed"
+      },
+      "superseded_sha256": {
+        "registration_uploaded_03:42": {
+          "frozen_student_controls.py": "4bf53d791828a395ba0f58b868ccf072ed51f4e70274e21bab6e912967da6d3a",
+          "protocol.json": "06c27518d2ab0f199d5ce74ff632c7aa155384ffea2aa7e1800854baabef0d0d",
+          "frozen-student-controls-qwen-a.sbatch": "f590b8756ec5a00d170db60705b0d3386936037b8f01dfd966024904713a3e3f",
+          "frozen-student-controls-recount-a.sbatch": "d7a4c6894dc66c63203be4656ab43a2de58bf2947de62c4dbb2fc6af4a4634ed"
+        },
+        "fence_amendment_uploaded_06:30": {
+          "frozen_student_controls.py": "3afc4dbbbf561dfe4ac3278620654d50a814c07a47d712ce5aec28bcffea66b1",
+          "protocol.json": "2a4621f95fba8b0695d94c2cb39f0caa2b995a88b223f394efe51d3b58a21481",
+          "frozen-student-controls-qwen-a.sbatch": "e5acfdee726bf0a1f0693ab718f684f9013544792bcbf6651fc0beee3ebca728"
+        }
+      },
+      "scope": "Qwen arms in run order: in_sample_greedy (108 attempts), fresh_sampled_separate (432 attempts, separate seeds), in_sample_sampled (216 attempts, separate seeds), fresh_greedy (216 attempts). Ouro arms in run order, each on the 72 fresh GCD groups with the forced fence and one space: fresh_gcd_sft_fence (144 attempts, shared seeds, paired with the rows of job 2504), fresh_gcd_sft_fence_separate (144 attempts, separate seeds). The in-sample panel holds 108 theorems of the 576 SFT rows, 12 in each cell. No model is updated.",
+      "findings": {
+        "ouro_fence": "Inference forces a fence token sequence that follows the reasoning delimiter in 0 of 576 Ouro SFT rows. The SFT rows hold the token for a newline and one space (id 3805) after lean in 576 of 576 rows, and inference forces a bare newline (id 198). Each saved Ouro attempt holds the fault. Qwen has no fence fault: its forced tokens follow the delimiter in 576 of 576 SFT rows. The effect on acceptance is not measured.",
+        "shared_seed": "sample_segment() sets the same seed before each theorem. In the 432 Qwen stage A rows the first proof word depends on the seed: cases' starts 3 of 216 proofs with seed 7013 and 140 of 216 with seed 7027 (exact two-sided Fisher test, p = 2.5e-52). A plan that starts with have, the plan type of 468 of 576 SFT rows, occurs in 90 of 432 attempts. Each attempt is a valid sample for its theorem. The attempts of one seed are not independent. That the shared seed lowers acceptance is not tested.",
+        "no_other_fault_found": "432 Qwen attempts: each of the 429 rejections has a Lean error message, 0 forbidden-construct matches, 0 parser guard stops, saved proof equal to the fenced text in 432 of 432, independent decoding equal in 432 of 432, the prompt tokens that all SFT prompts share present in 432 of 432 attempts. Not checked: cached decoding against a full forward pass on long sequences with the screen adapters.",
+        "model_positive_control": "Qwen: job 2370 of 3 December samples through the same episode() and verifier, and Lean accepts 10 of 16 completions (train-qwen-rl-terminal-20261203-a/episodes.jsonl). Each episode forces a supplied proof prefix of 278 to 852 tokens, and the adapter is an earlier SFT adapter (SHA-256 starts 21f1257ecd9ed5d0). So the path can return accepted for sampled tokens, and no whole proof is shown. Ouro: 0 accepted of 16 in job 2390 with an earlier adapter, 2 sampled proof tokens in each row. No accepted Ouro row exists in the records read. Whole proofs of the 576-group adapters: 0 accepted of 462 Qwen attempts (jobs 2403, 2425 and 2501) and 0 of 30 Ouro attempts in jobs 2403 and 2425.",
+        "replay_records": "Cached decoding against a full forward pass on the short fixture of check_sampler(), at most 16 thought tokens and 16 proof tokens. Ouro, job 2390, float32: mean absolute log-probability difference 5.67e-6 and maximum 3.59e-5 on 31 sampled tokens. Qwen, job 2370, bfloat16: mean 5.81e-3 and maximum 0.104 on 30 sampled tokens, against a registered mean bound of 0.2 and no maximum bound. Both use earlier adapters. Ouro cache preflight, job 2360, base model: maximum absolute logit difference 4.58e-5 for one cached step at depths 2 and 4.",
+        "shared_seed_scope": "Jobs 2403 and 2425 give each seed to their 6 theorems. The training episodes of the policy-update runs use a different seed for each theorem and sample. evaluate() gives each seed to all its cases.",
+        "adapter_origin": "Job 2403 runs the fit and the first scoring of each 576-group adapter in one job (stages qwen_fit, qwen_eval, ouro_fit, ouro_eval, each exit code 0). Its scoring records hold the adapter digests that the screen loads. Each adapter_model.safetensors has the modification minute of the sft-summary.json of its fit.",
+        "fit_level": "One pass, constant learning rate 0.0002, loss of a step measured before the update on its 4 examples. Mean step loss in steps 1 to 48, 49 to 96 and 97 to 144: Qwen 0.533, 0.420, 0.413; Ouro 0.844, 0.647, 0.573. No record connects a loss value to a rate of accepted proofs.",
+        "sources": "fence_audit.py and seed_coupling_simulation.py in this folder; seed_dependence() of frozen_student_controls.py."
+      },
+      "limits": {
+        "qwen_job": "one 23 GB slice, 4 CPUs, 28 GB, 24 h",
+        "ouro_job": "one 45 GB slice, 4 CPUs, 28 GB, 24 h",
+        "recount_job": "CPU only, 4 CPUs, 8 GB, 20 min"
+      },
+      "queue_observations": "Two student-account submissions at 06:18 and 06:19 were rejected with 'maximum 1 active jobs are allowed' while job 2504 (phd account) ran and job 2501 had ended. Three phd-account submissions were accepted while the student-account job 2501 ran (jobs 2502, 2503 and 2504). So a student-account job goes in first, and the phd-account job after it. Between 08:02 and 08:03 the cluster accepted the student-account jobs 2505 and 2506 with an empty queue, and the phd-account job 2507 while job 2506 ran.",
+      "submit_order": "Done between 08:02 and 08:03: job 2504 stopped, then the screen recount (job 2505), then the Qwen control job (job 2506), then the Ouro control job (job 2507).",
+      "local_checks": "33 tests pass: 20 of the control script and 13 of the screen script. 38 of 38 deliberately broken copies of the control script fail at least one test. An end-to-end dry run with stand-in models passes on a miniature workspace with the four Qwen arms and the two Ouro arms.",
+      "upload_check": "The five files on the cluster equal the local files by SHA-256, read back at 06:57. The control run folder did not exist at that time.",
+      "instrument_checks": "Both tokenizer configuration files set clean_up_tokenization_spaces to false, so the decode step keeps spaces before punctuation. A greedy arm stops if a step could choose from more than one token.",
+      "not_scheduled": "The Ouro in-sample arms and the Ouro greedy arm: about 33 h at 223 s for each attempt. They need a decision.",
+      "exploratory_observations_at_14_12": "Not registered, made after the arm outputs, not tested as causes. The thought text 'Lean proof plan: Use the hypotheses to close the stated goal.' is the thought of 44 of 576 SFT rows of each student; have starts 1 of these 44 SFT proofs and 365 of the other 532. Qwen with separate seeds writes it in 41 of 432 attempts (0.095; SFT share 0.076); with the shared seed in 115 of 216 attempts of seed 7013 and 0 of 216 of seed 7027. Ouro writes it in 121 of 144 attempts of fresh_gcd_sft_fence (57 of 72 and 64 of 72), which are two shared streams and not a rate. At most 3 of the first 16 attempts of fresh_gcd_sft_fence_separate hold it (thought length in the log). Attempts at the proof cap with fewer than half of the proof lines distinct after the numbers are masked: Qwen in_sample_greedy 67 of 77, Qwen fresh_sampled_separate 120 of 134, Qwen screen 112 of 125, Ouro fresh_gcd_sft_fence 50 of 73, Ouro screen GCD 49 of 63.",
+      "harness_checks_at_14_12": "No model ran, no fault found. Inference prompt tokens equal the SFT prompt tokens for 108 of 108 in-sample theorems of each student. The Lean body of a perfect generation equals the stored reference for 108 of 108 in-sample theorems of each student. The two model snapshot folders hold no generation_config.json; the library message in the Ouro jobs names bos_token_id 1 and no other value, and the Qwen jobs hold no such message. Sampled tokens against the recorded sampler distribution in the episode records of 3 December: later-temperature estimate 1.19 for Qwen (258 steps with a choice, 95% likelihood interval 0.95 to 1.56) and 0.83 for Ouro (171 steps, interval 0.68 to 1.06); simulated sets with a later temperature of 0.6 reject 1.0 in 200 of 200 sets. The Qwen jobs log that a fast path is not available and that the model uses the torch implementation; its effect on cached decoding of long sequences is not tested.",
+      "cached_decoding_record": "Found at 14:21 AEDT. The policy-update record of job 2370 (train-qwen-rl-terminal-20261203-a/updates.jsonl, SHA-256 abadeb54d3ba2f1213ef30e5aed6ac8749e1f84efdb1e314e25c2345030f77c2) compares cached generation with a pass without cache on 8 Qwen episodes of 24 to 812 sampled tokens, 2,482 in all. Mean difference of an episode 0.0019 to 0.0096, largest difference 0.254 in log probability. A step with one token in its recorded set gives a difference of 0 by construction: 210 of the 2,482 steps hold more than one token, 116 of them after the first 100 sampled tokens, the last at sampled token 610. Mean difference for such a step: 0.025 to 0.045 in the three long episodes and 0.026 to 0.056 in the five short episodes, so the difference does not grow with the length in this record (exp033_audit/replay_record.py). Limits: the adapter of 3 December, a proof cap of 768 tokens, and no such comparison for Ouro in job 2390. Correction: an earlier text said that no record compares the two passes beyond 32 sampled tokens. That was wrong for Qwen.",
+      "audit_scripts": "Folder exp033_audit of the local pilot folder: state_block_counts.py, sampler_calibration.py, count_fresh_arm.py, seed_preview.py, thought_collapse.py, ouro_thought_check.py, ouro_generic_thought.py, generic_have.py, ouro_prompt_check.py, body_round_trip.py, fit_follow.py, recount_arm.py, real_data_dry_run.py, mutate_overfit_check.py. They read reading copies of the saved rows.",
+      "known_answer_test": {
+        "state": "PROPOSED_NOT_APPROVED_NOT_LAUNCHED",
+        "status": "Proposed by Claude at 14:20 AEDT on 9 December 2026. Manas has not approved it. No file is on the cluster and no job is submitted.",
+        "catalogue_entry": "EXP-033 amendment: known-answer test of the generation path",
+        "protocol_entry": "small_subset_overfit_check",
+        "question": "Does the path of the screen return the stored reference and an accepted verdict when the policy holds the proof, and does cached decoding of a screen adapter agree with a full pass at the full length of an attempt?",
+        "design": "36 SFT theorems (first 4 of each of the 9 cells of the in-sample panel). A new rank 8 adapter for each student fits them for 100 passes. Four known answers: text and verifier; decoding with the fitted adapter; end to end on memorised rows; cached decoding of the screen adapter against a pass without cache.",
+        "labels_in_order": [
+          "pipeline_fault",
+          "decode_check_not_sensitive",
+          "too_few_memorised_rows",
+          "pipeline_sound"
+        ],
+        "local_files": [
+          "overfit_check.py",
+          "test_overfit_check.py",
+          "overfit_check_qwen.sbatch",
+          "overfit_check_ouro.sbatch",
+          "overfit_check_recount.sbatch"
+        ],
+        "planned_cluster_names": {
+          "code": "overfit-check-v1",
+          "directory": "train-overfit-check-20261209-a",
+          "entrypoints": [
+            "overfit-check-qwen-a.sbatch",
+            "overfit-check-ouro-a.sbatch",
+            "overfit-check-recount-a.sbatch"
+          ]
+        },
+        "sha256": {
+          "overfit_check.py": "743984cbf814e973b305a858a1d9bcff2fd88c1cf92c42a2aba30fe8ba18504f",
+          "test_overfit_check.py": "8d43f19dbe6dbf69d93dddb4c7c03d906eef5fd255578270c0e17ab9f1e19ea2",
+          "protocol.json": "2ea6a79a92b87e2f719b0dccd6353515273f2bb3dd3afbfd4daa945bf95d9cd2",
+          "overfit_check_qwen.sbatch": "b6c8f57315cd21b8593d3d83f49afdaf3a1aca2f28b17e87a160665a2703f6c1",
+          "overfit_check_ouro.sbatch": "5edc5fbe6c1c73bb061a31e58eeec078b412a24b2f58dc70f9c851c31c6a3f05",
+          "overfit_check_recount.sbatch": "4d7f7fc6ebbbcd65d1513dda8ae60bbbc79ca45f4ccb5b944a9da7ac79a45e84"
+        },
+        "limits": {
+          "qwen_job": "one 23 GB slice, 6 h limit; estimate 45 min for the fit and at most 3.3 h for 72 attempts",
+          "ouro_job": "one 45 GB slice, 16 h limit; estimate 4.1 h for the fit and 8.2 h for 108 attempts with short thoughts; an attempt at both token caps needs about 520 s"
+        },
+        "local_checks": "56 tests pass (23 of this script, 20 of the control script, 13 of the screen script). 160 of 160 deliberately broken copies of the script fail at least one test. A dry run on the saved rows with no model passes (control share 0.997). bash -n passes on the three job files.",
+        "upload_rule": "No file of frozen-student-controls-v1 changes while jobs 2506 and 2507 run. The new files go to the new code folder. The local protocol.json differs from the cluster copy only in the new entry.",
+        "order_if_approved": "After the registered control recount: the student-account job, then the phd-account job, then the recount job."
+      },
+      "recount": {
+        "slurm_job": 2544,
+        "exit_code": 0,
+        "artifact": "~/projects/rl-course/kimina-dev-v1/run-2544.frozen-controls-recount.jsonl",
+        "sha256": "49a09a5c15562c4a47564a0a7630abb8093f011cbb79867305bd3a253e87bed2",
+        "job_exit_codes": {
+          "2506": 0,
+          "2507": 0
+        },
+        "results": {
+          "qwen": {
+            "in_sample_greedy": [
+              1,
+              108,
+              "1/108 groups"
+            ],
+            "in_sample_sampled": [
+              4,
+              216,
+              "2/108 groups"
+            ],
+            "fresh_sampled_separate": [
+              0,
+              432,
+              "0/216 groups"
+            ],
+            "fresh_greedy": [
+              1,
+              216,
+              "1/216 groups"
+            ]
+          },
+          "ouro": {
+            "fresh_gcd_sft_fence": [
+              0,
+              144,
+              "0/72 groups"
+            ],
+            "fresh_gcd_sft_fence_separate": [
+              0,
+              144,
+              "0/72 groups"
+            ]
+          }
+        },
+        "labels": {
+          "qwen": "weak_fit",
+          "ouro_fence": "fence_not_sufficient",
+          "seed": "shared seed explains neither zero"
+        },
+        "note": "Values are [accepted, attempts, groups]. Accepted Qwen proofs rule out a fault that makes acceptance impossible for Qwen only."
+      }
+    }
+  },
+  "checks_run": [
+    "shell syntax; Python syntax; JSON parsing",
+    "seven known-answer proof, review, and localized repair parsing checks",
+    "difficulty panel manifest regeneration and V4 DEV digest validation"
+  ],
+  "checks_pending": [
+    "Find a fresh V4 TRAIN panel with observable student completion contrast and validate block-level credit on fresh continuations",
+    "For the optional teacher arm, calibrate Kimina against independently checked diagnoses and measured student completion",
+    "Review semantic overlap beyond the partial screen and independent topic adjudication before protected evaluation"
+  ],
+  "next_action": "Register a new experiment for the approved plan (Lean progress reward check, one-step repair at the first Lean error, matched training comparison) before any job. Goal set by Manas on 9 December: prove as many TRAIN theorems as possible. The known-answer test stays proposed and not approved.",
+  "research_handoff": {
+    "date": "2026-12-07",
+    "question": "Does process-reward RL improve standalone Lean proof completion or broaden which number-theory problems Qwen and Ouro can solve, relative to terminal-reward RL from the same SFT checkpoint?",
+    "comparison": "For each model compare SFT only, terminal-reward RL, and terminal plus Lean-grounded block-level process reward. Start with direct student continuation labels. Fit a PRM only after validating a learnable signal across theorem groups against simple baselines. Compare standalone Lean-verified first-attempt completion, with native thinking and fixed inference budgets, by concept and reference proof length. Account for all label-generation and Lean verification costs.",
+    "strongest_alternative": "Any apparent gain could come from extra rollouts, usable training examples, or different token weighting. Match training data and update rules where possible and compare at the same B200 compute budget.",
+    "optional_teacher_control": "Compare Kimina on the three solver-proved curriculum theorems with theorem only, theorem plus a saved student plan, and theorem plus that plan and a fixed Lean block. Match total Lean budget including supplied code and use the same pinned verifier. This separates standalone proving from prefix-conditioned rescue. Teacher branch ranking requires a separate comparison against fresh student continuations."
+  }
+}

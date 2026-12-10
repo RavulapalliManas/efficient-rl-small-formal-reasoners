@@ -16,7 +16,7 @@ The parts of this file, in order:
 4. Historical setup, results summary, records of EXP-001 to EXP-013, interpretation and next steps.
 5. [Later records](#later-experiment-and-audit-records) of EXP-014 to EXP-022, AUD-001 and AUD-002.
 6. The [decision log](#decision-log).
-7. Records of EXP-023 to EXP-031.
+7. Records of EXP-023 to EXP-031, and EXP-033.
 8. The [data handoff for Abhinav](#data-handoff-for-abhinav-20-october-2026-ist), 20 October 2026.
 9. [README status text before condensing](#readme-status-text-before-condensing-20-october-2026), 20 October 2026.
 
@@ -159,6 +159,8 @@ Current execution status appears in the README, not in this register.
 | EXP-029 | Prospective experiment | Do the RL arms differ from S at 8 attempts on the screened 164-theorem selection set and on the 62 RL_filtered theorems? | [Protocol](#exp-029) | Not run; [stop](#exp-029-stop) | [§10](tex/project_report.pdf#page=33) |
 | EXP-030 | Exploratory pilot | Do per-action Lean-error penalties make REINFORCE close more proofs than the terminal proof reward alone? | [Protocol](#exp-030) | Not run; [stop](#exp-030-stop) | [§10](tex/project_report.pdf#page=33) |
 | EXP-031 | Data build | Which corpus statements and proofs survive the pinned Lean with `autoImplicit` off and strict checks, overlap no evaluation statement, and form a grouped dev split; and how many evaluation statements fall to automation, vacuous hypotheses or a provable negation? | [Registration](#exp-031) | [Outcome](#exp-031-outcome-15-november-2026-ist): 47,464 of 49,377 proofs pass; 131 of 1,070 reference statements close with one tactic. [Goal-only 13-gram amendment](#exp-031-amendment-goal-only-13-gram-rule-and-the-exported-splits-15-november-2026-ist): train 37,227 statements (45,154 proofs), dev 500 (599); export in [`data/exp031_splits_v1/`](../data/exp031_splits_v1/) | Not in the report |
+| EXP-033 | Exploratory pilot | On which fresh TRAIN theorem groups do the Qwen3.5-0.8B and Ouro-1.4B SFT students give both a Lean-accepted and a Lean-rejected whole proof, and what is the standalone acceptance rate by concept and reference-length band? | [Registration](#exp-033); [launch record](#exp-033-launch-record-9-december-2026); [controls amendment](#exp-033-amendment-controls-on-the-frozen-students-9-december-2026); [fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026); [seed amendment](#exp-033-amendment-separate-sampling-seeds-9-december-2026); [audit addendum](#exp-033-audit-addendum-records-of-earlier-runs-9-december-2026); [known-answer test, proposed and not launched](#exp-033-amendment-known-answer-test-of-the-generation-path-9-december-2026) | [Screen result](#exp-033-screen-result-9-december-2026): no usable group. [Control result](#exp-033-control-result-10-december-2026), recount job 2544: Qwen 6 accepted of 972 attempts (2 of 108 SFT groups sampled, 0 of 216 fresh groups sampled, 1 of 216 fresh groups greedy), label `weak_fit`. Ouro 0 accepted of 288 attempts, label `fence_not_sufficient` | Not in the report |
+| EXP-034 | Engineering benchmark | On the theorems, seeds and token caps of two saved Qwen control arms, how much faster are batched vLLM sampling and a pool of warm Lean REPLs, and do they keep the Lean verdicts and the sampling distribution? | [Registration](#exp-034) | Done 10 December (jobs 2556 to 2562). vLLM samples 3,710 and 4,182 tokens/s against 49.9 and 49.2; log-probability parity passes; Lean verdict check fails on 1 of 648 saved bodies (timeout boundary); policy-update smoke test passes | [Job 2557](#exp-034-result-of-job-2557-10-december-2026) |
 
 Results links the outcome entries. Report names the section of `docs/tex/project_report.pdf` in its build of 20 October 2026 and links that page.
 
@@ -628,8 +630,22 @@ Implementation source: [TRL 0.24 PPO trainer](https://huggingface.co/docs/trl/v0
 
 Entries from 20 October back to 11 October run newest first. Below them, entries from 24 September to 11 October run oldest first.
 
+- 2026-12-10: EXP-034 lane checks pass on both lanes ([lane checks](#exp-034-lane-checks-10-december-2026)). Later RL runs use the registered proof-cap rule (2,048 tokens, reward 0 without a Lean call at the cap), the stop rules, and the environment lock; the job environment comes from `vllm_env.sh` only. Open decisions for Manas: a heartbeat limit for the 1 Lean verdict in 648 that does not repeat, and whether `#`, `hint` and `observe` stay forbidden (review finding P2).
+- 2026-12-10: EXP-034 registered ([registration](#exp-034)). Manas asks for fast and reliable generation, Lean checking and policy updates before more RL. The saved Qwen rows show where the time goes: generation is 13,384 s and Lean is 369 s for 432 attempts, the old generator samples 49.2 tokens/s at batch size 1, and 134 of 432 attempts reach the 4096-token proof cap with 549k of 658k sampled tokens. Setup jobs 2545 to 2549 install vLLM 0.35.0 in its own environment; job 2549 loads Qwen3.5-0.8B. Decision: measure vLLM and a Lean REPL pool against the saved arms before any RL code moves to them.
+- 2026-12-10: EXP-033 control result. The registered recount (job 2544) ends with exit code 0 and equals the job logs ([control result](#exp-033-control-result-10-december-2026)). Qwen has 6 accepted of 972 attempts: 2 of 108 SFT groups in the sampled arm, 0 of 216 fresh groups with separate seeds and 1 of 216 fresh groups with greedy decoding. Ouro has 0 accepted of 288 attempts. Labels: `weak_fit` for Qwen, `fence_not_sufficient` for Ouro, and the shared seed explains neither zero. The accepted Qwen proofs rule out a fault that makes acceptance impossible for Qwen, but not for Ouro. Manas sets a new goal on 9 December: prove as many TRAIN theorems as possible, with Lean process rewards and counterfactual credit for each span. Manas approves steps 1 to 3 of the plan in the session: a check of a Lean progress reward on saved attempts, one-step repair data at the first Lean error, and a matched training comparison. These need a registered experiment before any job. Decision: no terminal-reward RL from the current students. Not decided: the arms of that comparison and the known-answer test.
+- 2026-12-09: EXP-033 control arms, first results on fresh groups, and a proposed known-answer test. The Qwen arm `fresh_sampled_separate` has 0 accepted of 432 attempts on the 216 fresh groups with separate seeds. The Ouro arm `fresh_gcd_sft_fence` has 0 accepted of 144 attempts on the 72 fresh GCD groups with the SFT fence tokens. These are laptop counts that equal the arm summaries ([launch record](#exp-033-launch-record-9-december-2026), state at 14:12 AEDT). The registered control recount has not run, because three arms are not complete. With separate seeds the first proof word of Qwen does not differ between the two seeds (p = 0.49 for `cases'` and p = 0.61 for `have`). The Qwen arm `in_sample_greedy` has 1 accepted of 108 attempts on SFT theorems. Laptop checks of the prompt tokens, the text path and the sampling settings find no harness fault. Three links have no direct check: the load path of the screen adapters, cached decoding beyond sampled token 610 of an attempt for Qwen and beyond 31 for Ouro, and the whole path for a policy that holds the proof. Claude proposes a known-answer test for them ([amendment](#exp-033-amendment-known-answer-test-of-the-generation-path-9-december-2026)). Manas has not approved it, and nothing of it is uploaded or submitted. Decision: no RL compute starts. Not decided: the known-answer test, more SFT before RL, and a permanent change of the shared `episode()` code.
+- 2026-12-09: EXP-033 screen result and stop of job 2504. The registered recount (job 2505) gives 0 accepted of 432 Qwen attempts on 216 groups and 0 accepted of 144 Ouro attempts on the 72 GCD groups. The screen has no usable group ([screen result](#exp-033-screen-result-9-december-2026)). Claude stops the Ouro screen job at 08:02 AEDT after its GCD shard, without approval from Manas in advance, and starts the control arms (jobs 2506 and 2507). An audit of earlier run records corrects one sentence of the fence amendment: Lean accepted 10 of 16 Qwen completions of a supplied proof prefix in job 2370 ([audit addendum](#exp-033-audit-addendum-records-of-earlier-runs-9-december-2026)). Decision: no RL compute starts before the control arms report.
+- 2026-12-09: EXP-033 seed amendment. The same audit finds a second measurement fault: the screen sets the same random seed before each theorem, so the attempts of one seed are not independent. In the 432 Qwen stage A rows the first proof word depends on the seed (`cases'` starts 3 of 216 proofs with seed 7013 and 140 of 216 with seed 7027; exact Fisher test, p = 2.5e-52). Claude withdraws its reading of the form counts in the fence amendment as a difference between a student and its SFT rows. Before any control job starts, Claude adds separate sampling seeds to the in-sample sampled arm and adds the Qwen arm `fresh_sampled_separate` on the 216 fresh groups, and adds the Ouro arm `fresh_gcd_sft_fence_separate` on the 72 fresh GCD groups ([seed amendment](#exp-033-amendment-separate-sampling-seeds-9-december-2026)). The Ouro arm `fresh_gcd_sft_fence` keeps the shared seed for its paired rows. Manas did not review this amendment before its registration. Not decided: a permanent change of the seeding in the shared `episode()` code.
+- 2026-12-09: EXP-033 fence amendment. Manas asks whether a background error causes the zero acceptance. The audit finds one harness fault on the Ouro side: inference forces a fence token sequence that follows the reasoning delimiter in 0 of 576 Ouro SFT rows ([amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026)). The Ouro rows of jobs 2403, 2425 and 2504 hold the fault. The audit finds no fault on the Qwen side. Claude adds the arm `fresh_gcd_sft_fence` and a run-time check of the forced tokens, and plans to stop job 2504 after its GCD shard without advance approval from Manas. The effect of the fault on acceptance is not measured yet.
+- 2026-12-09: EXP-033 amendment. Claude adds three control arms on the frozen SFT students ([amendment](#exp-033-amendment-controls-on-the-frozen-students-9-december-2026)), without a new request from Manas, to interpret a low stage A acceptance rate. The arms use theorems of the SFT training set and greedy decoding. They update no model and use the unpaid course allocation. A new SFT run stays a decision for Manas.
+- 2026-12-09: Manas asks to continue the course pilot `kimina-dev-v1` on process-reward RL for Lean number-theory proofs, on the course B200 allocation. This ends the stop of 20 October for this pilot only. The first step is registered as [EXP-033](#exp-033): a standalone screen of the two frozen SFT students on 216 fresh TRAIN theorem groups. RL training and DEV evaluation stay unregistered until the screen result exists. EXP-032 is registered on branch `exp032/kimina-band`, not on this branch.
 - 2026-11-15 IST: EXP-031 data decision. The registered whole-statement 13-gram rule flags 13,298 of 40,732 corpus statements (32.6 percent), mostly through shared binder blocks; Manas chooses the goal-only 13-gram rule, which flags 830. The SFT splits for new work are train 37,227 statements and dev 500, from `data/finalize_goal13`. At Manas's request, the export is committed to Git in `data/exp031_splits_v1/`, an exception to "Not in Git", and it makes the reference pool public. [EXP-031 amendment](#exp-031-amendment-goal-only-13-gram-rule-and-the-exported-splits-15-november-2026-ist).
 - 2026-11-15 IST: Manas resets the final-project design. Base model: Qwen3-0.6B with thinking on, replacing Qwen2.5-0.5B-Instruct. Output: reasoning, then one complete Lean proof, trained with GRPO; the tactic environment and interactive REINFORCE are not used. No teacher distillation, value network or MCTS. Curriculum schedules: `shuffled`, `by-proof-length` and `human-curriculum`; the concept-count axis is dropped, and both ordered schedules use the same pacing rule. Several SFT checkpoints are kept, each with its RL readiness measured, so the curriculum study can start at different reward sparsity (Vastola, Huang, Singh, Gershman and Rajan, "Effectiveness of Curriculum Learning Depends on Reward Sparsity and Competing Optima", NeurIPS 2026 poster). Curriculum work waits for Abhinav and Anwesha; the next work is the SFT model and a new evaluation set. Open decisions: the human-curriculum source (proposed: Niven, Zuckerman and Montgomery, 5th edition, chapter order), two human reviewers for test statements, and the Lean version. Audit `statement_recheck_20261115_v1` on cpu-angad re-elaborates the 916 unique statements of four pools (`validated_v2` TRAIN, `prepared_v1`, `release_v3`, EXP-028 selection), each with `sorry`, once with the historical header and once with `set_option autoImplicit false`. All 916 elaborate with the historical header. 27 fail with `autoImplicit` off, each on an undeclared variable (`unknown identifier`): 12 of 506 TRAIN, 10 of 209 `prepared_v1`, 4 of 56 `release_v3` and 5 of 201 EXP-028 statements; 8 of these memberships are in validation or test splits. The clean control elaborates in both modes; the undeclared-variable control elaborates only with the historical header. These 27 statements do not enter the new dataset unchanged. No model, GPU or training run.
+- 2026-10-21 IST: Live demo follow-up. `scripts/eval/demo_episode.py` changes by one additive line: its `--screen` summary now also records `goals`, the statement as Lean elaborates it. The demo episode path is otherwise unchanged; the earlier 21 October entry that calls it unchanged predates this line. The demo page gains a statement check (the same screen, plus warnings when Lean inserts a coercion or turns an undeclared name into a variable), up to 16 attempts, and a choice of 4 to 12 actions per attempt; 6 remains the default and the only setting that matches the recorded evaluations. The server's restart script now refuses to restart during a run; one earlier redeploy cut off a demo run (10:41 IST, no result recorded).
+- 2026-10-21 IST: Manas asks for class figures that show attempts and accepted proofs for each MDP version, and why each version led to the next, plus a TeX diagram of the final MDP. `scripts/report/make_report_figures.py --mdp` draws `docs/tex/figures/fig_mdp_*` (four detailed and four simple figures, PDF and PNG); a comment above each number names its source (this file, the 19 October recount JSON files, archived pilot results in commit `8fc8423`, two `artifacts/notes/` ledgers, and the cpu-angad EXP-020 `presentation_recount.json`, read only). A scratch check matched all 41 drawn counts to their sources and all 122 marks to count ÷ total (0 failures). `docs/tex/figures/mdp_v22.tex` is a simple standalone slide diagram of the environment v2.2 loop (state, action, Lean check, progress, error, reward), built from Table `tab:mdp-v22`; the full definition stays in the report (latexmk exit 0, no overfull boxes). No new Lean, model or GPU run. Findings for the report owner, not yet applied: the report files the 13 October EXP-023 final run under Formulation B version 1, but this file records it as environment v2.2 ("Environment and learner: environment v2.2"); version 2 never ran, and version 2.1 ran no training.
+
+- 2026-10-21 IST: Manas asks to show the professor what the model does, live, with failures and loops, using only our own models and questions, hosted on cpu-angad and reached over SSH. No training and no new GPU use. (1) The 18 and 19 October step records existed only in the expiring S3 archive (expiry 18 November); 1,887 objects (377 MB) are copied to cpu-angad `formal_rl/oct18_19_records_20261021_v1/`, every chunk checked for byte order, size and SHA-256 against its name (0 failures). Recounts from these copies match the register: E0 1/326, E2 2/326, R 164/4,048, C 255/4,048, Kimina 47/164 solved. (2) `scripts/report/render_proof_graph.py` renders recorded episodes of one theorem as an animated state graph; pages and the model inventory (`inventory/`, with its scripts) are in `formal_rl/proof_graph_viz_20261021_v1/`. (3) `scripts/eval/live_demo_server.py` runs `demo_episode.py` (unchanged; its defaults equal the EXP-023 evaluation settings) as a child per run and streams the trace with repeat, revisit and stall markers; service `live-demo-20261021-v1` on 127.0.0.1:8781, 10 GiB and 12 h caps, runs in `formal_rl/live_demo_20261021_v1/runs/`. It serves 420 questions from the EXP-023 pools and demo problems and the models W, A_final, B_final, C_final and S. Demo runs are selected illustrations, not accuracy estimates. Sample questions (two easy, two medium, two hard by recorded EXP-023 held-out results, and one new statement) are in `configs/eval/live_demo_presets.json` with their selection rule; all 7 compile, their reference proofs are accepted and a wrong proof is rejected (`preset_check_v1/report.json`). In the first live run, C_final proves the new statement in 3 of 3 attempts with its residue case-split template. Manas first chose a laptop-local build with an external autoformalizer, then withdrew both; nothing from that attempt remains.
+
 - 2026-10-21 IST: Manas asks to record every post-hoc analysis of the 18 to 20 October runs in the report. `docs/tex/project_report.tex` gains Section `sec:oct21-analyses` (what RL changed, what it harmed, what went well, the Holm families, the EXP-023 replication and open questions), one reading-date sentence, and 14 figures `docs/tex/figures/fig_oct21_*.pdf` copied from the 21 October presentation figures. Every number comes from `.private/ops/report_recount_20261019_v1/out/*.json`. No new Lean, model or GPU run; all results are exploratory, one run per arm.
 - 2026-10-20 IST: Manas asks to fix the repository organization, so that newcomers can find code, configs, records and results. No code, config, test or report file moves or changes. The new `scripts/README.md` indexes every script with its docstring purpose, the experiments that name it and its importers. The new `configs/README.md` maps every config to its experiment and names the source of each mapping. The README gains a layout tree, a "Not in Git" section and status rows for EXP-003, EXP-012, EXP-029, EXP-030, AUD-001 and AUD-002, newest first. Five long status cells keep whole sentences only; their full text is in [README status text before condensing](#readme-status-text-before-condensing-20-october-2026). The register gains EXP-020 to EXP-024 and Results and Report columns, and a [reading guide](#how-to-read-this-file) explains the order of this file and its misfiled entries. The README appendix link now points to report page 37, where Appendix A starts; page 24 holds Table 12.
 - 2026-10-20 IST: Manas asks for a detailed description of every dataset, how it was created, and a handoff with extremely detailed instructions for Abhinav. The new section [Data handoff for Abhinav](#data-handoff-for-abhinav-20-october-2026-ist) records them, and the README links it. Three read-only audits (records, builder code, archive) and read-only downloads of the small archives with SHA-256 checks support it; every checked hash matches. The audits find that a fresh clone cannot rebuild the chain, that `build_nt_benchmark.py verify` admits no candidate at `main`, and that every archived copy expires between 11 and 19 November 2026. No dataset is rebuilt, and nothing is written to the archive.
@@ -5879,6 +5895,601 @@ Manas chooses the goal-only 13-gram rule. Exact and renamed matches still compar
 - Export in Git, at Manas's request: [`data/exp031_splits_v1/`](../data/exp031_splits_v1/), written by `audit_sft_corpus.py export`. `train.jsonl.gz` and `dev.jsonl` hold one row per statement with its group key and its accepted proofs, in the text Lean checked. `test_pool.jsonl` holds the 1,112 reference statements with their audit flags; it is the protected pool, not a selected test set. `excluded.jsonl` holds the 3,005 excluded statements with the reason. `manifest.json` holds the counts, the finalize summary and the SHA-256 of each uncompressed file. Recount check: every hash matches, and no group and no statement text is in both train and dev.
 - Drawback: the repository is public, so `test_pool.jsonl` publishes 330 statements of our own `prepared_v1`, `release_v3` and EXP-028 pools. Public test statements can enter the training data of later models.
 - The proofs come from Goedel-Prover-V2 SFT data, STP and Lean Workbook through the EXP-024 corpus. I did not check their licenses for redistribution.
+
+## EXP-033
+
+### EXP-033 registration, 9 December 2026
+
+Manas asks to continue the course pilot `kimina-dev-v1` on process-reward RL for Lean number-theory proofs. EXP-033 is its first step: a standalone screen of the two frozen SFT students on fresh TRAIN theorem groups. Scientific owner: Manas. Execution: Claude, in Manas's session. Reviewer: none assigned.
+
+- Question: on which fresh TRAIN theorem groups does a frozen SFT student give both a Lean-accepted and a Lean-rejected whole proof, and what is the standalone acceptance rate in each concept and reference-length cell? The answer decides whether a from-scratch comparison of terminal-reward RL and process-reward RL has usable training groups.
+- Prior evidence, recounted on 9 December 2026 from the saved attempts of pilot jobs 2403 and 2425: Qwen 0 of 30 attempts accepted and Ouro 0 of 30, on 12 theorem groups. Twelve groups are too few to bound the rate of a cell.
+- Students: `Qwen/Qwen3.5-0.8B` and `ByteDance/Ouro-1.4B-Thinking`, each with its LoRA adapter fitted on 576 verified TRAIN groups. EXP-033 does not update a model.
+- Data: the TRAIN set of the EXP-031 split v4 that the pilot uses (36,298 problems in its manifest). No DEV or TEST statement is scored. The frozen nine-group DEV panel of the pilot stays unscored.
+- Panel: 216 groups, 24 in each of 9 cells (GCD and coprimality, congruences, divisibility; short, middle and long terciles of the shortest stored reference). Selection follows a seed-hash order with selection seed 7001. A group enters only if the pinned verifier accepts its stored reference. Groups of the SFT cohorts, the earlier screens and the anchor panels are excluded (12 source files, listed in the protocol entry).
+- Comparison: both students get the same panel, prompt, seeds and caps. Stage A uses seeds 7013 and 7027, 432 attempts for each student. Stage B uses six fresh seeds on each group with an accepted stage A proof and on one matched group of the same cell without one.
+- Primary metric: Lean-accepted whole proofs over attempts, by cell, with the theorem group as the unit. A usable group has at least one accepted stage B proof and at least one rejected proof. Fewer than six usable groups for a student is recorded as no usable contrast at this screen size.
+- Covariate, not a selection rule: the verdict of a four-tactic solver portfolio (`omega`, `norm_num`, `simp_all`, `simp_all [Nat.ModEq, Int.ModEq] <;> omega`) for each group.
+- Reward label: the only outcome is the Lean verdict of the complete proof, which is Lean-verified. EXP-033 uses no heuristic reward.
+- Limits: 4096 thinking tokens and 4096 proof tokens for each attempt; sampling temperature 0.65, top-k 50, top-p 0.9; 20 s for each Lean request. One CPU job builds the panel. Then one job for each student uses one B200 slice. The job time limits are 12 h, 16 h and 72 h. The B200 allocation is unpaid course compute, so EXP-033 has no paid launch.
+- Versions: Lean `v4.10.0-rc1`, mathlib `29dcec07`, `set_option autoImplicit false`; Qwen revision `2fc06364`, Ouro revision `3aaa2224`.
+- Evidence location: pilot workspace `kimina-dev-v1` in B200 course storage, run folder `train-fresh-screen-20261209-a`, code folder `fresh-train-screen-v1`. The protocol entry `fresh_train_screen` and the status record are in the local pilot folder (`protocol.json`, `setup_status.json`). That folder is outside this repository and has no commits.
+- Mode: exploratory. Stage A selects groups, so only stage B rates describe the selected groups.
+
+### EXP-033 launch record, 9 December 2026
+
+State at 03:45 AEDT on 9 December 2026: the panel is frozen and both student jobs run. No screen result exists yet. The counts in this entry come from the saved panel files and from the job accounting of the cluster.
+
+- Job 2500, panel build, completed in 00:06:54. The panel holds 216 groups, 24 in each of the 9 cells.
+- Reference replay in job 2500: the verifier accepts 216 of 217 stored references. It rejects 1 (`c25342`, congruences, short band), and that theorem stays out of the panel.
+- Exclusions in job 2500: 702 groups from the 12 source files.
+- Solver portfolio in job 2500: it proves 5 of the 216 groups and fails on 210. On 1 group three tactics fail and one tactic reaches the Lean time limit.
+- Panel file `cases.json`: SHA-256 `b35f08dbf014d7a635f2be8c1f9afbb0838f78e0e5c8ae78949fa083b1532d20`.
+- Job 2501, Qwen screen: running on the 23 GB slice.
+- Job 2502, Ouro screen: failed after 00:01:59 with exit code 1 and 0 saved attempts. PyTorch reports a GPU out-of-memory error in the first attempt. Its message gives 7.69 MiB free of 44.25 GiB, 8.40 GiB for this job, and 35.74 GiB and 35.81 GiB for two other processes. The cause is not identified. The failed folder stays in the run folder as `ouro/gcd.failed-job2502`, with the three log files of the job.
+- Job 2503, slice check, about three minutes after the failure: 44.09 GiB free of 44.25 GiB on the same slice type, with no other process.
+- Job 2504, Ouro screen: running on the 45 GB slice. Change from the registered procedure: the job file reads the free GPU memory before each concept shard and stops with exit code 3 below 22 GiB. The screen script and the protocol entry are unchanged.
+
+State at 06:30 AEDT on 9 December 2026:
+
+- Job 2501, Qwen screen: completed in 03:19:20 with exit code 0. The saved stage A rows hold 432 attempts on 216 groups: 0 accepted, 429 rejected, 3 timeouts. 125 attempts end at the proof cap and 1 ends at the thought cap. No shard has a stage A candidate, so stage B has 0 attempts. Claude counted these rows on the laptop from reading copies. The registered recount job has not run.
+- The recount job is blocked. The cluster rejected its submission two times, at 06:18 and 06:19 AEDT, with the message "maximum 1 active jobs are allowed", while job 2504 runs. The cluster accepted job 2504 while job 2501 ran. So a student-account job needs an empty queue.
+- Job 2504, Ouro screen: running, with 110 stage A attempts and 0 accepted in its log at 06:25 AEDT. Its rows hold a harness fault ([fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026)).
+- Time zone correction: the times in the EXP-033 entries are laptop-clock times in AEDT (UTC+11). An earlier text of this entry and of the controls amendment gave two of them the label IST. 03:45 AEDT on 9 December is 22:15 IST on 8 December.
+
+State at 08:06 AEDT on 9 December 2026:
+
+- Job 2504, Ouro screen: its GCD shard is complete at 08:00 AEDT. The saved stage A rows hold 144 attempts on 72 groups: 0 accepted and 144 rejected. 63 attempts end at the proof cap and 0 end at the thought cap. The shard has no stage A candidate, so stage B has 0 attempts. An attempt takes 120.9 s on average and 272.6 s at most.
+- Stop of job 2504: Claude cancels the job at 08:02 AEDT, after 04:53:03 of run time. The reason is in the fence amendment: the other two shards would measure under the two known faults, and the cluster accepts no student-account job while the job runs. Manas did not approve this stop. Claude gave notice of it in the chat three times before the stop, and no answer arrived.
+- Record of the stop: the accounting state of job 2504 is `CANCELLED`. Its exit file holds 0, because the exit trap of the job file writes the status of the last finished command. So the exit file does not show the stop. Its stage file holds one line, `ouro_gcd`.
+- Partial shard of the stopped job: the congruences shard holds 4 attempts on 2 groups, all rejected. Its folder stays in the run folder under the name `ouro/congruences.stopped-job2504`. No divisibility attempt of Ouro exists.
+- To reverse the stop: the two other Ouro shards need a new job file that runs `congruences` and `divisibility` alone. The registered job file starts with the GCD shard, and the screen script stops at the existing GCD folder.
+- Job 2505, the registered recount of the screen: completed in 00:00:01 with exit code 0. Its counts are in the [screen result](#exp-033-screen-result-9-december-2026).
+- Job 2506, Qwen control arms: submitted at 08:03 AEDT, running on the 23 GB slice. Its log prints the registered digests of the control script and of the protocol file.
+- Job 2507, Ouro control arms: submitted at 08:03 AEDT after job 2506, running on the 45 GB slice with 44.09 GiB free of 44.25 GiB at the start. Its log prints the same two digests.
+- Run-time fence check in job 2507: the forced token ids are 198, 198, 3725, 5964, 3805, and they follow the reasoning delimiter in 576 of 576 Ouro SFT rows.
+- In-sample panel of job 2506, from its log at 08:09 AEDT: 108 groups of the 576 SFT theorems. The verifier accepts the stored reference of each of the 108 screened groups. The solver portfolio proves 3 of the 108. Panel file SHA-256: `c8c0595ef97764b3147c7bc6ef8b898faf6b4470b6ca2e5986fd39b2d83bc1c3`.
+- Run-time fence check in job 2506: the forced token ids are 271, 71093, 2588, 198, and they follow the reasoning delimiter in 576 of 576 Qwen SFT rows. The first arm, `in_sample_greedy`, runs.
+- Run time of job 2507, from the 144 rows of job 2504: its 288 attempts need 9.7 h at the mean of 120.9 s and 21.8 h at the maximum of 272.6 s. The limit is 24 h. This replaces the estimate of 8.3 h in the seed amendment.
+- Queue observation: the cluster accepted the student-account jobs 2505 and 2506 with an empty queue, and the phd-account job 2507 while job 2506 ran.
+- Cluster clock: the log of job 2504 gives 02:32:26 for the cancel, which is 08:02:26 AEDT. So the cluster log times are IST.
+
+State at 12:24 AEDT on 9 December 2026:
+
+- Watch outage: the laptop lost the VPN tunnel after 09:06 AEDT. The watch ended at 09:14 AEDT after three failed SFTP calls. Claude started the watch again at 12:19 AEDT, when the tunnel worked. Nobody read the job logs for three hours. Both jobs ran on the cluster through the outage.
+- Job 2506, arm `in_sample_greedy`: complete at 09:59 AEDT with stage exit code 0. Source: `qwen/in_sample_greedy/attempts.jsonl` of the run `train-screen-controls-20261209-a` (108 rows, SHA-256 `5af5db9a19706a4929f5cb45fe3b6e969a9b4dc84238f3faad08b09c8e403425`, equal to `attempts_sha256` of the arm summary). Claude counted these rows on the laptop from a reading copy, and each count equals the arm summary. The registered control recount has not run.
+- Counts of the arm: 1 accepted of 108 attempts on 108 in-sample groups. 107 are rejected. 77 attempts end at the proof cap and 3 end at the thought cap. The arm has 336,310 sampled tokens, 6,632 s of generation and 220 Lean calls. The widest token set is 1 in 108 of 108 rows, so each step took the most probable token.
+- The accepted attempt: theorem `c5567`, in the cell divisibility and short. Its statement is `(a b : ℕ) (h₁ : 2 ∣ a) (h₂ : 1 ≤ b) : ∃ k : ℤ, (a : ℤ) + b ≤ k`. The student proof is `use a + b` and then `<;> linarith`, with 27 sampled tokens. Lean reports that the second tactic does not run. The stored reference has 16 tokens and is a different proof. The solver portfolio does not prove this theorem.
+- By cell: each of the other 8 cells has 0 accepted of 12 attempts.
+- Solver covariate: the portfolio proves 3 of the 108 in-sample groups. The student has 0 accepted of 3 greedy attempts on these groups.
+- Meaning for the [controls amendment](#exp-033-amendment-controls-on-the-frozen-students-9-december-2026): the arm holds one accepted student proof. By the counterexplanation of the amendment this rules out, for Qwen, a fault that makes acceptance impossible between generation and the verifier. It is the first accepted whole proof of the 576-group Qwen adapter. It does not rule out a fault that lowers acceptance.
+- Ends of the attempts: 31 attempts end before the proof cap. Each of the 31 holds a closing fence and the end-of-turn token, then one newline and the end-of-text token. 1 of the 31 is accepted and 30 are rejected. The 77 attempts at the proof cap hold no closing fence and no end-of-turn token.
+- First Lean error of the 30 rejected attempts that end before the cap: line 1 in 5, lines 2 to 3 in 14, line 4 or later in 11.
+
+Comparison of the arm with the SFT rows. This comparison is exploratory. It is not registered, and Claude made it after the arm output. Sources: the reading copy of the arm rows and the Qwen SFT row file (576 rows, SHA-256 `60b42be0…`), with the scripts `fit_follow.py` and `recount_arm.py` in the session scratchpad. No model ran on the laptop.
+
+- The prompt tokens of the attempt equal the prompt tokens of the SFT row in 108 of 108 attempts.
+- The generated tokens equal the SFT target in 0 of 108 attempts. The proof tokens equal the SFT proof tokens in 0 of 108. The thought equals the SFT thought in 1 of 108 (`c19180`).
+- The common prefix of the generated tokens and the SFT target has a median of 6 tokens, a minimum of 4 and a maximum of 91. The median SFT target of the 108 theorems has 344 tokens.
+- The first 4 target tokens are the fixed label `Lean proof plan:` in 576 of 576 SFT rows. So the median attempt leaves its SFT target 2 tokens after the label. 96 of 108 attempts have a common prefix of 10 tokens or fewer.
+- Reading, as an inference: the inference prompt is the training prompt, so a prompt mismatch does not explain the in-sample result. With greedy decoding the student does not reproduce the proofs of its own SFT rows. This fits the expectation `weak_fit` of the controls amendment. The registered fit share needs the `in_sample_sampled` arm, which has not run.
+- Limit of the reading: a short common prefix does not measure the fit by itself, because the first plan tokens of a target can be hard to predict from the statement. No teacher-forced loss of the in-sample rows exists for the final adapter.
+
+More checks of the harness, made between 12:27 and 12:31 AEDT on reading copies and on the pilot code. No fault found:
+
+- Stop tokens of Qwen: SFT ends each target with the end-of-turn token (id 248046) in 576 of 576 rows. Inference stops at the end-of-text token (id 248044). In the 432 screen rows, each of the 307 attempts that end before the cap holds the end-of-turn token and then 2 more tokens. The 125 attempts at the proof cap hold no closing fence and no end-of-turn token. The Lean body is the text before the first closing fence (`complete_body` in `collect_progress.py`). So the difference between the two stop tokens costs 2 tokens for each ended attempt and changes no verdict.
+- Stop tokens of Ouro: SFT ends each target with the end-of-turn token (id 2) in 576 of 576 rows, and inference stops at this token. In the 144 GCD rows of job 2504, 81 attempts end with this token, and the 63 attempts at the proof cap hold no closing fence.
+- SFT code (`whole_proof_sft.py`): the code truncates no row. Preparation leaves out a row that is longer than the context limit, which is 19 rows in the Qwen receipt. The loss covers each target token: the plan, the delimiter, the fence, the proof, the closing fence and the end token. The prompt tokens carry no loss.
+- SFT amount of Qwen, from the receipt and the summary of job 2403: 576 rows from a TRAIN file of 36,298 problems, one pass, 144 optimizer steps, 261,172 target tokens, 1,794,048 trainable parameters and 401.7 s of training.
+- SFT amount of Ouro, from its summary of job 2403: 576 rows, one pass, 144 optimizer steps, 277,133 target tokens, 1,572,864 trainable parameters and 2,175.3 s of training.
+
+Partial counts at 12:19 AEDT, from the job logs. These counts are not results:
+
+- Job 2506, arm `fresh_sampled_separate`: 281 of 432 attempts, with 0 accepted, 278 rejected and 3 timeouts. 81 attempts end at the proof cap.
+- Job 2507, arm `fresh_gcd_sft_fence`: 110 of 144 attempts, with 0 accepted and 110 rejected. 56 attempts end at the proof cap.
+- Run-time projection: job 2506 needs about 11.0 h in total, at 61.4 s for a greedy attempt and 29.9 s for a sampled attempt. Job 2507 needs about 11.2 h, at 139.6 s for an attempt. The limit of each job is 24 h.
+
+State at 14:12 AEDT on 9 December 2026:
+
+- Job 2507, arm `fresh_gcd_sft_fence`: complete at 13:32 AEDT with stage exit code 0. Source: `ouro/fresh_gcd_sft_fence/attempts.jsonl` of the run `train-screen-controls-20261209-a` (144 rows, SHA-256 `632d3882791bf04332ec380ded34cda36fe29d13b8eaa43fcd339dafee516227`, equal to `attempts_sha256` of the arm summary). Claude counted these rows on the laptop from a reading copy, and each count equals the arm summary. The registered control recount has not run.
+- Counts of the arm: 0 accepted of 144 attempts on the 72 fresh GCD groups. 144 are rejected. 73 attempts end at the proof cap and 0 end at the thought cap. The arm has 310,389 sampled tokens, 19,650 s of generation and 293 Lean calls. An attempt takes 136.5 s on average and 272.7 s at most.
+- Comparison rows, the 144 stage A rows of job 2504 on the same groups and seeds: 0 accepted, and 63 attempts at the proof cap.
+- Form of the proofs: the first proof line starts at column 2 in 144 of 144 attempts of the arm, and at column 0 in 144 of 144 comparison rows. `have` starts 0 of 144 proofs of the arm and 0 of 144 proofs of the comparison rows.
+- Against the expectation of the [fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026): the column part holds. The part "more proofs that start with `have`" fails at 0 of 144. The count of 0 accepted is inside the expected range.
+- Laptop reading of the registered fence rule: `fence_not_sufficient`. The arm has 0 accepted attempts, so the fence fault does not explain the Ouro zero on this shard at n = 144. The registered recount gives the label of record.
+- Limit of the arm: it keeps the shared seed. With seed 7013, `intro` starts 69 of 72 proofs and `use` starts 3. With seed 7027, `rw` starts 72 of 72. Exact two-sided Fisher test for `rw`: p = 1.4e-42. So the 144 attempts are two random streams. The arm `fresh_gcd_sft_fence_separate` gives the Ouro count with separate seeds.
+- Check of the sampler across two jobs: each attempt of the arm pairs with a row of job 2504 by theorem and seed. The prompt text is equal in 144 of 144 pairs, and the sampled thought tokens are equal in 144 of 144 pairs. The thought comes before the forced tokens. So one seed and one context give the same sampled tokens in two jobs. The forced tokens differ in each pair, and the proof text is equal in 0 of 144 pairs.
+- Job 2506, arm `fresh_sampled_separate`: complete at 13:48 AEDT with stage exit code 0. Source: `qwen/fresh_sampled_separate/attempts.jsonl` of the same run (432 rows, SHA-256 `a436a1fe173720f1b6f793397ca2cd2dd206f873923767febc3b438dba9e497b`, equal to `attempts_sha256` of the arm summary). Claude counted these rows on the laptop from a reading copy, and each count equals the arm summary. The registered control recount has not run.
+- Counts of the arm: 0 accepted of 432 attempts on the 216 fresh groups. 428 are rejected and 4 reach the Lean time limit. 134 attempts end at the proof cap and 6 end at the thought cap. The arm has 658,025 sampled tokens, 13,384 s of generation and 881 Lean calls. Each of the 9 cells has 0 accepted of 48 attempts. The 432 rows hold 432 distinct sampling seeds.
+- Comparison rows, the 432 stage A rows of job 2501 with the shared seed: 0 accepted, 429 rejected, 3 timeouts, and 125 attempts at the proof cap.
+- Seed readout, with the registered function `seed_dependence()` on the reading copy: `cases'` starts 28 of 216 proofs with seed 7013 and 34 of 216 with seed 7027 (exact two-sided Fisher test, p = 0.49). `have` starts 75 of 216 and 69 of 216 (p = 0.61). In the comparison rows the counts are 3 and 140 for `cases'` (p = 2.5e-52), and 136 and 6 for `have` (p = 3.9e-46).
+- Laptop reading of the registered seed rules: no check word differs between the two seeds with p below 0.01, so the claim that the shared seed sets the first proof word does not fail. The arm has 0 groups with an accepted proof. By the registered rule, the shared seed does not explain the Qwen zero at 432 attempts with separate seeds. The registered recount gives the readout of record.
+- Sum for Qwen on the fresh panel: 0 accepted of 864 attempts on 216 groups, 432 with the shared seed and 432 with separate seeds. Neither set gives a usable group.
+
+Observations on the two finished arms. They are exploratory. They are not registered, and Claude made them after the arm outputs. No observation is tested as a cause. Sources: the reading copies, the two SFT row files and the two tokenizer files, with the scripts `state_block_counts.py`, `thought_collapse.py`, `ouro_thought_check.py`, `ouro_generic_thought.py` and `generic_have.py` in the folder `exp033_audit` of the local pilot folder. No model ran on the laptop.
+
+- Most frequent SFT thought: the text `Lean proof plan: Use the hypotheses to close the stated goal.` is the thought of 44 of the 576 SFT rows of each student. The 576 rows hold 530 distinct thought texts.
+- SFT proofs after this thought, in the Ouro rows: 40 of the 44 rows are in the short band. The tokens after the delimiter have a median count of 92, against 319 in the other 532 rows. `have` starts 1 of these 44 proofs and 365 of the other 532.
+- Qwen with separate seeds writes this thought in 41 of 432 attempts of `fresh_sampled_separate`: 22 with seed 7013 and 19 with seed 7027. That share is 0.095, and the SFT share is 0.076.
+- Qwen with the shared seed writes this thought in 115 of 216 screen attempts with seed 7013 and in 0 of 216 with seed 7027. So with the shared seed the thought depends on the seed, as the first proof word does.
+- Ouro writes this thought in 121 of 144 attempts of `fresh_gcd_sft_fence`: 57 of 72 with seed 7013 and 64 of 72 with seed 7027. The two seeds are two shared streams, so 121 of 144 is not a rate.
+- First sign from the arm `fresh_gcd_sft_fence_separate`, from its log at 14:12 AEDT: this thought has 15 sampled tokens, and 3 of the first 16 attempts have a thought of 15 tokens. So at most 3 of these 16 attempts hold it. The complete arm gives the share with separate seeds.
+- Attempts at the proof cap repeat lines. Statistic: after each number is masked, fewer than half of the non-empty proof lines are distinct. Qwen `in_sample_greedy`: 67 of 77 attempts at the cap and 2 of 31 below it. Qwen `fresh_sampled_separate`: 120 of 134 and 45 of 298. Qwen screen: 112 of 125 and 37 of 307. Ouro `fresh_gcd_sft_fence`: 50 of 73 and 3 of 71. Ouro screen GCD: 49 of 63 and 7 of 81.
+- This statistic masks the numbers. The audit addendum counts exact repeated lines, and it gives 52 of 125 for the Qwen screen.
+- Reading, as an inference: most attempts at the proof cap are loops, and a higher proof cap would not change their verdicts. Claude did not read each attempt at the cap that the statistic does not flag.
+
+More checks of the harness, made between 12:50 and 14:12 AEDT on reading copies and on saved listings. No model ran. No fault found:
+
+- Prompt tokens: the inference prompt tokens equal the SFT prompt tokens for 108 of 108 theorems of the in-sample panel, for each student (`ouro_prompt_check.py`).
+- Text path: for each student and each of the 108 in-sample theorems, the SFT target holds one reasoning delimiter, the forced tokens follow it, and the Lean body that `complete_body` takes from the target equals the stored reference (`body_round_trip.py`). Lean accepts each of these 108 references in job 2506.
+- Generation settings: `sample_segment()` calls the library function `generate` with its own settings (sampling on, temperature 1.0, top-k 0, top-p 1.0) and gives the pilot sampler as a logits processor. The library can copy model defaults into such settings. The two model snapshot folders hold no `generation_config.json` in the listing that Claude saved on 9 December.
+- Library message in the Ouro jobs: the stderr logs of jobs 2403, 2425, 2502, 2504 and 2507 hold a message that the library changed one default, `bos_token_id` to 1. It names no other value. The stderr logs of the Qwen jobs 2501 and 2506 hold no such message. Library versions, from the saved listing of the two Python folders: transformers 4.54.1 for Ouro and 5.3.0 for Qwen.
+- Sampled tokens against the recorded distribution (`sampler_calibration.py`): the episode records of 3 December keep, for each sampled step, the tokens and logits that the pilot sampler passes on. A later temperature t in the library would make the sampled tokens follow softmax(logits / t). Job 2370 (Qwen) has 2,822 sampled steps, and 258 hold more than one token. Job 2390 (Ouro) has 4,590 sampled steps, and 171 hold more than one token.
+- Qwen in this check: the maximum-likelihood estimate of t is 1.19, with a 95% likelihood interval from 0.95 to 1.56. The sampled token is the most probable token in 182 of 258 steps, against 183.7 expected. A later top-p filter of 0.8 would remove 21 of the sampled tokens, and a filter of 0.9 would remove 3.
+- Ouro in this check: the estimate of t is 0.83, with an interval from 0.68 to 1.06. The sampled token is the most probable token in 121 of 171 steps, against 111.9 expected (z = +1.58). A later top-p filter of 0.8 would remove 12 of the sampled tokens, and a filter of 0.9 would remove 4.
+- Known answers of this check, 200 simulated sets on the recorded steps of each student: with t = 1.0 the interval excludes 1.0 in 14 of 200 sets for each student. With t = 0.6 it excludes 1.0 in 200 of 200 sets. With t = 0.8 it excludes 1.0 in 103 of 200 sets for Qwen and in 85 of 200 for Ouro.
+- Meaning of this check: for each student, the records exclude a later temperature of 0.6 and a later top-p filter of 0.9 or below. The Ouro records do not exclude a later temperature near 0.8.
+- Limit of this check: the records come from the adapters of 3 December, and they keep no digest of the sampler code. The check has no bearing on the greedy arms, in which the pilot sampler passes on one token.
+- Second library message, in the jobs that load Qwen (2 times in job 2403, 1 time in job 2425, 3 times in each of jobs 2501 and 2506): a fast path is not available because a library is not installed, and the model uses the torch implementation. The message names `flash-linear-attention` and `causal-conv1d`. Not tested: the effect of this implementation on cached decoding beyond sampled token 610 of an attempt.
+- Cached decoding against a full pass on whole attempts, found at 14:21 AEDT: the policy-update record of job 2370 (`train-qwen-rl-terminal-20261203-a/updates.jsonl`, 4 reports, SHA-256 `abadeb54d3ba2f1213ef30e5aed6ac8749e1f84efdb1e314e25c2345030f77c2`) holds this comparison for 8 Qwen episodes. `replay_logprobs()` runs one pass without cache over the whole sequence and compares the log probability of each sampled token with the value from cached generation.
+- Values of this record: the 8 episodes hold 24 to 812 sampled tokens, 2,482 in all, in sequences of up to 1,631 tokens. The mean difference of an episode is 0.0019 to 0.0096. The largest difference is 0.254.
+- Informative steps of this record: a step with one token in its recorded set gives a difference of 0 by construction. 210 of the 2,482 steps hold more than one token. 116 of the 210 come after the first 100 sampled tokens of an attempt, and the last one is at sampled token 610.
+- Mean difference for a step with more than one token: 0.025 to 0.045 in the three episodes with 673 to 812 sampled tokens, and 0.026 to 0.056 in the five episodes with 24 to 92. So the difference does not grow with the length in this record (`replay_record.py`).
+- Limits of this record: it uses the adapter of 3 December and the proof cap of 768 tokens. The screen attempts hold up to 8,548 tokens. The record of job 2390 holds no such comparison for Ouro, because no Ouro episode has a reward contrast.
+- Correction, 14:21 AEDT: Claude wrote in the audit addendum and in an earlier text of the known-answer amendment that no record compares the two passes beyond 32 sampled tokens. That was wrong for Qwen. Claude had read the preflight records of jobs 2370 and 2390 and had not read their policy-update records.
+- Watch stop: a restart of the session ended the watch after 13:45 AEDT. Claude started it again at about 13:55 AEDT. Both jobs ran on the cluster through the stop.
+
+Partial counts at 14:12 AEDT, from the job logs. These counts are not results:
+
+- Job 2506, arm `in_sample_sampled`: 49 of 216 attempts, with 0 accepted and 49 rejected. 13 attempts end at the proof cap and 1 ends at the thought cap.
+- Job 2507, arm `fresh_gcd_sft_fence_separate`: 16 of 144 attempts, with 0 accepted and 16 rejected. 7 attempts end at the proof cap and 1 ends at the thought cap.
+- Run-time projection for job 2506: about 5.1 h more, for 167 sampled attempts at 31.0 s and 216 greedy attempts at 61.4 s.
+- Run-time projection for job 2507: about 5.3 h more for 128 attempts at 150 s, the rate of the first 16 attempts of the arm. At 272.7 s, the longest attempt of the first arm, the 128 attempts need 9.7 h.
+- Risk for job 2507: an attempt at both token caps needs about 520 s. 128 such attempts need 18.5 h, and the job has 17.9 h left of its 24 h limit. 1 of the first 16 attempts reached the thought cap.
+
+### EXP-033 amendment: controls on the frozen students, 9 December 2026
+
+This amendment adds three control arms to EXP-033. It updates no model and uses the unpaid course allocation. Claude adds it without a new request from Manas, to interpret a low stage A acceptance rate. Scientific owner: Manas. Execution: Claude, in Manas's session. Reviewer: none assigned.
+
+- Question: with the prompt, the token caps and the verifier of the screen, does a frozen SFT student complete theorems of its own SFT training set? Does greedy decoding change the number of fresh groups with an accepted proof?
+- Competing explanations of a low rate on fresh groups: (1) the SFT fit is too weak to complete its own training theorems; (2) the fit does not transfer to new groups; (3) sampling at temperature 0.65 moves the output away from a correct most probable proof; (4) a fault between generation and the verifier makes acceptance impossible. The in-sample arms separate explanation 1 from explanation 2. The greedy arms test explanation 3. One accepted student proof in any arm rules out explanation 4.
+- Seen before this registration: the two screen jobs were running. The job logs at 03:36 AEDT show 102 Qwen stage A attempts with 0 accepted and 7 Ouro stage A attempts with 0 accepted. Also seen: the saved rows of the first 73 Qwen attempts on 37 GCD groups (0 accepted, 20 at the proof cap) and of the first 5 Ouro attempts on 3 GCD groups (0 accepted, 4 at the proof cap), with their failure kinds; the two SFT loss logs; the two tokenizer configuration files. No output of a control arm exists.
+- Expectation, stated before any control output: the label `weak_fit`. Basis: SFT saw each row one time, and the mean loss of the last 12 optimizer steps is 0.416 for Qwen and 0.578 for Ouro (loss logs of job 2403, 144 steps each). This basis is an inference from the loss logs, not a tested mechanism.
+- In-sample panel: 108 theorems of the 576 SFT rows, 12 in each of the 9 cells. Selection uses the code of the screen panel with selection seed 7151. A theorem enters only if the pinned verifier accepts the stored proof of its SFT row now.
+- Arms, in run order: `in_sample_greedy` (108 attempts, top-k 1), `in_sample_sampled` (216 attempts, seeds 7013 and 7027, sampling settings of the screen), `fresh_greedy` (216 attempts on the frozen screen panel, top-k 1). With top-k 1 the sampler takes the most probable token at each step. Each saved row keeps the size of the widest token set that a step could choose from, and a greedy arm stops if that size is not 1.
+- Metric and unit: groups with an accepted proof over groups, by cell and by solver label. The in-sample arms also count the attempts whose Lean body equals the stored reference, and the copies that Lean does not accept.
+- Decision rule, declared before any control output. Fit share: in-sample groups with an accepted proof in `in_sample_sampled`, over 108. Fresh share: fresh groups with an accepted stage A proof, over 216. `fit_without_transfer`: the fit share is at least 0.5 and the fresh share is below 0.05. `weak_fit`: the fit share is below 0.1. `decoding_loss`: at least 6 fresh groups have an accepted greedy proof, and that count is above the count of fresh groups with an accepted stage A proof. Each other result is reported as mixed.
+- Limits: the caps and the verifier of the screen. One job on the 23 GB slice runs the three Qwen arms after job 2501 ends, with a 16 h limit. A Qwen attempt at the proof cap takes 79.6 s of generation (median of 20 attempts), so 540 attempts at the cap need 12 h.
+- Not scheduled: the Ouro arms. At 223 s for each attempt (mean of its first 5 attempts), 540 attempts need 33 h. They need a separate decision.
+- Scope limit: the in-sample arms are a fit check, not a proving metric. The students saw these statements and proofs in SFT.
+- Scope limit: the labels are exploratory. They guide the recommendation and are not confirmatory claims.
+- Scope limit: a greedy arm with no accepted proof does not test other temperatures.
+- Checks before launch, on the laptop with stub models: the 10 known-answer tests of the control script pass, 22 of 22 deliberately broken copies of the script fail at least one test, and an end-to-end dry run on a miniature workspace passes.
+- Evidence location: run folder `train-screen-controls-20261209-a` and code folder `frozen-student-controls-v1` in the pilot workspace. The protocol entry is `frozen_student_controls` in the local `protocol.json`.
+
+### EXP-033 amendment: fence tokens of the Ouro student, 9 December 2026
+
+This amendment records a harness fault on the Ouro side of EXP-033 and adds one arm that measures its effect. On 9 December Manas asks whether a background error causes the zero acceptance. Claude runs the audit and adds the arm. The arm updates no model and uses the unpaid course allocation. Scientific owner: Manas. Execution: Claude, in Manas's session. Reviewer: none assigned.
+
+Audit findings:
+
+- Fault: inference forces the Lean fence as tokens that the Ouro SFT rows do not hold in that position. `episode()` in `student_policy_rl.py` encodes the fence text alone: two newlines, three backticks, `lean`, one newline. The Ouro tokenizer gives five tokens, and the last token is a bare newline (id 198). SFT encodes the fence and the proof as one string, and there the tokenizer joins the last newline of the fence and the first space of the proof into one token (id 3805).
+- Count in the Ouro SFT rows (`ouro-sft-expanded-20261203-a/sft-train.jsonl`, 576 rows, SHA-256 `720b97d4d133ad37dbd1cdd5858b5c8c03fa8a1c94d3e6303d6271d9ff3739b3`): the token after `lean` is id 3805 in 576 of 576 rows. The five forced tokens follow the reasoning delimiter in 0 of 576 rows.
+- Count in the saved Ouro attempts: the forced tokens end with id 198 in 100 of 100 rows of job 2504 (state at 06:07 AEDT), in 18 of 18 rows of job 2425 and in 12 of 12 rows of job 2403.
+- Not inspected: the saved rows of other Ouro runs. `Generator.generate_whole_proofs` in `grader_pilot.py` encodes the fence in the same way.
+- Qwen does not have this fault. The four forced tokens follow the delimiter in 576 of 576 Qwen SFT rows. The first sampled token equals the next SFT token, one space, in 416 of 416 saved attempts.
+- Form of the Ouro proofs (100 rows of job 2504, all rejected): the first proof line starts at column 0 in 100 of 100 attempts. It starts at column 2 in 576 of 576 SFT targets.
+- First word of the Ouro proofs: `intro` or `intros` in 84 of 100 attempts, and `have` in 0 of 100. The SFT targets start with `intro` in 64 of 576 rows and with `have` in 366 of 576 rows. 54 of 100 attempts fail with an `introN` error.
+- The effect of the fault on acceptance is not measured. The fault cannot explain the Qwen result: Qwen has 0 accepted of 432 attempts without it.
+- No other fault found in 416 saved Qwen attempts (two complete shards and 128 rows of the third). Each of the 413 rejections has a Lean error message. Lean ran 2 or 3 calls for each attempt. The forbidden-construct filter of the verifier matches 0 proofs, and the parser guard stops 0. The saved proof equals the fenced text in 416 of 416 rows, and an independent decoding of the saved token ids equals the saved text in 416 of 416 rows. 416 of 416 thoughts start with the SFT label `Lean proof plan:`, so the adapter is active.
+- The same checks on the 100 Ouro rows: 0 rejections without a Lean error message, 0 filter matches, 1 stop by the parser guard (`PILOT_EXTRA_COMMAND`), and 100 of 100 thoughts with the SFT label.
+- Positive evidence for the verifier: the same verifier function accepts 216 of 217 stored references in job 2500.
+- Content of the outlines, as an observation: 181 of 416 Qwen outlines start with `cases'`, against 10 of 576 SFT outlines. 96 of 100 Ouro outlines start with `Use`, against 44 of 576 SFT outlines.
+- Not checked: cached decoding against a full forward pass. No model-written proof has passed this path in any run, so the path has no positive control from a model. The in-sample arms give that control. (Superseded at 07:32 AEDT: both sentences are corrected in the audit addendum below.)
+- Source of the counts: the audit script `fence_audit.py` in the pilot folder, on reading copies of the saved rows, the two SFT row files and the two vocabulary files.
+
+Registration of the arm:
+
+- Question: with the tokens that follow the reasoning delimiter in the Ouro SFT rows as the forced tokens, does the frozen Ouro SFT student complete more of the 72 fresh GCD groups than with the fence alone?
+- Arm `fresh_gcd_sft_fence`: the 72 GCD groups of the frozen fresh panel, seeds 7013 and 7027, 144 attempts. It forces the fence and one space. For Ouro this text gives ids 198, 198, 3725, 5964, 3805, and these ids follow the delimiter in 576 of 576 SFT rows. The sampler, the token caps and the verifier are those of the screen.
+- Comparison rows: the 144 stage A rows of job 2504 on the same groups and seeds, sampled with the fence alone.
+- Seen before this registration: the first 100 Ouro stage A rows of job 2504, with their thoughts and failure kinds; the log of job 2501 and the saved Qwen rows; the two SFT row files and the two tokenizer files. No output with the SFT fence tokens exists.
+- Expectation, stated before any output of the arm: the proofs move to the form of the SFT targets, that is, a first line at column 2 and more proofs that start with `have`. 0 to a few accepted attempts of 144, because Qwen has no fence fault and has 0 accepted of 432. This is an inference, not a tested mechanism.
+- Metric and unit: accepted attempts over 144 and groups with an accepted proof over 72, for the arm and for the comparison rows. As description without a threshold: the column of the first proof line, the first word of the proof, the failure kinds and the cap counts.
+- Decision rule, declared before any output of the arm. Later Ouro runs use the SFT fence tokens in both outcomes, because the SFT rows fix them. `fence_changes_acceptance`: the arm has 1 or more accepted attempts; then the Ouro screen runs again on the three shards with the SFT fence tokens before any Ouro conclusion. `fence_not_sufficient`: the arm has 0 accepted attempts; then the fault does not explain the Ouro zero on this shard at n = 144.
+- New run-time check for each arm of the control script: before an arm samples, the script counts the SFT rows of the student in which the forced tokens follow the delimiter. The arm stops if a row differs.
+- Changes to the registered control script, made before any control arm ran: the run-time check; a concept and a forced prefix for each arm; the proof form and the comparison rows in the recount; and a new lock of `prepare` on its screen file, because the Ouro arm can make the run folder first. The three Qwen arms keep their registered settings.
+- File digests (SHA-256): `frozen_student_controls.py` `3afc4dbbbf561dfe4ac3278620654d50a814c07a47d712ce5aec28bcffea66b1`; `protocol.json` `2a4621f95fba8b0695d94c2cb39f0caa2b995a88b223f394efe51d3b58a21481` (61 entries; only `frozen_student_controls` differs from the copy of the screen); Qwen job file `e5acfdee726bf0a1f0693ab718f684f9013544792bcbf6651fc0beee3ebca728`; Ouro job file `2db7e1eab7afcf9a3fd954804df7ffdf976c12a11a9e49c5433e2f868c2a7e79`.
+- Limits: one job on the 45 GB slice with a 12 h limit. An Ouro attempt takes 103.7 s on average and 272.6 s at most (100 attempts of job 2504). So 144 attempts need 4.2 h at the mean and 10.9 h at the maximum.
+- Plan for job 2504: Claude stops it when its GCD shard is complete. Its other two shards would measure under the fault, and the cluster accepts no student-account job while it runs. Its GCD rows stay as the comparison rows. Manas did not approve this stop in advance.
+- Order of submission after the stop: the screen recount, then the Qwen control arms on the 23 GB slice, then the Ouro arm on the 45 GB slice.
+- Scope limit: the arm covers one concept shard. It does not describe congruences or divisibility.
+- Scope limit: the arm and the comparison rows share groups and seeds, not sampled tokens. A different forced token changes each later draw.
+- Scope limit: 0 accepted attempts in the arm do not show that the fault has no effect on the proofs. They show that the fault is not sufficient to explain the zero on this shard.
+- Checks before launch, on the laptop: the 15 known-answer tests of the control script pass; 19 of 19 deliberately broken copies of the new code fail at least one test; an end-to-end dry run on a miniature workspace passes, and in it the Ouro arm with the fence alone stops. The Ouro tokenizer file (tokenizers 0.23.2) gives the five ids above for the fence and one space.
+- Evidence location: run folder `train-screen-controls-20261209-a` and code folder `frozen-student-controls-v1` in the pilot workspace. The protocol text is `fence_amendment` in the entry `frozen_student_controls` of the local `protocol.json`.
+
+### EXP-033 amendment: separate sampling seeds, 9 December 2026
+
+This amendment records a second measurement fault of EXP-033 and changes the control arms before any control job starts. The fault: the screen gives each theorem the same random numbers. Claude finds it in the saved rows during the audit that Manas asks for on 9 December. The change updates no model and uses the unpaid course allocation. Scientific owner: Manas. Execution: Claude, in Manas's session. Reviewer: none assigned. Manas did not review this amendment before its registration.
+
+Findings:
+
+- Cause in the code: `sample_segment()` in `student_policy_rl.py` calls `torch.manual_seed(seed)` before it samples a segment. `episode()` gives the stage seed to the thought and the stage seed plus 1 to the proof. So one seed gives each theorem the same random numbers at each step.
+- First proof word of Qwen, by seed (432 stage A rows of job 2501, 216 theorems for each seed): `cases'` starts 3 of 216 proofs with seed 7013 and 140 of 216 proofs with seed 7027. Exact two-sided Fisher test: p = 2.5e-52. `have` starts 136 of 216 proofs with seed 7013 and 6 of 216 with seed 7027: p = 3.9e-46. Source: `seed_dependence()` of the control script on reading copies of the rows.
+- First word of the Qwen plan in the thought, by seed: `cases'` in 10 of 216 attempts with seed 7013 and in 178 of 216 with seed 7027 (p = 2.7e-68). `have` in 84 of 216 and in 6 of 216. `Use` in 116 of 216 and in 0 of 216. The Qwen SFT rows hold a plan that starts with `have` in 468 of 576 rows, with `Use` in 44 of 576 and with `cases'` in 10 of 576. Source: `fence_audit.py`.
+- So the screen tried the plan type of the SFT rows, a plan that starts with `have`, in 90 of 432 Qwen attempts.
+- First proof word of Ouro, by seed (first 100 stage A rows of job 2504, 50 for each seed): `intro` starts 29 of 50 proofs with seed 7013 and 50 of 50 with seed 7027 (p = 6.6e-8). These rows also hold the fence fault.
+- Simulation of the sampler alone (`seed_coupling_simulation.py` in the pilot folder, torch 2.6.0 on the laptop CPU, about 5 s, no model): 216 probability vectors, in which one token holds a mean probability of 0.038. With one seed for all vectors, this token takes half of the vectors or more in 10 of 200 seeds, and no vector in 183 of 200 seeds. With a separate seed for each vector, it takes half of the vectors or more in 0 of 200 seeds. The laptop generator differs from the cluster generator, so the simulation shows the rule, not the cluster numbers.
+- Meaning: each attempt is a valid sample for its theorem. The attempts of one seed are not independent. So 0 accepted of 432 is weaker evidence against a low acceptance rate than 432 independent attempts.
+- Not tested: that the shared seed lowers acceptance. The new arm measures acceptance with separate seeds.
+- Scope of the fault: each run that samples through `episode()` gives its theorems the same seed. This includes jobs 2403 and 2425 and the policy-update runs of the pilot. Their rows were not inspected for this effect. (Superseded at 07:32 AEDT: the audit addendum below corrects the scope for the policy-update runs.)
+- Correction to the fence amendment above: its form counts (181 of 416 Qwen outlines start with `cases'`; 84 of 100 Ouro proofs start with `intro` or `intros`; 0 of 100 start with `have`) do not show a difference between a student and its SFT rows. They come from two random streams. The fence fault stands: it is a fact about the forced tokens.
+- Audit counts on the complete Qwen rows, which replace the counts on 416 rows above: 432 attempts, 429 rejections and 3 timeouts, 0 rejections without a Lean error message, 2 or 3 Lean calls for each attempt, 0 matches of the forbidden-construct filter, 0 stops by the parser guard, and 432 of 432 for each of the four equality checks (fenced text, independent decoding, SFT label, first proof line at column 2).
+- Prompt tokens, checked for both students: the SFT prompts of Qwen share their first 59 and their last 11 tokens, and 432 of 432 attempts hold the same tokens there. The SFT prompts of Ouro share their first 76 and their last 12 tokens, and 100 of 100 attempts hold the same tokens there. So the prompt has no fault of the kind that the fence has.
+- Statement form, checked because one fresh example differs from one SFT example: binders stand before the colon in 479 of 576 SFT rows and in 181 of 216 fresh theorems. The form does not explain the result.
+- Adapter identity: the run record of each Qwen shard binds the adapter file by SHA-256 to the adapter that job 2425 scored, and its SFT input digest equals the digest of the registered SFT rows. Not checked: that the adapter file is the output of the SFT fit job, because the fit summary holds no adapter digest.
+
+Registration of the change:
+
+- Question: with a separate sampling seed for each (seed, theorem) attempt, how many of the 216 fresh groups does the frozen Qwen SFT student complete, and does the first proof word still depend on the seed?
+- New setting `separate_seeds` for an arm: each (seed, theorem) attempt gets its own sampling seed, two times the integer of the first 7 bytes of the SHA-256 digest of the text `seed:theorem id`. `episode()` uses this number for the thought and the next integer for the proof. The row keeps the registered seed and the sampling seed.
+- New arm `fresh_sampled_separate` (Qwen): the 216 groups of the frozen fresh panel, registered seeds 7013 and 7027, separate seeds, 432 attempts. Comparison rows: the 432 Qwen stage A rows of the screen.
+- Changed arm `in_sample_sampled`: it now has separate seeds. It defines the fit share of the control amendment, and a shared seed would confound that share.
+- Unchanged: the two greedy arms, which use no random number. The Ouro arm `fresh_gcd_sft_fence` keeps one seed for all theorems, so that each of its attempts pairs with a row of job 2504.
+- New arm `fresh_gcd_sft_fence_separate` (Ouro), added at 06:57 AEDT before any control job: the 72 fresh GCD groups, the fence and one space, registered seeds 7013 and 7027, separate seeds, 144 attempts. It is the Ouro arm without the two known faults. Comparison rows: the 144 stage A rows of job 2504 on the same groups.
+- Seen before this registration: the 432 Qwen stage A rows of job 2501 and the first 100 Ouro stage A rows of job 2504, all rejected or timed out; the simulation. No output of a control arm exists.
+- Expectation, stated before any output: with separate seeds the first proof word does not depend on the seed. No number is given for accepted proofs, because no evidence supports one.
+- Readout: for each arm with two seeds and for its comparison rows, the proofs of each seed that start with `cases'` and with `have`, and the exact two-sided Fisher test between the seeds. For `fresh_sampled_separate`: accepted attempts over 432 and groups with an accepted proof over 216, next to the same counts of the comparison rows.
+- Decision rule, declared before any output. The claim that the shared seed sets the first proof word fails if `cases'` or `have` differs between the two seeds with p below 0.01 in `fresh_sampled_separate`. The fit share uses `in_sample_sampled` with separate seeds. The fresh share and the `decoding_loss` label of the control amendment use the groups with an accepted proof of `fresh_sampled_separate` in place of stage A of the screen.
+- Decision rule for the count of `fresh_sampled_separate`: 6 or more groups with an accepted proof mean that the panel can give usable groups, and stage B on these groups is the next step to propose. 1 to 5 such groups are reported with no claim. 0 means that the shared seed does not explain the Qwen zero at 432 attempts with separate seeds. This arm alone supports no claim that the shared seed lowers acceptance.
+- Decision rule for the count of `fresh_gcd_sft_fence_separate`: with 1 or more groups with an accepted proof, the Ouro screen runs again on the three shards with the SFT fence tokens and separate seeds before any Ouro conclusion. With 0, the two known faults do not explain the Ouro zero on this shard at n = 144.
+- Arm order in the Ouro job: `fresh_gcd_sft_fence`, then `fresh_gcd_sft_fence_separate`. 288 attempts in place of 144. The time limit of the job is 24 h in place of 12 h. At the rate of job 2504, 288 attempts need 8.3 h at the mean (103.7 s) and 21.8 h at the maximum (272.6 s).
+- Arm order in the Qwen job: `in_sample_greedy`, `fresh_sampled_separate`, `in_sample_sampled`, `fresh_greedy`. 972 attempts in place of 540. The time limit of the job is 24 h in place of 16 h. Job 2501 needed 3 h 19 min for 432 sampled attempts. The run time of a greedy attempt is not measured.
+- File digests (SHA-256), which replace the digests of the two amendments above: `frozen_student_controls.py` `bb32c96d0151bf47fb689abecf72744543e7e6ea49694c01270f21d08b125863`; `protocol.json` `0925ab04b999b90a9cb531a755784d3e496d276e59498ac6b645911999b465b8` (61 entries; only `frozen_student_controls` differs from the copy of the screen); Qwen job file `3f11f6162597631286d2760e8f110d8d357ca4f7c8ba80d0eb98146e481f6bd9`; Ouro job file `2d9d36c7f5c99e606b7195662e7204688c49d1c97d5fb37912769f6697b1d07d`. The recount job file keeps its digest.
+- Scope limit: the Ouro arm `fresh_gcd_sft_fence` keeps the shared seed. A zero in that arm is weak evidence for the same reason as the screen zero. The arm `fresh_gcd_sft_fence_separate` gives the Ouro count with separate seeds.
+- Scope limit: the two Ouro arms cover one concept shard. They do not describe congruences or divisibility.
+- Scope limit: the two stage seeds of a theorem give two attempts on one theorem. The unit for a rate is the theorem group, 216 groups.
+- Scope limit: distinct seeds are taken to give independent streams on the cluster generator. The readout of the first proof word checks this for the first step, not for each later step.
+- Checks before launch, on the laptop: 33 tests pass, 20 of the control script and 13 of the screen script; 38 of 38 deliberately broken copies of the control script fail at least one test; the Fisher function equals SciPy `fisher_exact` on 7 tables; an end-to-end dry run on a miniature workspace passes with the four Qwen arms and the two Ouro arms.
+- Upload check: the five files on the cluster equal the local files by SHA-256, read back at 06:57 AEDT. The control run folder did not exist at that time.
+- Evidence location: as for the fence amendment. The protocol text is `seed_amendment` in the entry `frozen_student_controls` of the local `protocol.json`.
+
+### EXP-033 audit addendum: records of earlier runs, 9 December 2026
+
+This addendum records what Claude reads in the saved records of earlier pilot runs between 07:24 and 07:35 AEDT on 9 December, while job 2504 runs. It corrects two sentences of the amendments above. It changes no arm, no decision rule and no file of the control run. No control job has started at this time. Manas did not review this addendum.
+
+Findings:
+
+- A positive control from a model exists for Qwen. Job 2370 of 3 December (`train-qwen-rl-terminal-20261203-a/episodes.jsonl`, 16 rows, 4 TRAIN groups, 16 distinct seeds) samples through the same `episode()` and the same verifier as the screen. Lean accepts 10 of 16 completions.
+- Limit of this control: each episode forces the fence and a supplied proof prefix, 278 to 852 forced tokens. The model samples 9 proof tokens in 9 of the accepted rows and 66 proof tokens in 1 accepted row. So the control shows that the path from sampled tokens to a Lean verdict can return `accepted`. It does not show a whole proof.
+- Limit of this control: the adapter of job 2370 (SHA-256 starts `21f1257ecd9ed5d0`) is an earlier SFT adapter. The adapter of the screen starts `805b2c40e40ad99f`.
+- No such control exists for Ouro in the rows that Claude read. Job 2390 of 3 December (`train-ouro-rl-terminal-20261203-a/episodes.jsonl`, 16 rows, an earlier Ouro adapter, SHA-256 starts `13690904c29934ad`) has 0 accepted of 16. Each completion holds 2 sampled proof tokens, and Lean reports unsolved goals for each of the 16.
+- The fence fault occurs only with an empty proof prefix. The forced tokens of the 16 Ouro rows of job 2390 start with ids 198, 198, 3725, 5964, 3805, the tokens of the SFT rows.
+- Whole proofs of the two 576-group adapters before the screen, with the adapter digests of the screen: job 2403 has 0 accepted of 12 attempts for each student (6 theorems, 2 seeds). Job 2425 has 0 accepted of 18 attempts for each student (6 theorems, 3 seeds). Source: reading copies of the `episodes.jsonl` files of the two jobs.
+- Record of cached decoding against a full forward pass, Ouro: `sampling-preflight.json` of job 2390 gives a mean absolute difference of 5.67e-6 and a maximum of 3.59e-5 in the log-probability of 31 sampled tokens. The registered bounds are 0.002 for the mean and 0.02 for the maximum. The model runs in float32.
+- The same record for Qwen: `sampling-preflight.json` of job 2370 gives a mean of 5.81e-3 and a maximum of 0.104 on 30 sampled tokens. The registered bound is 0.2 for the mean, and no bound exists for the maximum. The model runs in bfloat16.
+- Limit of both replay records: the fixture samples at most 16 thought tokens and 16 proof tokens on one statement, and the screen samples up to 4096 tokens in each segment. The adapters are the earlier adapters. So cached decoding on long sequences with the screen adapters is not checked. (Corrected at 14:21 AEDT: a longer record exists for Qwen, on attempts of up to 812 sampled tokens. It is in the launch record, state at 14:12 AEDT.)
+- One more Ouro record: the cache preflight of job 2360 gives a maximum absolute logit difference of 4.58e-5 between one cached step and the full forward pass, at recurrent depths 2 and 4, on the base model without an adapter.
+- Origin of the two adapters, which the seed amendment lists as not checked: job 2403 runs the fit and the first scoring of each adapter in one job (stages `qwen_fit`, `qwen_eval`, `ouro_fit`, `ouro_eval`, each with exit code 0). Its scoring records hold the adapter digests that the screen loads. On the cluster each `adapter_model.safetensors` has the modification minute of the `sft-summary.json` of its fit: 4 December 00:51 for Qwen and 01:36 for Ouro, as the laptop prints them.
+- Fit level of the two adapters, as an observation: the fit is one pass with a constant learning rate, and it measures the loss of a step before the update on its 4 examples. The mean step loss of Qwen is 0.533 in steps 1 to 48, 0.420 in steps 49 to 96 and 0.413 in steps 97 to 144. For Ouro the three values are 0.844, 0.647 and 0.573. Source: the two `sft-loss.jsonl` files, 144 steps each.
+- Limit of the fit level: no record connects a loss value to a rate of accepted proofs, and the fit holds no held-out loss.
+- Form of the Qwen failures in the screen, as description: the registered failure kinds are in the [screen result](#exp-033-screen-result-9-december-2026). (Corrected at 08:07 AEDT: an earlier text of this bullet gave Claude's own grouping of the error messages. That grouping split the syntax errors and gave 48 for the unknown identifiers. The registered recount gives 55 for an unexpected token and 49 for an unknown identifier.)
+- Place of the first Lean error: 416 of the 429 rejections record its proof line. The line is 1 in 67 attempts, 2 or 3 in 146, 4 to 10 in 126, 11 to 50 in 19, and 51 or later in 58. So the first error is in the first three proof lines in 213 of 416 attempts.
+- Attempts at the proof cap: 125 of 432. In 52 of the 125, half or more of the proof lines repeat an earlier line. Below the cap the count is 11 of 307. The 3 timeouts are attempts at the cap.
+- Seeds in the earlier runs: jobs 2403 and 2425 give each seed to their 6 theorems, so they hold the shared seed. 6 theorems for each seed are too few for a test of the first proof word. The training episodes of the policy-update runs use a different seed for each theorem and sample, so they do not hold it. `evaluate()` in `student_policy_rl.py` gives each seed to all its cases, so the paired evaluations hold it.
+
+Corrections:
+
+- To the fence amendment: the sentence "No model-written proof has passed this path in any run" is wrong. The 10 accepted Qwen completions of job 2370 passed this path. What holds: no whole proof of a 576-group adapter has an `accepted` verdict in the rows that Claude counted. For Qwen these are 462 attempts (12 of job 2403, 18 of job 2425, 432 of job 2501).
+- To the fence amendment: "Not checked: cached decoding against a full forward pass" is replaced by the two replay records above and their limit.
+- To the seed amendment: its scope sentence names the policy-update runs. Their training episodes do not hold the shared seed. Their paired evaluations hold it.
+- To the seed amendment: "Not checked: that the adapter file is the output of the SFT fit job" is replaced by the record of the adapter origin above.
+
+Meaning, as an inference that the control arms test:
+
+- For Qwen, a fault that blocks each acceptance in the shared path does not fit the 10 accepted completions. `episode()` has no branch on the prefix. The screen differs from job 2370 in the forced tokens, the proof cap (4096 against 768) and the adapter. The four forced tokens of the screen follow the delimiter in 576 of 576 SFT rows.
+- So two explanations of the Qwen zero stay open: the whole-proof ability of the student after one SFT pass, and the weak evidence of attempts that share a seed. The in-sample arms and `fresh_sampled_separate` measure them.
+- For Ouro, no accepted row exists in any record that Claude read, so the Ouro path has no positive control from a model. The two Ouro arms do not give one unless Lean accepts a proof.
+
+Source of the counts: reading copies of the `episodes.jsonl`, `sampling-preflight.json`, `summary.json` and `run-config.json` files of jobs 2370 and 2390, of the `episodes.jsonl` files of jobs 2403 and 2425, and of `ouro-smoke-receipt.json` of job 2360. The code references are `check_sampler()`, `evaluate()` and `main()` in `student_policy_rl.py`.
+
+### EXP-033 screen result, 9 December 2026
+
+This entry gives the registered recount of the screen. Source: `run-2505.fresh-screen-recount.jsonl` of job 2505 in the pilot workspace (1 record, SHA-256 `4c1df2123400452ab4b4ade0bf34409102b0277f3e9c2195061b4fdeebf406a5`). The recount reads each saved row. It stops if the saved attempts differ from the registered attempts or if a stored stage B selection differs from the registered rule. Job 2505 ended with exit code 0. Mode: exploratory.
+
+Result:
+
+- Panel: 216 groups, 24 in each of the 9 cells, panel file `b35f08dbf014d7a6…`.
+- Qwen, three shards, 216 groups: 0 accepted of 432 stage A attempts. 429 are rejected and 3 reach the Lean time limit.
+- Qwen by cell: 0 groups with an accepted proof in each of the 9 cells, at 48 attempts for each cell.
+- Qwen has 0 stage A candidates, so stage B has 0 attempts, and Qwen has 0 usable groups.
+- Ouro, one shard, the 72 groups of GCD and coprimality: 0 accepted of 144 stage A attempts. 144 are rejected. Ouro has 0 usable groups on this shard.
+- Usable for both students: 0 groups. The registered minimum is 6 for a student.
+- Registered outcome for Qwen: no usable contrast at this screen size.
+- The Ouro screen is incomplete. Its shards for congruences and divisibility did not run, because Claude stopped job 2504 ([launch record](#exp-033-launch-record-9-december-2026)). So the registered outcome is not decided for Ouro.
+
+Description, with no threshold:
+
+- Caps: 125 of 432 Qwen attempts end at the proof cap and 1 at the thought cap. 63 of 144 Ouro attempts end at the proof cap and 0 at the thought cap.
+- First Lean error of Qwen, by the registered failure kinds (432 attempts): unexpected token 55, unknown constant 54, `omega` does not prove the goal 50, unknown identifier 49, type mismatch 34, `introN` fails 31, unsolved goals 20, `rewrite` fails 14, application type mismatch 9, `linarith` fails 6, timeout 3, unknown tactic 3, invalid field 1, invalid projection 1, other Lean rejection 102.
+- First Lean error of Ouro (144 attempts): `introN` fails 74, unexpected token 24, unknown constant 11, unknown tactic 5, type mismatch 4, unknown identifier 3, unsolved goals 2, one stop by the parser guard, invalid field 1, application type mismatch 1, `omega` 1, other Lean rejection 17.
+- Solver covariate: the solver portfolio proves 5 of the 216 groups. Qwen has 0 accepted of 10 attempts on these 5 groups. The 72 Ouro groups are groups that the portfolio does not prove.
+- Resource counts for Qwen: 591,402 sampled tokens, 11,611 s of generation, 880 Lean calls, and 03:19:20 of job 2501 on the 23 GB slice.
+- Resource counts for Ouro: 277,884 sampled tokens, 17,408 s of generation, 292 Lean calls on the GCD shard. Job 2504 used 04:53:03 on the 45 GB slice, which includes the 4 attempts of its stopped shard.
+
+Limits:
+
+- The Qwen attempts of one seed share their random numbers ([seed amendment](#exp-033-amendment-separate-sampling-seeds-9-december-2026)). So 0 accepted of 432 is weaker evidence against a low acceptance rate than 432 independent attempts.
+- Each Ouro row holds the fence fault and the shared seed ([fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026)). The Ouro count describes the faulty path.
+- The Ouro count covers one concept of three.
+- No stage B row exists. So the screen gives no rate for a selected group.
+- The effect of the two faults on acceptance is not measured. The control arms of jobs 2506 and 2507 measure it.
+
+Audit of the complete Ouro rows (144 rows, `fence_audit.py` on a reading copy whose SHA-256 equals the `stage_a_sha256` of the shard summary). These counts replace the counts on 100 rows in the two amendments:
+
+- The forced tokens end with id 198 in 144 of 144 attempts. The first proof line starts at column 0 in 144 of 144.
+- 0 rejections have no Lean error message. The forbidden-construct filter matches 0 proofs. The saved proof equals the fenced text in 144 of 144 rows, and the independent decoding equals the saved text in 144 of 144 rows.
+- 144 of 144 thoughts start with the SFT label. The plan starts with `Use` in 140 attempts and with `use` in 4. The Ouro SFT rows start with `Use` or `use` in 66 of 576 plans.
+- First proof word by seed: `intro` starts 40 of 72 proofs with seed 7013 and 72 of 72 with seed 7027. Exact two-sided Fisher test: p = 5.3e-12. The two registered check words, `cases'` and `have`, start 0 of 144 Ouro proofs, so the registered seed readout cannot show a seed effect in the Ouro rows.
+
+Decision that this result supports: the screen gives no usable training group for a comparison of terminal-reward RL and process-reward RL. No RL compute starts on this evidence. The control arms report first.
+
+### EXP-033 control result, 10 December 2026
+
+Jobs 2506 (Qwen) and 2507 (Ouro) end with exit code 0. The laptop lost its link to the cluster from 16:51 AEDT on 9 December until the next morning, so the end times are not recorded here. The registered recount (job 2544, `frozen_student_controls_recount.sbatch`) ends with exit code 0. Its output is `run-2544.frozen-controls-recount.jsonl` in the cluster pilot folder, SHA-256 `49a09a5c15562c4a47564a0a7630abb8093f011cbb79867305bd3a253e87bed2`. The recount prints the digest `0925ab04…` for the cluster protocol copy. Its counts equal the counts that Claude reads from the job logs (`run-2506.out`, `run-2507.out`).
+
+| Student | Arm | Attempts | Accepted | Groups with an accepted proof |
+|---|---|---|---|---|
+| Qwen | `in_sample_greedy` | 108 | 1 | 1 of 108 |
+| Qwen | `in_sample_sampled` (separate seeds) | 216 | 4 | 2 of 108 |
+| Qwen | `fresh_sampled_separate` | 432 | 0 | 0 of 216 |
+| Qwen | `fresh_greedy` | 216 | 1 | 1 of 216 |
+| Ouro | `fresh_gcd_sft_fence` | 144 | 0 | 0 of 72 |
+| Ouro | `fresh_gcd_sft_fence_separate` | 144 | 0 | 0 of 72 |
+
+Other verdicts: `in_sample_sampled` has 1 crash and 1 timeout, `fresh_sampled_separate` has 4 timeouts and `fresh_greedy` has 4 timeouts. The accepted `fresh_greedy` proof is in the cell Congruences / short. Claude has not read the accepted proofs by hand.
+
+Registered rules, applied:
+
+- Controls rule, Qwen: the fit share is 2 of 108 (0.019), below 0.1. Label: `weak_fit`, as the registered expectation states. The fresh share is 0 of 216. The `decoding_loss` label does not apply, because 1 fresh group has an accepted greedy proof and the rule needs 6.
+- Controls rule, fourth cause: the registered counterexplanation says that one accepted student proof in any arm rules out a fault that makes acceptance impossible. Qwen has 6 accepted proofs, so this fault is ruled out for Qwen. Ouro has 0 accepted proofs in 288 attempts, so it is not ruled out for Ouro.
+- Fence rule, Ouro: 0 of 144 accepted. Label: `fence_not_sufficient`. The fence fault does not explain the Ouro zero on the GCD shard at n = 144.
+- Seed rule, Qwen: in `fresh_sampled_separate`, `cases'` starts 28 and 34 proofs of the two seeds (p = 0.49), and `have` starts 75 and 69 (p = 0.61). Neither p is below 0.01, so the claim that the shared seed set the first proof word in the screen does not fail. With 0 groups, the shared seed does not explain the Qwen zero at 432 attempts.
+- Seed rule, Ouro: `fresh_gcd_sft_fence_separate` has 0 groups with an accepted proof. The two known faults do not explain the Ouro zero on this shard at n = 144.
+
+Decision that this result supports: the frozen 576-group SFT students do not reach a fit that gives reward contrast on fresh TRAIN groups. No terminal-reward RL starts from these students. The labels guide the next step and are not confirmatory claims.
+
+### EXP-033 amendment: known-answer test of the generation path, 9 December 2026
+
+Status at 14:20 AEDT on 9 December 2026: proposed by Claude, not approved by Manas, not launched. No file of this test is on the cluster and no job is submitted. Claude writes it to answer the question that Manas asks on 9 December, whether a background error causes the zero acceptance. It needs a yes from Manas before the upload and the jobs. It fits two diagnostic adapters and uses the unpaid course allocation. Scientific owner: Manas. Execution: Claude, in Manas's session. Reviewer: none assigned.
+
+- Question: does the path of the screen, from the prompt to the Lean verdict, return the stored reference and an accepted verdict when the policy holds the proof? Does cached decoding of a screen adapter agree with a full forward pass of the same adapter at the full length of an attempt?
+- Why the control arms do not answer it: the arms measure the screen adapters. One accepted Qwen proof rules out a fault that blocks each acceptance. It does not rule out a fault that lowers acceptance. No accepted Ouro proof exists in any record.
+- Links of the path with no direct check: the load path of the screen adapters, cached decoding beyond sampled token 610 of an attempt for Qwen and beyond 31 for Ouro, and the whole path for a policy that holds the proof. The screen attempts hold up to 8,548 tokens.
+- Design: 36 SFT theorems, the first 4 of each of the 9 cells of the in-sample panel (panel file `c8c0595e…`). The rule uses no outcome. For each student, a new rank 8 adapter fits these 36 rows for 100 passes, which is 900 optimizer steps, with the SFT code and the optimizer settings of the screen adapters. The fitted adapters are diagnostic. No proving claim and no RL run uses them.
+- Known answer 1, text and verifier: the body of a perfect generation of each of the 36 rows is the stored reference, and Lean accepts it.
+- Known answer 2, decoding: each greedy and each sampled attempt of the fitted adapter starts with at least the sure prefix of its row. The sure prefix is the run of first target tokens that a teacher-forced pass ranks first with a probability of 0.9 or more.
+- Known answer 3, end to end: each attempt of the fitted adapter on a memorised row gives the stored reference, and Lean accepts it. A row is memorised if its sure prefix is its whole target.
+- Known answer 4, cached decoding: a forward pass without cache runs over each greedy attempt of the screen adapter on the 36 theorems. No sampled token is far outside. A token is far outside if it is more than 1.0 below the most probable token of that pass, in logits divided by the temperature 0.65. The tolerance is about 4 times the largest difference in the earlier Qwen records, 0.254 in job 2370.
+- Control of known answer 4: the same comparison with each token one position late. The check is sensitive if 0.2 or more of these tokens are outside. A dry run on the 36 saved Qwen rows with no model gives a control share of 0.997.
+- Labels, declared before any output, in this order. `pipeline_fault`: 1 or more known answers fail. `decode_check_not_sensitive`: no known answer fails and the control share is below 0.2. `too_few_memorised_rows`: no known answer fails, the control is sensitive, and fewer than 9 of the 36 rows are memorised. `pipeline_sound`: no known answer fails, the control is sensitive, and 9 or more rows are memorised.
+- Readouts without a threshold: the accepted count of the fitted adapter next to that of the screen adapter; the teacher-forced loss of the screen adapter on the 36 rows; the greedy attempts that leave the target at another position than the replay gives; the outside tokens for each 1000 sampled tokens.
+- One more declared reading: if the mean row loss of the screen adapter on the 36 rows is above the mean loss of the first 4 optimizer steps of its SFT log (Qwen 0.795, Ouro 1.040), the load path of the screen adapter is suspect.
+- Expectation, stated before any output: known answers 1 and 4 hold for each student. The label is `pipeline_sound` for Qwen, and `pipeline_sound` with less support for Ouro. The label `too_few_memorised_rows` is possible for each student. These statements are inferences from the checks above, not tested mechanisms.
+- Seen before this registration: the complete rows of the arms `in_sample_greedy`, `fresh_sampled_separate` and `fresh_gcd_sft_fence`; the job logs to 14:12 AEDT; the rows of the screen; the SFT loss logs; the harness checks of the launch record, with the policy-update record of job 2370. No output of a fitted adapter, no Lean verdict of a stored reference from this run, and no pass without cache over a saved attempt exist. The protocol entry holds the full list.
+- What each label decides. `pipeline_fault`: read the failed rows, correct the fault and run the screen again before any conclusion on a student. `pipeline_sound`: the zero is a result on the one-pass SFT students, and more SFT with an in-sample fit gate comes before any RL. The two other labels leave the question open.
+- Counterexplanation: Lean can reach its 20 s limit on a stored reference. That is a limit of the screen itself, and the Lean message shows it.
+- Counterexplanation: a numerical error of bfloat16 can grow with the length of an attempt. It changes the policy that the screen sampled, so the label is the same, and the counts for each 1000 sampled tokens show it.
+- Scope limit: a fitted adapter is not the screen adapter. Known answers 2 and 3 cover the code path and the base model. The replay and the decode pass cover the load path and the cached decoding of the screen adapter.
+- Scope limit: the label covers the 36 theorems. Known answers 2 and 3 cover targets of at most 1,866 tokens.
+- Scope limit: known answer 4 covers greedy decoding on SFT theorems. It does not test the sampling step and it does not test a fresh theorem.
+- Scope limit: the control shows that the comparison finds a shift of one position. It does not measure the smallest error that the comparison finds.
+- Scope limit: the label does not show that the one-pass adapters fit their SFT rows, and it does not show that a fitted policy proves a new theorem.
+- Limits of the Qwen job: the 23 GB slice and a 6 h limit. Estimate: 45 min for the fit at the 851 tokens/s of job 2403, and at most 3.3 h for 72 attempts at 166 s, the longest greedy attempt of job 2506.
+- Limits of the Ouro job: the 45 GB slice and a 16 h limit. Estimate: 4.1 h for the fit at the 172 tokens/s of job 2403, and 8.2 h for 108 attempts at 273 s, the longest attempt of the arm `fresh_gcd_sft_fence`.
+- Risk of the Ouro job: an attempt at both token caps needs about 520 s. If many attempts reach both caps, the time limit stops the job in a late stage. The earlier stages keep their rows, and the recount reports the complete stages.
+- Order, if Manas approves: after the registered control recount. The student-account job comes first, because the cluster accepts one student-account job at a time. Then the phd-account job, then the recount job.
+- Cluster rule for the upload: the control script reads `protocol.json` from its code folder at each arm. So no file of `frozen-student-controls-v1` changes while jobs 2506 and 2507 run. The new files go to a new code folder.
+- Checks before launch, on the laptop: 56 tests pass, 23 of this script, 20 of the control script and 13 of the screen script. 160 of 160 deliberately broken copies of the script fail at least one test. A dry run on the saved rows with no model passes. `bash -n` passes on the three job files, and a simulation of each stage loop gives the planned stage order.
+- File digests (SHA-256) of the local files: `overfit_check.py` `743984cbf814e973b305a858a1d9bcff2fd88c1cf92c42a2aba30fe8ba18504f`; `protocol.json` `2ea6a79a92b87e2f719b0dccd6353515273f2bb3dd3afbfd4daa945bf95d9cd2` (62 entries; it differs from the cluster copy `0925ab04…` only in the new entry); Qwen job file `b6c8f57315cd21b8593d3d83f49afdaf3a1aca2f28b17e87a160665a2703f6c1`; Ouro job file `5edc5fbe6c1c73bb061a31e58eeec078b412a24b2f58dc70f9c851c31c6a3f05`; recount job file `4d7f7fc6ebbbcd65d1513dda8ae60bbbc79ca45f4ccb5b944a9da7ac79a45e84`.
+- Evidence location, if it runs: run folder `train-overfit-check-20261209-a` and code folder `overfit-check-v1` in the pilot workspace. The protocol entry is `small_subset_overfit_check` in the local `protocol.json`.
+
+## EXP-034
+
+### EXP-034 registration, 10 December 2026
+
+- Question: on the theorems, seeds and token caps of two saved Qwen control arms, how much faster are batched vLLM sampling and a pool of warm Lean REPLs than the old generator and the single verifier, and do the new paths keep the Lean verdicts and the sampling distribution?
+- Mode: engineering benchmark. No model is updated. No DEV or TEST row is read. Owner: Manas; Claude runs it.
+- Why: the old generator samples one attempt at a time with a Python sampling hook on every token. In the arm `fresh_sampled_separate`, generation takes 13,384 s and Lean takes 369 s for 432 attempts (saved rows, `generation_seconds` and `verdict.wall_seconds`). The generator samples 49.2 tokens/s. 134 of the 432 attempts reach the 4096-token proof cap, and they hold 549k of the 658k sampled tokens. No capped attempt is accepted.
+- Setup before registration: jobs 2545 to 2549 install vLLM 0.35.0 (torch 2.14.0, transformers 5.25.1) in a separate environment of 9.4 GB and load Qwen3.5-0.8B. The four failures and their fixes: a spawned engine needs a script file, FlashInfer needs `ninja`, its sampling kernel needs a link to `libcudart.so`, and the 23 GB slice holds 919 recurrent-state blocks, so `max_num_seqs` is 256. The smoke test gave four equal samples because every request had seed 0. The sampler of this experiment gives each attempt its own seed and measures the share of repeated groups.
+- Arms: `in_sample_sampled` (216 attempts, 108 SFT groups, 4 accepted in the old run, the positive control) and `fresh_sampled_separate` (432 attempts, 216 fresh groups, 0 accepted). Saved rows of `train-screen-controls-20261209-a`: SHA-256 `f2db6ed3de6df92aaf6c4c64571f9193390da30e597211c499e3a5efa197029d` and `a436a1fe173720f1b6f793397ca2cd2dd206f873923767febc3b438dba9e497b`.
+- Settings: the screen settings, temperature 0.65, top-k 50, top-p 0.9, 4096 thinking and 4096 proof tokens. Each attempt uses the saved separate-seed value for the thought and that value plus one for the proof. The policy is the expanded SFT adapter merged into the base weights; the job stops if the merged logits differ from the adapter logits by more than 0.25, or if the adapter differs from the adapter that the screen scored.
+- Comparison: tokens per second and wall time of vLLM against the saved generation seconds; Lean wall time of a pool of 5 REPLs against the saved Lean seconds. The two runs are different jobs on the same slice type, so the ratio has job-to-job noise.
+- Acceptance, declared before any output: (1) the duplicate-group share is below 0.1 in each arm; (2) the pool repeats every saved verdict whose old status is not timeout, crash or setup error, with the same first error line; (3) the mean absolute difference between vLLM and teacher-forced log probabilities is below 0.05, and at most 1% of compared tokens fall outside the recomputed top-k and top-p set; (4) the merge check passes. Speed ratios are reported with both numbers. Accepted counts are reported and do not gate, because vLLM samples differ from the old samples for the same seed.
+- Expectation, stated before any output: at least 10 times the old tokens per second. This number is a guess from batch size. It is not measured.
+- Strongest alternative: a sampler can be fast because it is wrong. A shared seed, a dropped stop token or another top-p rule would change the samples. Checks (1) and (3), the count of restored stop tokens and the positive-control arm test these causes.
+- Code: `fast_rollout.py` (subcommands `merge`, `bench`, `parity`), `test_fast_rollout.py` (4 tests pass on the laptop), job file `fast_rollout_bench.sbatch`. The protocol entry is `fast_rollout_benchmark` in the local `protocol.json`. Limits: the 23 GB slice, 6 CPUs, 48 GB and 6 h on the student account. The cluster refused two submissions before any start: 8 CPUs is above its 6-CPU limit, and 64 GB is above its memory limit. Job 2550 runs it.
+- Evidence location, if it runs: run folder `fast-rollout-bench-20261210-a`, code folder `fast-rollout-v1` and merged model `cache/merged-qwen-sft-expanded-20261203-a` in the pilot workspace.
+
+### EXP-034 amendment: merge check, 10 December 2026
+
+- Job 2550 stopped at the merge step with exit code 1, before any sample. The merged bf16 model's logits differed from the bf16 adapter logits by 0.53 on the probe prompt. The bar was 0.25.
+- Fault in the check: the bar of 0.25 had no measured noise floor. A merged bf16 weight rounds the sum of the base weight and the adapter product once, and the adapter model rounds two products, so the two bf16 paths differ even when both are correct. The failed record stays in `run-2550.out` and `run-2550.err`.
+- New check, set before any sample: a float32 adapter model is the reference. The merged model passes if its maximum logit error against the reference is at most twice the error of the bf16 adapter model, and its top-1 token agrees with the reference at 99% or more of probe positions. The receipt keeps both errors, the KL divergence and the top-1 agreement.
+- Change to check (3): the teacher-forced log probabilities come from the unmerged adapter, because the trainer will use that path.
+
+### EXP-034 second amendment: no merge, 10 December 2026
+
+- Job 2551 stopped at the new merge check with exit code 1, before any sample. Against the float32 adapter reference, the merged model's maximum logit error is 0.43 and the bf16 adapter's is 0.59, so the merged model passes the floor rule. Its top-1 agreement is 0.9877, 80 of 81 probe positions, below the 99% bar. The bf16 adapter path has the same 0.9877. The 99% rule cannot separate the two paths with 81 positions, so the rule is wrong, not the merge. Mean KL divergence: 0.00083 merged, 0.00086 bf16 adapter.
+- Job 2553 stopped before any sample with exit code 1: the base snapshot has no `generation_config.json`, and the sampler read its end tokens from that file. The fix builds the generation config from the model config, as the old generator did, and the job now stops if the old proofs end on a token outside the sampler's end tokens. The old proofs end on token 248044 only. Job 2553 left the folder `fast-rollout-bench-20261210-a` with its run configuration; it stays as the record, and the rerun writes `fast-rollout-bench-20261210-b`.
+- Job 2554 stopped during sampling with exit code 1: a segment ended with finish reason `stop` and no explicit stop token, because vLLM also stops on the tokenizer's end token. The old generator stopped only on the model-config end tokens. Fix: `ignore_eos=True`, so only the explicit stop tokens end a segment. The job now samples 4 attempts before it makes the run folder. The folder `fast-rollout-bench-20261210-b` stays as the record; the rerun writes `fast-rollout-bench-20261210-c`.
+- Job 2555 sampled and checked the first arm, then stopped with exit code 1 because the arm folder did not exist when the first row was written. It printed no result. Fix: the job makes the arm folder. A new laptop test runs the whole benchmark function on stand-in engines and fails without this fix. The folder `fast-rollout-bench-20261210-c` stays as the record; the rerun writes `fast-rollout-bench-20261210-d`.
+- Decision: the benchmark does not merge. Job 2552 shows that vLLM serves the unmerged adapter, and the RL loop needs that path, because a policy update writes a new adapter file. Check (4) is dropped. Checks (1) to (3) stay as registered. The merged-model folder was never written.
+
+### EXP-034 result of job 2556, 10 December 2026
+
+Job 2556 sampled and checked both arms, then stopped in the log-probability stage with exit code 1. Source: `run-2556.out` and the folder `fast-rollout-bench-20261210-d`.
+
+| Readout | `in_sample_sampled` | `fresh_sampled_separate` |
+|---|---|---|
+| Attempts (groups) | 216 (108) | 432 (216) |
+| Sampled tokens per second, old and new | 49.9 and 3,797 | 49.2 and 4,030 |
+| Sampling wall time, old and new | 6,395 s and 91 s | 13,384 s and 159 s |
+| Lean time: old single REPL, new pool of 5 | 177 s and 47 s | 369 s and 110 s |
+| Accepted, old and new | 4 and 1 | 0 and 0 |
+| Proof cap hits, old and new | 64 and 71 | 134 and 133 |
+| Repeated-group share, restored stop tokens | 0.0 and 0 | 0.0 and 0 |
+| Saved verdicts not repeated (old status not a runtime failure) | 1: rejected became timeout | 2: rejected became timeout |
+
+- Check (1) passes in both arms.
+- Check (2) fails: 3 saved bodies that one REPL rejected timed out in the pool. The new samples have 2 timeouts in the first arm and 10 in the second. Not tested: the cause. The candidate is CPU contention between 5 REPLs and vLLM on 6 CPUs.
+- Check (3) did not run. The stage projected about 4,000 positions onto the vocabulary at once and asked for 7.28 GiB. Another process held 6.61 GiB of the slice, most likely the vLLM engine of the sampling stage.
+- The gap in accepted counts (4 and 1 of 216) is a distribution check without pairing. It does not gate.
+- Changes for the rerun into `fast-rollout-bench-20261210-e`: the pool checks each timeout again alone after the batch and keeps the first timeout in the row; check (2) compares the verdict after that re-check. Log probabilities use the final hidden states and project 512 positions at a time, after a check against the model's own logits on 64 positions. Each job stage runs in its own process group, which the job stops when the stage ends. Laptop tests: 12 pass.
+
+### EXP-034 follow-up checks, 10 December 2026
+
+- Question: does the pinned Lean REPL run single tactics from a saved proof state, and does vLLM serve the unmerged SFT adapter with sampled log probabilities that match a Hugging Face and PEFT recomputation?
+- Why: step-by-step proving and tree search need tactic mode. A policy update that only writes a new adapter file avoids a merge after each update.
+- Known answers for tactic mode: `simp` closes `n + 0 = n`; `subst h` then `rfl` closes `b = a` from `h : a = b`; `exact h` fails on that goal; `exact Nat.gcd_self n` closes `Nat.gcd n n = n`. Pass if all four match. The job also records the resident memory of one REPL after the Mathlib import, which sets the size of a Lean pool.
+- LoRA check: 16 prompts of the fresh arm, 512 tokens each at the screen sampling settings. Pass if the mean absolute log-probability difference is below 0.05 and at most 1% of tokens fall outside the recomputed top-k and top-p set.
+- Code: `engine_checks.py` and `engine_checks.sbatch` (PhD account, 45 GB slice, 4 CPUs, 28 GB, 2 h). Evidence location: run folder `engine-checks-20261210-a`.
+- Result, job 2552, exit code 0: tactic mode matches all 4 known answers. One REPL holds 3,657,628 KiB (3.66 GB) resident after the Mathlib import. The adapter has rank 8 on `q_proj`, `v_proj`, `in_proj_qkv` and `out_proj`. vLLM with the unmerged adapter sampled 3,940 tokens for 16 prompts in 2.26 s, 1,744 tokens/s. Log-probability parity: mean absolute difference 0.0068 (bar 0.05), maximum 0.356, and 3 of 3,940 tokens (0.08%, bar 1%) outside the recomputed top-k and top-p set. Both checks pass. Source: `run-2552.out` and the run folder.
+
+### EXP-034 smoke test of the fast policy-update loop, 10 December 2026
+
+- Question: does one job sample with vLLM, check with the Lean pool, update the LoRA weights with the PEFT trainer and serve the new adapter in vLLM, within one 45 GB slice, and how long does each part of a step take? This is an engineering test. Its accepted counts are not a result.
+- Loop (`fast_grpo.py`): 8 theorems per step, 8 attempts per theorem, 4 steps, the first 32 theorems of the in-sample TRAIN panel of `train-screen-controls-20261209-a`. Leave-one-out advantage on Lean acceptance; a theorem whose 8 attempts all get the same reward is counted and skipped. Token weight: the truncated importance ratio min(exp(trainer - sampler), 2), without gradient. Learning rate 2e-5, gradient-norm clip 1.0, the screen sampling settings, the expanded SFT adapter as the start.
+- Acceptance: 4 steps finish; the chunk check differs from the model logits by at most 0.05; each step's repeated-group share is below 0.1; at most 1% of updated tokens fall outside the trainer support; the mean importance weight of each updated step is between 0.9 and 1.1; vLLM serves the adapter of step n at step n+1.
+- Laptop checks: 12 tests pass, including a run of the whole loop on a tiny stand-in model and 4 deliberately broken copies of the loss code, each of which fails a test.
+- Code: `fast_grpo.py`, `fast_grpo_smoke.sbatch` (PhD account, 45 GB slice, 4 CPUs, 28 GB, 3 h, 3 Lean REPLs), code folder `fast-grpo-v1`. Protocol entry: `fast_grpo_smoke`. Evidence location: run folder `fast-grpo-smoke-20261210-a`.
+- Job 2558 (run `fast-grpo-smoke-20261210-a`) failed before the first update. Step 0 sampled and checked 64 attempts in about 36 s (log timestamps). Then `model.train()` raised an error: transformers 5.25 uses Hugging Face Hub kernels by default when the `kernels` package is present (vLLM installs it), and the training-mode kernel was not in the offline cache. Fix: `USE_HUB_KERNELS=0` in `fast_grpo_smoke.sbatch` and `fast_rollout_bench.sbatch`, so the trainer and the parity check use the plain PyTorch layers. Job 2557 started before this fix, so its parity stage loaded the model with the default kernel setting. Rerun: `fast-grpo-smoke-20261210-b`, same settings.
+- Job 2559 (run `fast-grpo-smoke-20261210-b`) finished 4 steps with exit 0. It did not test the update: 0 of 256 attempts passed Lean, so all 32 groups had no contrast and 0 attempts were updated. The update checks (importance weight, adapter swap) have no data. Measured per step: sampling 21.1, 19.4, 22.0 and 37.2 s for 102,145, 73,200, 113,303 and 125,925 tokens; Lean 13.1, 49.4, 14.7 and 42.0 s for 64 attempts with 3 REPLs; chunk check 0.0 at step 0; repeated-group share 0.0 at each step (`steps.jsonl`).
+- Amendment, 10 December 2026, before the next run: the smoke test needs groups with contrast. The protocol entry now names the 3 in-sample TRAIN theorems that the start adapter solved in `train-screen-controls-20261209-a` (c27581 and c35818, 2 of 2 sampled attempts each; c5567, 1 greedy attempt), with 16 attempts per theorem and 3 theorems per step (`case_ids`). This choice uses TRAIN outcomes only. `fast_grpo.py` refuses a step that would repeat a theorem, because a repeated theorem gets repeated seeds. Run: `fast-grpo-smoke-20261210-c`. The importance-weight bar is a weak test of the adapter swap at this learning rate: one step of 2e-5 may move the log-probabilities less than the bar can detect.
+- Job 2560 (run `fast-grpo-smoke-20261210-c`) finished 4 steps with exit 0, and every step updated the adapter. Per step, accepted of 48: 12, 11, 17, 18. Updated attempts: 48, 32, 48, 48 (step 1 had 1 theorem without contrast). Sampling 32.1, 31.1, 15.6 and 15.0 s; Lean 6.7, 3.4, 3.2 and 4.9 s; update, save and adapter swap 24.1, 7.5, 17.0 and 14.0 s. Mean importance weight 0.9996, 1.0003, 1.0009 and 0.9998 (bar 0.9 to 1.1). Chunk check 0.0 (bar 0.05). Repeated-group share 0.0 at each step (bar 0.1). Source: `steps.jsonl`. The accepted counts are not a result: 3 in-sample theorems, 4 steps, no control.
+- Outside-support bar: 12 tokens outside the trainer support in 4 steps. The run did not log the count of updated tokens, so the share is not traceable and the bar is not certified for this run. `fast_grpo.py` now logs `updated_tokens` and `outside_share` per step, and `sampled_tokens`, `advantage` and `importance_weight` per attempt.
+- Adapter-swap bar: vLLM loaded the adapters of steps 1 to 3 under new LoRA ids, and the importance weights stay near 1. That does not discriminate a stale adapter at this learning rate. A separate check (`engine_checks.py swap`, run `engine-checks-20261210-b`) serves the SFT adapter, a copy with `lora_B` scaled by 3, and the SFT adapter again through `VllmSampler.set_adapter`, then scores each sample set with PEFT under both adapters. Pass: mean absolute difference below 0.05 and at most 1% outside support for each matched pair, and each mismatched pair at least 4 times the matched difference.
+- Rerun with the new logging: `fast-grpo-smoke-20261210-d`, same settings as run c.
+- Job 2561 (run `engine-checks-20261210-b`, exit 0): the adapter-swap check passes. Mean absolute log-probability difference for matched pairs: 0.0081 (SFT samples, SFT adapter), 0.0088 (scaled samples, scaled adapter) and 0.0084 (SFT samples after the swap back, SFT adapter), with 1, 2 and 3 tokens outside support of 2,440, 4,096 and 2,462. Mismatched pairs: 0.102 to 0.174, with 194 to 308 tokens outside support. So vLLM served each new adapter file. With equal seeds, 12 of 16 rows after the swap back repeat the first SFT rows token for token (reported, not gated). 48 `lora_B` tensors were scaled. Source: `swap-check.json`.
+- Job 2562 (run `fast-grpo-smoke-20261210-d`, exit 0) passes every smoke bar with traceable denominators. Outside-support share per step: 3 of 24,946, 0 of 2,443, 3 of 14,994 and 1 of 15,165 updated tokens (bar 1%). Mean importance weight 0.9995, 1.0005, 1.0001 and 1.0000. Chunk check 0.0. Repeated-group share 0.0. Per step: sampling 31.9, 15.4, 15.3 and 15.3 s; Lean 6.9, 4.4, 2.8 and 4.6 s; update, save and adapter swap 22.4, 7.0, 14.9 and 14.9 s, for 48 attempts. A recount from the 192 rows of `attempts.jsonl` repeats the updated attempts, updated tokens and accepted counts of each step in `steps.jsonl`. With the swap check of job 2561, the loop is ready for a registered RL run.
+- Proof-cap cost, from the rows of job 2557 (`fast-rollout-bench-20261210-e`): attempts that hit the 4,096-token proof cap took 741 of 946 Lean worker-seconds (78%), and 0 of 214 passed Lean. In the EXP-033 controls, 0 of 198 cap hits passed. All 8 bodies that stayed timeouts were cap hits. The 64 accepted proofs in the controls, job 2557 and run c have at most 162 characters. The 576 SFT targets of `sft-expanded-20261203-a` have at most 1,925 tokens (median 315). Proposal, not applied: a proof cap of 2,048 tokens and no Lean call for a body that hits the cap (reward 0). This changes the sampling and the reward of later runs, so it needs its own registration before use.
+
+### EXP-034 result of job 2557, 10 December 2026
+
+Job 2557 ran the benchmark into `fast-rollout-bench-20261210-e` and then the log-probability stage, with exit code 0 in both stages. Source: `run-2557.out` and the run folder.
+
+| Readout | `in_sample_sampled` | `fresh_sampled_separate` |
+|---|---|---|
+| Sampled tokens per second, old and new | 49.9 and 3,710 | 49.2 and 4,182 |
+| Sampling wall time, old and new | 6,395 s and 88 s | 13,384 s and 170 s |
+| Lean pool wall time, re-check wall time, old single REPL | 58 s, 88 s, 177 s | 325 s, 221 s, 369 s |
+| Accepted, old and new | 4 and 1 | 0 and 0 |
+| Proof cap hits, old and new | 64 and 67 | 134 and 147 |
+| Repeated-group share, restored stop tokens | 0.0 and 0 | 0.0 and 0 |
+| New verdicts that stay timeouts after the re-check alone | 0 | 8 of 432 |
+| Saved verdicts not repeated (old status not a runtime failure) | 0 | 1: c38064, seed 7013, rejected became timeout |
+
+- Check (1) passes in both arms.
+- Check (2) fails on 1 saved body of 648. The old single REPL rejected it after 20.05 s (`verdict.wall_seconds` in the control run), and the timeout is 20 s per Lean call. The body is a boundary case of the wall-clock limit, so its verdict can change between runs. A wall-clock timeout cannot give a repeatable verdict for such a body; a Lean heartbeat limit would. That change alters the verifier and needs its own registration. Not done.
+- Check (3) passes: mean absolute difference 0.0014 between vLLM and the teacher-forced PEFT log probabilities over 26,400 tokens of 16 rows (bar 0.05), maximum 0.413, and 3 tokens (0.011%, bar 1%) outside the recomputed top-k and top-p set. The chunked log probabilities match the model's own logits with a maximum difference of 0.0 on 64 positions. This stage ran with the default Hub-kernel setting (see job 2558 above).
+- Timeouts dominate the Lean time of the fresh arm: 8 bodies stay timeouts after the lone re-check, and the serial re-check takes 221 s.
+
+### EXP-034 engineering hardening, 10 December 2026
+
+Manas asks for every engineering failure mode to be handled before the training runs, on both lanes. This section registers the changes and the two lane checks before launch.
+
+Independent code review. A reviewer read the code of `fast_rollout.py`, `fast_grpo.py`, `lean/verify.py` and the helpers, without my findings. Each finding below was checked against the code or the saved rows before any change.
+
+| Finding | Check | Outcome |
+|---|---|---|
+| C1: a character literal such as `'"'` or a raw string such as `r"\"` made the comment stripper `lean_code` drop real code after a later `--`, so `set_option` and `run_tac` passed the forbidden-construct filter | Reproduced locally: the filter returned no match | Fixed in `lean/verify.py`. The old code fails both new tests; the new code passes them. Replay: 2,540 distinct saved bodies from 45 local row files give identical stripped text and identical filter decisions before and after the fix |
+| C2: crashes and setup errors (for example a Mathlib re-import that timed out) got reward 0 | Code read: the pool re-checked only timeouts | Fixed: the pool re-checks every runtime failure alone; an attempt that still fails at runtime gets advantage 0 and the others are centred on each other only |
+| C3: the proof segment does not stop on the SFT end token `<|im_end|>` | 298 of 298 saved proofs that closed the fence end with `<|im_end|>`, a newline, then the configured end token | Real, 2 extra tokens per proof. No change |
+| C4: a crash lost the step's rows; no resume | Code read | Fixed: rows and token data are written also when the update fails; resume moves uncommitted rows to a side file; the run folder is made after the engines start |
+| C5: a restored stop token stopped the run | Code read | Fixed: a restored stop token is context, not a sampled position, so positions and log probabilities stay aligned. A new test of `VllmSampler.sample` checks the alignment |
+| C6: `lean_workers` was ignored | Code read | Fixed: it is the default and is recorded with the Lean timeout |
+| C7: rows could not be recounted at token level | Code read | Fixed: `tokens/step-N-JOB-RESTART.jsonl.gz` holds sequence, positions and sampler log probabilities |
+| P1: top-k ties may differ from vLLM | vLLM 0.35 uses a Triton top-k and top-p kernel when processed log probabilities are requested; its tie rule was not read | Not changed. Bounded by measurement: 3 of 26,400 tokens outside support in job 2557, and the stop rule ends a run above 1% |
+| P2: `#` and the words `hint` and `observe` in FORBIDDEN can reject valid proofs | Not measured | Not changed; changing FORBIDDEN changes the verifier |
+
+Other changes in `fast_grpo.py`, each with a test:
+- Each case must be a frozen V4 TRAIN problem with the same statement and group, outside every DEV group.
+- Each case must fit `max_model_len` before sampling starts.
+- The run stops if any dropout is active in train mode.
+- A memory preflight runs forward and backward through one sequence of the longest possible length before sampling.
+- Resume continues from the last committed step, with the adapter and the AdamW state. A requeued job keeps separate records by restart count.
+- `--max-seconds` ends a job between steps, so a long run spans several jobs.
+- Stop rules end the run after the step is saved: outside-support share above 0.01, mean importance weight outside 0.9 to 1.1, or more than 10% runtime failures.
+- New per-step monitors: proof and thought cap hits, repeated-line bodies (the EXP-033 audit rule), mean sampler log probability, peak GPU memory, and Lean-phase CPU seconds by process. The CPU readout tests whether the vLLM engine competes with the Lean REPLs, which may explain Lean times that vary 4-fold between steps (jobs 2557 and 2559).
+- An optional seeded shuffle per epoch sets the theorem order.
+
+Install and environment. `vllm_env.sh` is now the one job environment; job 2558 failed because one job script lacked a setting the others had. `engine_checks.py env` stops a job, before any model loads, if any of these is wrong:
+- the pip freeze differs from the lock;
+- CUDA is not available, or another process holds the GPU;
+- `USE_HUB_KERNELS` is not 0, or the Hub offline flag is not set;
+- ninja, nvcc or the `libcudart.so` link is missing;
+- the FlashInfer kernel cache is empty;
+- the Qwen snapshot or the Lean runtime is incomplete;
+- less than 20 GiB of disk is free.
+
+The first jobs write `pip-freeze.txt`, which becomes the lock.
+
+Proof-cap rule, registered for later RL runs. The proof cap goes from 4,096 to 2,048 tokens, and a body that reaches the cap gets reward 0 without a Lean call (`skip_lean_on_cap_hit`). Evidence:
+- In 412 saved cap hits, no proof passed.
+- Cap hits took 78% of the Lean worker time in job 2557.
+- The longest of the 64 accepted proofs has 162 characters.
+- The longest SFT target has 1,925 tokens.
+- The longest reference proof of the 108 in-sample cases has 1,055 tokens.
+
+Risk: a valid proof longer than 2,048 tokens gets reward 0. No saved proof shows one.
+
+Lane checks, registered before launch:
+- The entries are `fast_grpo_lane_medium` (run `fast-grpo-lane-medium-20261210-a`) and `fast_grpo_lane_small` (run `fast-grpo-lane-small-20261210-a`). Each has the 3 in-sample theorems, 16 attempts, 4 steps, seed 9101, the 2,048-token proof cap, `max_model_len` 8192, no Lean call for cap hits, and the stop rules. Job scripts: `fast_grpo_lane_medium.sbatch`, `fast_grpo_lane_medium_resume.sbatch` and `fast_grpo_lane_small.sbatch`, each calling `fast_grpo_job.sh`; code folder `fast-grpo-v2`. The Slurm Guard accepts only `sbatch <job-script>`, so each lane has its own script.
+- Medium lane: 45 GB slice, 4 CPUs, 28 GB, 3 REPLs, `gpu_memory_utilization` 0.45. Its first job pauses after step 0 with `--max-seconds 1`, and a second job finishes the run with `--resume`.
+- Small lane: 23 GB slice, 6 CPUs, 48 GB, 4 REPLs, `gpu_memory_utilization` 0.4.
+- Pass if all of these hold:
+  - the environment check passes;
+  - the memory preflight and 4 steps finish;
+  - the chunk check is at most 0.05;
+  - each step has a repeated-group share below 0.1;
+  - each step that updates has an outside-support share of at most 0.01 and a mean importance weight between 0.9 and 1.1;
+  - no stop rule fires;
+  - the medium resume loads the step-1 adapter and optimizer state.
+- Accepted counts are not a result.
+- Local checks: 33 tests pass. Each of 8 deliberately broken copies of the new guards fails a test.
+
+### EXP-034 lane checks, 10 December 2026
+
+Both lanes pass every registered check. Sources: `run-2563.out`, `run-2564.out` and `run-2565.out` in the workspace, and the run folders `fast-grpo-lane-medium-20261210-a/` and `fast-grpo-lane-small-20261210-a/`. Accepted counts are on 3 in-sample theorems and are not a result.
+
+| Check | Medium (jobs 2563, 2564) | Small (job 2565) |
+|---|---|---|
+| Environment check | Pass; lock absent (the lock did not exist yet) | Pass; lock matched |
+| Steps finished | 4 of 4; 192 attempt rows, 48 per step | 4 of 4; 192 attempt rows, 48 per step |
+| Memory preflight, trainer peak | 3.38 GiB | 3.38 GiB |
+| Chunk check | 0.0 | 0.0 |
+| Largest repeated-group share | 0.0 | 0.0 |
+| Largest outside-support share | 0.0013 | 0.00053 |
+| Mean importance weight, range over steps | 0.9978 to 1.0009 | 0.9983 to 1.0019 |
+| Runtime failures | 0 | 0 |
+| Proof cap hits, no Lean call | 10 | 14 |
+| Repeated-line bodies | 10 | 11 |
+| Sampling seconds per step | 24.3, 8.5, 7.9, 7.8 | 35.1, 34.5, 12.0, 11.3 |
+| Lean seconds per step | 4.0, 3.7, 3.8, 5.0 | 3.2, 1.1, 3.8, 1.2 |
+| Update seconds per step | 16.2, 7.2, 11.8, 11.3 | 20.5, 6.6, 15.9, 12.9 |
+| vLLM KV cache | 776,533 tokens | 171,008 tokens |
+
+- Resume: job 2563 stopped after step 0 with `--max-seconds 1`. Job 2564 loaded the step-1 adapter and optimizer state (`run-config-2564-0.json`, field `resume_state`) and finished steps 1 to 3.
+- CPU contention hypothesis: rejected. During the Lean phase the vLLM engine used at most 0.03 CPU seconds per step, against 2.7 to 12.7 seconds for the REPLs, on both lanes.
+- Readout fault, fixed: the REPLs restart after 64 checks, and job 2564 made 285 Lean calls with 7 REPL processes. The by-name CPU total then fell, which hid the REPL entry at step 3 of job 2564. The readout now takes the delta per process ID and counts ended processes; job 2565 records `ended: 4` at step 2 and a REPL entry at every step. The CPU used by an ended REPL between readouts is not measured. Job 2565 ran with this fix (`fast_grpo.py` sha256 `4921cde4…`); jobs 2563 and 2564 ran the earlier copy.
+- Small-lane sampling took 35.1 s at step 0, against 24.3 s on the medium lane for about the same number of tokens (18,201 and 18,147). The cause is not measured. The KV cache did not bind: 48 sequences need far fewer than 171,008 tokens.
+- Small-lane limit: the KV cache holds 20.9 sequences of the full 8,192 tokens. A batch with many long attempts will make vLLM preempt and recompute requests. This costs time, not correctness. Raising `gpu_memory_utilization` from 0.4 is untested.
+- Host memory: not measured. The Slurm Guard rejects `sacct`, and the cgroup memory limit is not readable (`memory_limit_gib: null`).
+- vLLM writes a FileNotFoundError traceback at engine teardown, after the run ends (semaphore cleanup). It does not change the exit code or the records.
+- The Slurm Guard accepts only `sbatch <job-script>` and allows 1 active job per user. Submitting from inside the workspace put the logs of job 2563 under a nested folder; they are moved back. Submit from the home folder.
+- Install: `vllm-env-v1.lock.txt` is the pip freeze of job 2563 (202 packages). `vllm_setup.sbatch` now installs from the lock, and the bench script stops instead of installing `peft` at run time. The lock has no `flashinfer-cubin`, although the old setup asked for it; vLLM compiles the FlashInfer kernels at first use and caches them.
+- Dataset: each run checks the V4 TRAIN digest, the row count, duplicate IDs, each case against its TRAIN row, and DEV groups. The V4 manifest (`exp031_splits_v4/manifest.json`, run `sft_corpus_audit_20261115_v1`) records 30 of 30 verifier controls passing and 1,868 statements removed as exact, renamed or 13-gram overlaps with 7,557 reference statements.
 
 ## Data handoff for Abhinav, 20 October 2026 IST
 

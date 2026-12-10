@@ -23,6 +23,18 @@ The number-theory runs of 18 and 19 October (EXP-026 to EXP-028) used these step
 [`data/build_nt_benchmark.py`](data/build_nt_benchmark.py) built the EXP-025 benchmark releases that the later releases start from.
 The private launchers call `scripts/train/run_tactic_rl.py` and `scripts/train/run_sft.py` by path.
 
+## Pilot code
+
+[`pilot/`](pilot/) holds the code of the B200 course pilot `kimina-dev-v1` (EXP-033 and EXP-034; earlier pilot work is in `pilot/setup_status.json`). Jobs run it from code folders in the pilot workspace, not from this repository. Each run records the SHA-256 of its code.
+
+The standard RL path is the EXP-034 fast loop:
+- [`pilot/fast_grpo.py`](pilot/fast_grpo.py): the policy-update loop, with resume, stop rules and the data guards.
+- [`pilot/fast_rollout.py`](pilot/fast_rollout.py): vLLM sampling with LoRA, and the Lean REPL pool.
+- [`pilot/engine_checks.py`](pilot/engine_checks.py): the environment check against [`pilot/vllm-env-v1.lock.txt`](pilot/vllm-env-v1.lock.txt), and the parity and swap checks.
+- [`pilot/fast_grpo_job.sh`](pilot/fast_grpo_job.sh) and `pilot/fast_grpo_lane_*.sbatch`: one job script per lane, because the Slurm Guard accepts only `sbatch <job-script>`.
+
+Run the pilot tests from `scripts/pilot`: `PYTHONPATH=lean python3 -m pytest -q test_fast_grpo.py test_fast_rollout.py`.
+
 ## How scripts import each other
 
 The scripts are not an installed package.

@@ -1,0 +1,1518 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-031",
+  "source_commit": "513a0714df616a505b14619fb19e0b4823c40e7e",
+  "source_digests": {
+    "dev.jsonl": "44a67e71a698dcc57a5490eda351e31453e478c1b439b7ed3d76241bb4e40c17",
+    "dev.csv": "ef562fe4f4a7661481823307eba06b93c4cfda610795cf186533768f985c755d"
+  },
+  "selection": {
+    "population": "Frozen V4 DEV rows with a catalogue concept and reference proof length",
+    "concept_priority": [
+      "GCD and coprimality",
+      "Congruences",
+      "Divisibility"
+    ],
+    "eligible_problems": 311,
+    "reference_length_order": [
+      "shortest_proof_tokens",
+      "id"
+    ],
+    "reference_length_cut": "First and last floor(n/3) rows in reference-length order",
+    "short_max_reference_tokens": 105,
+    "long_min_reference_tokens": 280,
+    "cell_selection": "Top eight by SHA-256 of exp031-prm-dev-v1: followed by stable ID",
+    "pilot_selection": "Interleave concepts in cell rank order, skipping registered negative controls",
+    "label_scope": "Relative length of stored reference proofs under the corpus audit tokenizer. Topic tags are catalogue suggestions. Neither field measures Qwen difficulty.",
+    "observed_qwen_difficulty": "Pending B200 rollout and Lean verification; no Qwen outcomes used for selection."
+  },
+  "counts": {
+    "short_control": 6,
+    "reserve": 29,
+    "long_candidate": 12,
+    "negative_control": 1
+  },
+  "pilot_problem_ids": [
+    "c26895",
+    "c8036",
+    "c30559",
+    "c7652",
+    "c23785",
+    "c11396",
+    "c7892",
+    "c5929",
+    "c28902",
+    "c28719",
+    "c19310",
+    "c11438"
+  ],
+  "short_control_ids": [
+    "c36600",
+    "c19791",
+    "c37657",
+    "c8379",
+    "c23124",
+    "c26235"
+  ],
+  "negative_control_ids": [
+    "c6445"
+  ],
+  "problems": [
+    {
+      "id": "c36600",
+      "split": "dev",
+      "group": "5b4fa712981f3303",
+      "merged_ids": [
+        "c36600"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_exercise_2_6_16_98cec462"
+      ],
+      "statement_sha256": "95550c217f5cfa17408c86f9c0eb46615d95ea24697c9a105602d909d02dfa1c",
+      "reference_proof_id": "c36600_p0",
+      "reference_proof_tokens": 47,
+      "reference_proof_lines": 7,
+      "reference_length_band": "short",
+      "cell_rank": 1,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 1
+    },
+    {
+      "id": "c8379",
+      "split": "dev",
+      "group": "17314f8ec2ee5890",
+      "merged_ids": [
+        "c8379"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_41797_0_gs2_f0_gs2"
+      ],
+      "statement_sha256": "54feae4f96d7fdeb760564bbbba5ad93e6a21f60d60ab78dbe14951ef3a4a169",
+      "reference_proof_id": "c8379_p0",
+      "reference_proof_tokens": 49,
+      "reference_proof_lines": 9,
+      "reference_length_band": "short",
+      "cell_rank": 2,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 4
+    },
+    {
+      "id": "c15576",
+      "split": "dev",
+      "group": "0ff7bc2cb364746c",
+      "merged_ids": [
+        "c15576"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "Number theory",
+        "Primes",
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "source",
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_mathd_numbertheory_160_16aaddd2"
+      ],
+      "statement_sha256": "7f88cabd176f65387603506bba88843e8b0665762def1605cfb1bc8071bda37a",
+      "reference_proof_id": "c15576_p0",
+      "reference_proof_tokens": 69,
+      "reference_proof_lines": 5,
+      "reference_length_band": "short",
+      "cell_rank": 3,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c10553",
+      "split": "dev",
+      "group": "fb6555ad3b2feaae",
+      "merged_ids": [
+        "c10553"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_35630"
+      ],
+      "statement_sha256": "08dd561a9bfedc29d3fb3fa07126b2ef8baf2c37b05fd1ff27b39868de3c59d4",
+      "reference_proof_id": "c10553_p0",
+      "reference_proof_tokens": 75,
+      "reference_proof_lines": 10,
+      "reference_length_band": "short",
+      "cell_rank": 4,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c9587",
+      "split": "dev",
+      "group": "7a2a749e079643a6",
+      "merged_ids": [
+        "c9587"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality",
+        "Congruences",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_343479"
+      ],
+      "statement_sha256": "4ce3e0554e13d2b451cff1464d561f45a06754473b35a9a22c4ca8e4b2a18d48",
+      "reference_proof_id": "c9587_p0",
+      "reference_proof_tokens": 40,
+      "reference_proof_lines": 7,
+      "reference_length_band": "short",
+      "cell_rank": 5,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c18017",
+      "split": "dev",
+      "group": "b6b48bf29afffccc",
+      "merged_ids": [
+        "c18017"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "Primes",
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_plus_60497"
+      ],
+      "statement_sha256": "47754daa3a9dab403af458bb64d3e8b3ae8a1a84fd720cd2e185c94a5f36379f",
+      "reference_proof_id": "c18017_p0",
+      "reference_proof_tokens": 14,
+      "reference_proof_lines": 2,
+      "reference_length_band": "short",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c10893",
+      "split": "dev",
+      "group": "2f2b4ae17d6e0c06",
+      "merged_ids": [
+        "c10893"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "Number theory",
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "source",
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_mathd_numbertheory_2025_632c81dd"
+      ],
+      "statement_sha256": "0679edc8acec2ba8cd3e43f6447a1288ce3d427cc6e7f9ed6e7831195c992fa6",
+      "reference_proof_id": "c10893_p0",
+      "reference_proof_tokens": 45,
+      "reference_proof_lines": 10,
+      "reference_length_band": "short",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c7144",
+      "split": "dev",
+      "group": "a26840ec10df0b9f",
+      "merged_ids": [
+        "c7144"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_19824"
+      ],
+      "statement_sha256": "07749516fa0e9e631cf45a630ebf834c0a5f5151a8ea0c15364a7df15374a2e5",
+      "reference_proof_id": "c7144_p0",
+      "reference_proof_tokens": 53,
+      "reference_proof_lines": 3,
+      "reference_length_band": "short",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c19791",
+      "split": "dev",
+      "group": "a75352263bda7b8c",
+      "merged_ids": [
+        "c19791"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Primes",
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_46279"
+      ],
+      "statement_sha256": "2467244fe4b21cf258c2f38071e3351687a3dcf95eb64cc8260496b859a0ef3e",
+      "reference_proof_id": "c19791_p1",
+      "reference_proof_tokens": 73,
+      "reference_proof_lines": 9,
+      "reference_length_band": "short",
+      "cell_rank": 1,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 2
+    },
+    {
+      "id": "c23124",
+      "split": "dev",
+      "group": "9ab9a02e6a9cceb2",
+      "merged_ids": [
+        "c23124"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Number theory",
+        "Primes",
+        "Congruences",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "source",
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_numbertheory_532616"
+      ],
+      "statement_sha256": "0fa758687680ab00fe602c49e0004d84e2ae04a27797b21e468e39bf3c1ded33",
+      "reference_proof_id": "c23124_p0",
+      "reference_proof_tokens": 28,
+      "reference_proof_lines": 3,
+      "reference_length_band": "short",
+      "cell_rank": 2,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 5
+    },
+    {
+      "id": "c13458",
+      "split": "dev",
+      "group": "f54e36c9733cc5f8",
+      "merged_ids": [
+        "c13458"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_exercise_1_1_12"
+      ],
+      "statement_sha256": "35046c0b134d734bf786c610c7e24e5d63e23438a116931acdbd924945947349",
+      "reference_proof_id": "c13458_p0",
+      "reference_proof_tokens": 23,
+      "reference_proof_lines": 2,
+      "reference_length_band": "short",
+      "cell_rank": 3,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c7576",
+      "split": "dev",
+      "group": "6f61b012194b8050",
+      "merged_ids": [
+        "c7576"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_8460"
+      ],
+      "statement_sha256": "7e6bbdff07fbaafa0832012d2c06ddc204b74ab61980acb58ea09c16bdc18ef2",
+      "reference_proof_id": "c7576_p0",
+      "reference_proof_tokens": 15,
+      "reference_proof_lines": 3,
+      "reference_length_band": "short",
+      "cell_rank": 4,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c22877",
+      "split": "dev",
+      "group": "2a9ba5a030e366d9",
+      "merged_ids": [
+        "c22877"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "lw_goedel",
+        "lw_lean_workbook_proof0",
+        "lw_lean_workbook_proof1"
+      ],
+      "source_names": [
+        "lean_workbook_30147"
+      ],
+      "statement_sha256": "1e1a3ce4882f5473dc4a840d0c476878cd25d409eb9718d1279d9f368788dfba",
+      "reference_proof_id": "c22877_p1",
+      "reference_proof_tokens": 9,
+      "reference_proof_lines": 2,
+      "reference_length_band": "short",
+      "cell_rank": 5,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c36024",
+      "split": "dev",
+      "group": "d67ecd8a50aba552",
+      "merged_ids": [
+        "c36024"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_171390_0_gp5"
+      ],
+      "statement_sha256": "7ee1f5504acea34cbeb0d14a67276585c27bfb9928196e832e0c84b6c93ebc60",
+      "reference_proof_id": "c36024_p0",
+      "reference_proof_tokens": 40,
+      "reference_proof_lines": 9,
+      "reference_length_band": "short",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c6190",
+      "split": "dev",
+      "group": "09a7a396f9c072ff",
+      "merged_ids": [
+        "c6190"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Number theory",
+        "Congruences"
+      ],
+      "topic_basis": [
+        "source",
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_mathd_numbertheory_411_a8ef3505"
+      ],
+      "statement_sha256": "3a9fb62fc40085e69a8e706260ec210fd379ad3379c7b33db0d7a7517f1b4ba7",
+      "reference_proof_id": "c6190_p0",
+      "reference_proof_tokens": 25,
+      "reference_proof_lines": 3,
+      "reference_length_band": "short",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c13418",
+      "split": "dev",
+      "group": "e79a274724e6e91b",
+      "merged_ids": [
+        "c13418"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft",
+        "stp"
+      ],
+      "source_names": [
+        "xgv2_exercise_1_1_44"
+      ],
+      "statement_sha256": "7f68a17a5b8a041004f4afc842c9fc92430acc8b0cd89bc93f26b0a5afb7795e",
+      "reference_proof_id": "c13418_p1",
+      "reference_proof_tokens": 59,
+      "reference_proof_lines": 8,
+      "reference_length_band": "short",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c37657",
+      "split": "dev",
+      "group": "638c1605462d531e",
+      "merged_ids": [
+        "c37657"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_Q5_3_17"
+      ],
+      "statement_sha256": "db886b8e5f5151abc25ab6b736a4a15e108c37625de9fe3622082a68eaa4a12a",
+      "reference_proof_id": "c37657_p0",
+      "reference_proof_tokens": 102,
+      "reference_proof_lines": 13,
+      "reference_length_band": "short",
+      "cell_rank": 1,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 3
+    },
+    {
+      "id": "c26235",
+      "split": "dev",
+      "group": "175e4deb84c76fdb",
+      "merged_ids": [
+        "c26235"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Number theory",
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "source",
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_mathd_numbertheory_241_e3234201"
+      ],
+      "statement_sha256": "a6ebdf9ac98e8762de0d7d8a9302819c31a88654b19c8960ab518c1395b73eb6",
+      "reference_proof_id": "c26235_p0",
+      "reference_proof_tokens": 38,
+      "reference_proof_lines": 12,
+      "reference_length_band": "short",
+      "cell_rank": 2,
+      "panel": "short_control",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 6
+    },
+    {
+      "id": "c1979",
+      "split": "dev",
+      "group": "b3e431247f14df22",
+      "merged_ids": [
+        "c1979"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lemma_5_27_2017"
+      ],
+      "statement_sha256": "80f9f4d3a5b5eb6e47251ae19f93e3f8cc6714e6120bbf428af79a5f751251ca",
+      "reference_proof_id": "c1979_p1",
+      "reference_proof_tokens": 89,
+      "reference_proof_lines": 11,
+      "reference_length_band": "short",
+      "cell_rank": 3,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c15077",
+      "split": "dev",
+      "group": "8b1c97232956a979",
+      "merged_ids": [
+        "c15077"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_A11_2018_P12"
+      ],
+      "statement_sha256": "4d16952a7a8eae627e6637b0f229ffa7e78fc93931f7d107ad0cba38b36bb802",
+      "reference_proof_id": "c15077_p1",
+      "reference_proof_tokens": 92,
+      "reference_proof_lines": 16,
+      "reference_length_band": "short",
+      "cell_rank": 4,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c13197",
+      "split": "dev",
+      "group": "f979dfdd776a8311",
+      "merged_ids": [
+        "c13197"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_lean_workbook_plus_7449"
+      ],
+      "statement_sha256": "638d1f9e65934c9de1cd32689f7bdf4d247b09f14f58d4c3b78970851a81a902",
+      "reference_proof_id": "c13197_p0",
+      "reference_proof_tokens": 31,
+      "reference_proof_lines": 7,
+      "reference_length_band": "short",
+      "cell_rank": 5,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c28596",
+      "split": "dev",
+      "group": "6a74f647caadf381",
+      "merged_ids": [
+        "c28596"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_433633_0_gs0_f0_gs0"
+      ],
+      "statement_sha256": "b72f574ec0afbd2bf38a883d199a95eae4615426ae4a01f2448cfa56976e34fa",
+      "reference_proof_id": "c28596_p0",
+      "reference_proof_tokens": 25,
+      "reference_proof_lines": 5,
+      "reference_length_band": "short",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c20816",
+      "split": "dev",
+      "group": "6857eadd10886e4d",
+      "merged_ids": [
+        "c20816"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_math_2268"
+      ],
+      "statement_sha256": "55cf7aa19e77a48b2cb38c285ccea0143e695264c2f735816f911c48721a95c4",
+      "reference_proof_id": "c20816_p0",
+      "reference_proof_tokens": 73,
+      "reference_proof_lines": 8,
+      "reference_length_band": "short",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c2660",
+      "split": "dev",
+      "group": "d6e59a6bf0c22475",
+      "merged_ids": [
+        "c2660"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft",
+        "lw_goedel",
+        "lw_lean_workbook_proof0",
+        "stp"
+      ],
+      "source_names": [
+        "lean_workbook_30192",
+        "lean_workbook_plus_57913"
+      ],
+      "statement_sha256": "49faca49085886dc1c15ac9b8650d8f4715eb2cda9fda968de1c3bd4bc8e8246",
+      "reference_proof_id": "c2660_p0",
+      "reference_proof_tokens": 6,
+      "reference_proof_lines": 4,
+      "reference_length_band": "short",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c26895",
+      "split": "dev",
+      "group": "eb3fc0e21a67af7d",
+      "merged_ids": [
+        "c26895"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgpset_951127"
+      ],
+      "statement_sha256": "44bb1bd4ba212d383c3bf3dd40a823cad13d09ed48ba84ae1ceefee9b3cf04f9",
+      "reference_proof_id": "c26895_p0",
+      "reference_proof_tokens": 1030,
+      "reference_proof_lines": 157,
+      "reference_length_band": "long",
+      "cell_rank": 1,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 1
+    },
+    {
+      "id": "c7652",
+      "split": "dev",
+      "group": "dcb48f3a1698ecff",
+      "merged_ids": [
+        "c7652"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "Primes",
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_439987_2_gs4_f0_gs0"
+      ],
+      "statement_sha256": "b780740c0f015d95f69d15affcf7d752d47ee8a2cff339d4c0ff050e1ad0e591",
+      "reference_proof_id": "c7652_p0",
+      "reference_proof_tokens": 397,
+      "reference_proof_lines": 45,
+      "reference_length_band": "long",
+      "cell_rank": 2,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 4
+    },
+    {
+      "id": "c7892",
+      "split": "dev",
+      "group": "562b92692218b90e",
+      "merged_ids": [
+        "c7892"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality",
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_126821_0_gs4"
+      ],
+      "statement_sha256": "616d96245a98ad3c447e8efa63147710a3dc0783a0c1e0fe58f31ed49799c292",
+      "reference_proof_id": "c7892_p0",
+      "reference_proof_tokens": 486,
+      "reference_proof_lines": 42,
+      "reference_length_band": "long",
+      "cell_rank": 3,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 7
+    },
+    {
+      "id": "c6445",
+      "split": "dev",
+      "group": "480d6d42124f8279",
+      "merged_ids": [
+        "c6445"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgpset_1097172"
+      ],
+      "statement_sha256": "a69252c6fcec5dc19b5c094ba1c9b1c0ab10549afb11ff6710384060b0b2314c",
+      "reference_proof_id": "c6445_p0",
+      "reference_proof_tokens": 953,
+      "reference_proof_lines": 133,
+      "reference_length_band": "long",
+      "cell_rank": 4,
+      "panel": "negative_control",
+      "empirical_qwen_difficulty": null,
+      "statement_review_note": "Analytic contradiction, awaiting Lean control replay. If lcm(a,b)=120, then 25 does not divide a. lcm(a,c)=450 then implies 25 divides c, which contradicts lcm(b,c)=720. Do not count it as a natural grader failure."
+    },
+    {
+      "id": "c28719",
+      "split": "dev",
+      "group": "3de715e032130cac",
+      "merged_ids": [
+        "c28719"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgpset_1588239"
+      ],
+      "statement_sha256": "e292c5a61f404fc75a478d352836eb2f047840d3396a63976a84e97bff450eca",
+      "reference_proof_id": "c28719_p0",
+      "reference_proof_tokens": 1165,
+      "reference_proof_lines": 124,
+      "reference_length_band": "long",
+      "cell_rank": 5,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "statement_review_note": "Pairwise LCM constraints with an explicit disjunction of triples. The stored proof length can reflect case enumeration as well as mathematical dependence.",
+      "pilot_order": 10
+    },
+    {
+      "id": "c30660",
+      "split": "dev",
+      "group": "93cab3765e27f11d",
+      "merged_ids": [
+        "c30660"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_extracted_a5f551e4_negation"
+      ],
+      "statement_sha256": "7b5d4fe0834d6223f598c9ac06a478308ee2749b2485107bfd0f48136b4fe257",
+      "reference_proof_id": "c30660_p0",
+      "reference_proof_tokens": 528,
+      "reference_proof_lines": 45,
+      "reference_length_band": "long",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c6785",
+      "split": "dev",
+      "group": "6f9550e281de8d62",
+      "merged_ids": [
+        "c6785"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_extracted_91c06b64"
+      ],
+      "statement_sha256": "1d472d69adfa535a97f0b53c930b1e4195a038a11c40bab6743e74337d0d52d6",
+      "reference_proof_id": "c6785_p0",
+      "reference_proof_tokens": 406,
+      "reference_proof_lines": 34,
+      "reference_length_band": "long",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c30065",
+      "split": "dev",
+      "group": "3232b84501f9ec50",
+      "merged_ids": [
+        "c30065"
+      ],
+      "concept": "GCD and coprimality",
+      "topic_tags": [
+        "GCD and coprimality"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgpset_20742"
+      ],
+      "statement_sha256": "20b98e4eaf0ce94171cd65bf7b2b90ef7463e0727f792dc4ef9bbfb533f8857c",
+      "reference_proof_id": "c30065_p0",
+      "reference_proof_tokens": 746,
+      "reference_proof_lines": 60,
+      "reference_length_band": "long",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c8036",
+      "split": "dev",
+      "group": "7e98299d8e81a1f9",
+      "merged_ids": [
+        "c8036"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_174252_0_gs2_f0_gs2"
+      ],
+      "statement_sha256": "348145c02ad5e409b8d1af4583b1aa7c4519976af8f88f500fca52cef8387dd5",
+      "reference_proof_id": "c8036_p0",
+      "reference_proof_tokens": 514,
+      "reference_proof_lines": 54,
+      "reference_length_band": "long",
+      "cell_rank": 1,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 2
+    },
+    {
+      "id": "c23785",
+      "split": "dev",
+      "group": "5450efe381bcd7ed",
+      "merged_ids": [
+        "c23785"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Primes",
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_extracted_8badbf33"
+      ],
+      "statement_sha256": "a5a6a773e14c2e332f52473b075b5124e6fbd37fc49ce37e08e4c347e7c57b68",
+      "reference_proof_id": "c23785_p0",
+      "reference_proof_tokens": 296,
+      "reference_proof_lines": 38,
+      "reference_length_band": "long",
+      "cell_rank": 2,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 5
+    },
+    {
+      "id": "c5929",
+      "split": "dev",
+      "group": "a01d6c6bccef2343",
+      "merged_ids": [
+        "c5929"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_455607_0_gs1_f0_negated_gs5"
+      ],
+      "statement_sha256": "44561a0895f5ebacb4511dd26e2b90cfb3418d0adb1cdd0b25eeec931f616209",
+      "reference_proof_id": "c5929_p0",
+      "reference_proof_tokens": 505,
+      "reference_proof_lines": 69,
+      "reference_length_band": "long",
+      "cell_rank": 3,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 8
+    },
+    {
+      "id": "c19310",
+      "split": "dev",
+      "group": "b4c53514c191728e",
+      "merged_ids": [
+        "c19310"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Primes",
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_theorem_problem11147"
+      ],
+      "statement_sha256": "35e736d685a0dfdca7a80ac5e593180905cc3f4599125a96cb2f560546d18114",
+      "reference_proof_id": "c19310_p0",
+      "reference_proof_tokens": 292,
+      "reference_proof_lines": 29,
+      "reference_length_band": "long",
+      "cell_rank": 4,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 11
+    },
+    {
+      "id": "c3557",
+      "split": "dev",
+      "group": "9bee32bd56e006ba",
+      "merged_ids": [
+        "c3557"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_78890_0_gs1_f0_gs0"
+      ],
+      "statement_sha256": "8fb5693c921873b2da1bb3019b8228f3e6649f91b19738c06e921b8481bb7227",
+      "reference_proof_id": "c3557_p0",
+      "reference_proof_tokens": 514,
+      "reference_proof_lines": 61,
+      "reference_length_band": "long",
+      "cell_rank": 5,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c9177",
+      "split": "dev",
+      "group": "32330776b44f3a27",
+      "merged_ids": [
+        "c9177"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences",
+        "Parity"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_362067_2_gs3"
+      ],
+      "statement_sha256": "d5b0a04db774423eff2156d5f6fab1baf591dbd70d8c286e3b1340bd1a0b226e",
+      "reference_proof_id": "c9177_p0",
+      "reference_proof_tokens": 1354,
+      "reference_proof_lines": 125,
+      "reference_length_band": "long",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c28483",
+      "split": "dev",
+      "group": "6c1eb4cad45cd218",
+      "merged_ids": [
+        "c28483"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_398969_0_gp9"
+      ],
+      "statement_sha256": "84024db56de55a9bc577b482fea14a2b163454d97d77d8394803d0e1f1ddf509",
+      "reference_proof_id": "c28483_p0",
+      "reference_proof_tokens": 575,
+      "reference_proof_lines": 63,
+      "reference_length_band": "long",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c5830",
+      "split": "dev",
+      "group": "b52746c5649a51ae",
+      "merged_ids": [
+        "c5830"
+      ],
+      "concept": "Congruences",
+      "topic_tags": [
+        "Congruences",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_447621_0_gs2_f0_gs1"
+      ],
+      "statement_sha256": "9ae7d95b33e45411000935baf8277d2446e2060e56b9fd8dbdac07bc543bff11",
+      "reference_proof_id": "c5830_p0",
+      "reference_proof_tokens": 731,
+      "reference_proof_lines": 83,
+      "reference_length_band": "long",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c30559",
+      "split": "dev",
+      "group": "048c36180dc73ace",
+      "merged_ids": [
+        "c30559"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_lean_workbook_plus_48672_negation"
+      ],
+      "statement_sha256": "8396a381e831cbbf369c6d3dd4e381e2799c42a9181b64d685408f8d46ac5f0e",
+      "reference_proof_id": "c30559_p0",
+      "reference_proof_tokens": 411,
+      "reference_proof_lines": 45,
+      "reference_length_band": "long",
+      "cell_rank": 1,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 3
+    },
+    {
+      "id": "c11396",
+      "split": "dev",
+      "group": "b1581c530eb15b56",
+      "merged_ids": [
+        "c11396"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_lean_workbook_plus_78049"
+      ],
+      "statement_sha256": "b55079624c41e0b44c6d394f5b15f88b3c5cb66f2ea383c4d2eb179fb31fab29",
+      "reference_proof_id": "c11396_p1",
+      "reference_proof_tokens": 437,
+      "reference_proof_lines": 48,
+      "reference_length_band": "long",
+      "cell_rank": 2,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 6
+    },
+    {
+      "id": "c28902",
+      "split": "dev",
+      "group": "95243024f253cf1c",
+      "merged_ids": [
+        "c28902"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility",
+        "Parity"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_148315_0_gs3_f1_gs3"
+      ],
+      "statement_sha256": "f8973817291a748a1b31e17dfa66c08191be7dd937ebe23538202ec146deb26d",
+      "reference_proof_id": "c28902_p0",
+      "reference_proof_tokens": 458,
+      "reference_proof_lines": 61,
+      "reference_length_band": "long",
+      "cell_rank": 3,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "statement_review_note": "The stored reference is long by the catalogue proxy. The statement has a short semantic route through parity of the product; empirical difficulty is pending.",
+      "pilot_order": 9
+    },
+    {
+      "id": "c11438",
+      "split": "dev",
+      "group": "ced8e90ae97140b8",
+      "merged_ids": [
+        "c11438"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "stp"
+      ],
+      "source_names": [
+        "xstp_aime_1991_p4_716cfc54"
+      ],
+      "statement_sha256": "f607f1bd91f9f5b86246b6e0dfea9fc487a1b1f8c9b8139a7c43d4152f50512e",
+      "reference_proof_id": "c11438_p0",
+      "reference_proof_tokens": 349,
+      "reference_proof_lines": 34,
+      "reference_length_band": "long",
+      "cell_rank": 4,
+      "panel": "long_candidate",
+      "empirical_qwen_difficulty": null,
+      "pilot_order": 12
+    },
+    {
+      "id": "c20328",
+      "split": "dev",
+      "group": "82f582bfbb4a2e17",
+      "merged_ids": [
+        "c20328"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_385796_0_gs0"
+      ],
+      "statement_sha256": "75f789a44f55899e17c37b501aab5bba8d0e8276225af66295b6f7f113d34220",
+      "reference_proof_id": "c20328_p0",
+      "reference_proof_tokens": 280,
+      "reference_proof_lines": 38,
+      "reference_length_band": "long",
+      "cell_rank": 5,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c6216",
+      "split": "dev",
+      "group": "9c6ef4638e1f4319",
+      "merged_ids": [
+        "c6216"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_423295_1_gs1"
+      ],
+      "statement_sha256": "d7ba19dda97562c53c39b3367be55eeee8cd1296502c42081d0f3e050ad9ed85",
+      "reference_proof_id": "c6216_p0",
+      "reference_proof_tokens": 305,
+      "reference_proof_lines": 30,
+      "reference_length_band": "long",
+      "cell_rank": 6,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c25740",
+      "split": "dev",
+      "group": "971b9f6a611a5b86",
+      "merged_ids": [
+        "c25740"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_22951_0_gs3_f0_gs2"
+      ],
+      "statement_sha256": "7cea80ba1023680a480d692d4c026d468fa28b1d553cdc15bb72e52fff7e9d85",
+      "reference_proof_id": "c25740_p0",
+      "reference_proof_tokens": 1076,
+      "reference_proof_lines": 100,
+      "reference_length_band": "long",
+      "cell_rank": 7,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    },
+    {
+      "id": "c31165",
+      "split": "dev",
+      "group": "390bc6c9f9030ae8",
+      "merged_ids": [
+        "c31165"
+      ],
+      "concept": "Divisibility",
+      "topic_tags": [
+        "Primes",
+        "Divisibility"
+      ],
+      "topic_basis": [
+        "statement_keywords"
+      ],
+      "source_datasets": [
+        "goedel_v2_sft"
+      ],
+      "source_names": [
+        "xgv2_OMR_problem_435950_1_gs0_f0_gs1_f0_negation"
+      ],
+      "statement_sha256": "ad41e98e220a88a824184de78c1bffc0673b819d6f7dcec61570b272da8dfc53",
+      "reference_proof_id": "c31165_p0",
+      "reference_proof_tokens": 746,
+      "reference_proof_lines": 101,
+      "reference_length_band": "long",
+      "cell_rank": 8,
+      "panel": "reserve",
+      "empirical_qwen_difficulty": null
+    }
+  ]
+}

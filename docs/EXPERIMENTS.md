@@ -162,7 +162,8 @@ Current execution status appears in the README, not in this register.
 | EXP-033 | Exploratory pilot | On which fresh TRAIN theorem groups do the Qwen3.5-0.8B and Ouro-1.4B SFT students give both a Lean-accepted and a Lean-rejected whole proof, and what is the standalone acceptance rate by concept and reference-length band? | [Registration](#exp-033); [launch record](#exp-033-launch-record-9-december-2026); [controls amendment](#exp-033-amendment-controls-on-the-frozen-students-9-december-2026); [fence amendment](#exp-033-amendment-fence-tokens-of-the-ouro-student-9-december-2026); [seed amendment](#exp-033-amendment-separate-sampling-seeds-9-december-2026); [audit addendum](#exp-033-audit-addendum-records-of-earlier-runs-9-december-2026); [known-answer test, proposed and not launched](#exp-033-amendment-known-answer-test-of-the-generation-path-9-december-2026) | [Screen result](#exp-033-screen-result-9-december-2026): no usable group. [Control result](#exp-033-control-result-10-december-2026), recount job 2544: Qwen 6 accepted of 972 attempts (2 of 108 SFT groups sampled, 0 of 216 fresh groups sampled, 1 of 216 fresh groups greedy), label `weak_fit`. Ouro 0 accepted of 288 attempts, label `fence_not_sufficient` | Not in the report |
 | EXP-035 | Exploratory screen | Does a larger whole-proof SFT give the Qwen student reward contrast on fresh TRAIN groups? | [Plan](#exp-035) | Proposed 10 December, not approved | – |
 | EXP-036 | Evaluation set | Freeze the DEV evaluation set for the RL comparison: the V4 DEV groups outside the pilot panel | [Plan](#exp-036) | Proposed 10 December, not approved | – |
-| EXP-037 | Experiment | Does first-error credit beat terminal credit for GRPO on a 0.8B Lean prover, against a matched random-mask control? | [Plan](#exp-037) | Proposed 10 December, not approved; needs EXP-035 and EXP-036 | – |
+| EXP-037 | Experiment | Does GRPO with Lean-verified tree search and step advantages raise DEV pass@k over the start, over expert iteration on the same search output, and over GRPO on fresh samples? | [Program v2](#exp-035-to-exp-038-rl-with-lean-verified-search-program-v2) | Proposed 10 December, not approved; needs EXP-035, EXP-036 and EXP-038 | – |
+| EXP-038 | Exploratory screen | Which search operator finds the most new Lean-accepted proofs per sampled token on TRAIN theorems: fresh sampling, resume from the verified prefix, tree search, or repair from the Lean error? | [Program v2](#exp-035-to-exp-038-rl-with-lean-verified-search-program-v2) | Proposed 10 December, not approved | – |
 | EXP-034 | Engineering benchmark | On the theorems, seeds and token caps of two saved Qwen control arms, how much faster are batched vLLM sampling and a pool of warm Lean REPLs, and do they keep the Lean verdicts and the sampling distribution? | [Registration](#exp-034) | Done 10 December (jobs 2556 to 2562). vLLM samples 3,710 and 4,182 tokens/s against 49.9 and 49.2; log-probability parity passes; Lean verdict check fails on 1 of 648 saved bodies (timeout boundary); policy-update smoke test passes | [Job 2557](#exp-034-result-of-job-2557-10-december-2026) |
 
 Results links the outcome entries. Report names the section of `docs/tex/project_report.pdf` in its build of 20 October 2026 and links that page.
@@ -703,10 +704,127 @@ Metrics of a run, every step: the share of groups with reward contrast (signal c
 
 GRPO checks already in the loop: the leave-one-out advantage has no division by the group standard deviation, and flat groups are skipped. Not in the loop: resampling a flat group until it has contrast, as DAPO does. It changes the training distribution, so it needs a registration.
 
+## EXP-035 to EXP-038: RL with Lean-verified search (program v2)
+
+Status on 10 December 2026: proposed by Claude, not approved by Manas, not launched. This section replaces the arms of EXP-037 in the plan and amendment above; those texts stay as the record of the earlier plan. Audience: RL researchers. Every term below has one definition, and every claim has the test that could refute it. Scientific owner: Manas. Execution: Claude.
+
+### Claims
+
+- C1 (effect). RL with Lean-verified search raises DEV pass@1 and pass@8 of the 0.8B policy over its start checkpoint.
+- C2 (search). Part of the gain comes from search: the same RL on fresh samples, at the same sampled-token budget, gains less.
+- C3 (RL against imitation). Part of the gain comes from the RL update: supervised training on the accepted proofs of the same search output gains less.
+- C4 (credit). Part of the gain comes from where the step advantages put the credit: the same step advantages, permuted across the steps of each rollout, gain less.
+
+Each claim is a comparison of DEV pass@k between two arms (EXP-037). C2 to C4 are the mechanism. If C1 holds and C2 to C4 fail, the honest result is "RL helps, and the parts we can name do not explain why".
+
+### Problem setting
+
+1. Theorem $x$: a frozen V4 TRAIN statement for training, a V4 DEV statement for evaluation (EXP-036). TEST stays unscored.
+2. Policy $\pi_\theta$: Qwen3.5-0.8B with a rank-8 LoRA adapter. $\theta$ is the adapter. The start $\theta_0$ is the EXP-035 checkpoint.
+3. Attempt $y = (z, b)$: a thinking segment $z$ (at most 4,096 tokens), then a proof body $b$ in a Lean fence (at most 2,048 tokens). Sampling: temperature 0.65, top-k 50, top-p 0.9.
+4. Step: the proof body splits into steps $b = (a_1, \dots, a_n)$. A step is a line at the base indentation of the body, together with the more-indented lines that follow it. So a `calc` block or a `cases` block with its branches is one step.
+5. Prefix: $s_j = (x, z, a_1, \dots, a_j)$, with $s_0 = (x, z)$.
+6. Lean check: the pinned verifier (Lean v4.10.0-rc1, mathlib `29dcec07`) elaborates the theorem with body $(a_1, \dots, a_j)$. It returns the error messages with their lines.
+7. Verified prefix: $s_j$ is verified if no error message falls on a line of $a_1, \dots, a_j$. An "unsolved goals" error on the theorem line does not count, because an incomplete body always gives it.
+8. First error: $e(b)$ is the step that holds the first error of the full body. $e(b) = 0$ if the first error is on the theorem line, and $e(b)$ is undefined if Lean accepts the body.
+9. Reward: $R(x, y) = 1$ if the verifier accepts the full body, the axioms are within the allowed set, and the forbidden-construct filter passes; otherwise 0. A body at the proof cap gets 0 without a Lean call. A runtime failure (timeout, crash, setup error after the lone re-check) gives no reward and no gradient. The reward is Lean-verified. No other reward exists in this program.
+10. Value: $V^{\pi}(s) = \Pr[R = 1 \mid s, \pi]$, the chance that the policy completes the prefix $s$ to an accepted proof. Transitions are deterministic, so the value of step $a$ after prefix $s$ is $Q^{\pi}(s, a) = V^{\pi}(s \oplus a)$.
+11. Monte Carlo value: $\hat V(s)$ is the mean reward of the rollouts whose path passes through $s$, from the search tree of the same theorem and step.
+12. Budget: the sampled tokens per theorem and per training step, $B = 16 \times \bar L$, with $\bar L$ the mean attempt length of the start policy on the training theorems (EXP-035). Every search operator and every arm spends the same $B$. Lean calls are counted and reported, not matched.
+
+### Search operators
+
+Each operator gets a theorem and the budget $B$, and returns a set of rollouts. A rollout is a start prefix and one continuation that the policy samples from it. Only the continuation tokens are sampled tokens of that rollout.
+
+- F (fresh): independent attempts from the empty prefix until the budget ends.
+- RS (resume): 8 fresh attempts. Then, for each rejected attempt with $e(b) \ge 2$, continuations from the verified prefix $s_{e(b)-1}$ until the budget ends, spread evenly over these prefixes. This is the truncate-and-resume step of DeepSeek-Prover-V1.5.
+- TS (tree search): the nodes are verified prefixes, and the root is $s_0$. Each iteration:
+  1. Selection: from the root, go to the child with the highest $\hat V(c) + c_{\mathrm{uct}} \sqrt{\ln N(p) / N(c)}$, with $c_{\mathrm{uct}} = 1$, until a node with fewer than 2 children or with no child.
+  2. Expansion: sample one continuation from that node.
+  3. Lean check: one call on the full body.
+  4. Insertion: each verified step of the continuation becomes a node on the path.
+  5. Backup: add the reward to $N$ and to the value sums of every node on the path.
+
+  The search stops when the budget ends. It does not stop at the first accepted proof, because the values need rollouts. $N(\cdot)$ counts the rollouts through a node.
+- RP (repair, EXP-038 only): the failed attempt and the first Lean error message go into the prompt, and the policy writes a new body. Its input differs from the policy input of the other operators, so RL does not use it until EXP-038 shows it is worth a separate registration. RP-hint adds the reference proof (TRAIN only) as an upper bound, and its share of near-copies of the reference is reported.
+
+### Learning arms (EXP-037)
+
+All arms start at $\theta_0$, train on the same theorems in the same order, use the same seeds, the same number of optimizer steps and the same budget $B$.
+
+- G (GRPO on fresh samples): operator F. Advantage $A_i = R_i - \frac{1}{K-1} \sum_{k \ne i} R_k$ (leave-one-out) on every sampled token. This is the EXP-034 loop.
+- S (search GRPO): operator TS. Step advantages from the tree, defined below.
+- EI (expert iteration): operator TS. A supervised step on the accepted proofs of the tree, with the same optimizer and number of steps. No negative examples and no advantages.
+- S-perm (control for C4): as S, with the step advantages of each rollout permuted at random across its steps.
+
+Step advantage of S. For a rollout that starts at node $s_{m}$ and adds steps $a_{m+1}, \dots, a_n$:
+
+$$
+A_{j} = \hat V(s_j) - \hat V(s_{j-1}), \qquad j = m+1, \dots, n,
+$$
+
+with $\hat V(s_n) = R$ for the last step. A rejected body ends its verified path at the step before the first error, so the step $e(b)$ gets $0 - \hat V(s_{e(b)-1})$, and the steps after it get 0. The sum of the step advantages of a rollout is $R - \hat V(s_m)$, the outcome advantage against the value of its start node. So S gives each rollout the same total credit as an outcome method with a node baseline, and only moves it between steps. A rollout at a token cap gets no Lean check, so no step of it is verified and the tree adds no node: each of its sampled tokens gets $-\hat V(s_m)$. Each token of step $a_j$ gets $A_j$. The thinking tokens of a root rollout get $R - \hat V(s_0)$. A rollout from a deeper node samples no thinking tokens.
+
+Known bias: the rollout that creates a path also sets the first value of its nodes. A node with one rollout has $\hat V = R$, so its step advantage carries the full outcome. The run reports the share of step advantages that come from nodes with fewer than 4 rollouts.
+
+Loss of every RL arm (the EXP-034 form, with the per-token advantage):
+
+$$
+\mathcal{L}(\theta) = -\frac{1}{|\mathcal{B}|\, T_{\max}} \sum_{i \in \mathcal{B}} \sum_{t} \operatorname{sg}\!\left[\min\!\left(\frac{\pi_\theta(y_{i,t} \mid \cdot)}{\mu(y_{i,t} \mid \cdot)}, 2\right)\right] A_{i,t} \log \pi_\theta(y_{i,t} \mid \cdot),
+$$
+
+with $\mu$ the sampling policy (vLLM, the same adapter), $\operatorname{sg}$ the stop-gradient, $T_{\max} = 6{,}144$ a constant length normalizer, and $\mathcal{B}$ the rollouts of the step. No KL term and no ratio clipping. Runs stop on the EXP-034 stop rules.
+
+### Measurements that explain the result
+
+Each measurement has a prediction under the claim and a value that refutes it.
+
+| ID | Measurement | Prediction if the mechanism holds |
+|---|---|---|
+| M1 | Signal coverage: share of training theorems per step with a nonzero advantage | S above G at each step |
+| M2 | Solved from zero: training theorems with 0 of 16 fresh accepted that the tree solves | Above 0 for TS; 0 means search adds no signal |
+| M3 | Value reliability: correlation of $\hat V$ between two random halves of the rollouts, for nodes with at least 8 rollouts | Clearly above 0; near 0 means step advantages are noise and C4 cannot hold |
+| M4 | Credit map: mean step advantage by step position and by first-error kind | Negative credit concentrates on the first-error step, not spread over the proof |
+| M5 | Update follows credit: change of $\log \pi$ on held-out rollouts, for steps with positive against negative $A_j$, after each 10 optimizer steps | Positive for positive steps, negative for negative steps; the same in S-perm means placement did nothing |
+| M6 | DEV attribution: newly solved DEV theorems, split by start pass@16 = 0 (out of reach) and above 0 (in reach) | In reach only means RL sharpens; out of reach means RL expands what the model solves |
+| M7 | Error-kind shift: distribution of first-error kinds on DEV failures, start against final | Shows what the policy learned to stop doing |
+| M8 | Cost: sampled tokens, Lean calls and GPU seconds per accepted proof | Reported for every arm |
+
+### Experiments, in order
+
+1. EXP-035 (start and band): find a start checkpoint and a theorem band where the start has a DEV pass rate between 0.05 and 0.5. Without such a band, C1 is untestable on our compute, and the program stops with that result.
+2. EXP-036 (DEV set): the V4 DEV groups of that band, outside the 9 pilot-panel groups, reference replay required. Scored once per final checkpoint.
+3. EXP-038 (operator screen): operators F, RS, TS, RP and RP-hint on 64 TRAIN theorems of the band, each at budget $B$. Readouts: accepted proofs per 1,000 sampled tokens, M2, M3, Lean calls per accepted proof, and the near-copy share of RP-hint. It decides whether TS earns its place in EXP-037. If TS solves no more theorems than F at the same budget, C2 is already refuted on TRAIN, and EXP-037 runs G against EI only.
+4. EXP-037 (RL): arms G, S, EI with 3 seeds and S-perm with 2 seeds. Primary metric: DEV pass@1 and pass@8 at the final step, theorem as the unit. Test: paired bootstrap over DEV theorems within each seed, and the spread over seeds. A claim holds if the 95% interval of its difference excludes 0 and the difference has the same sign in every seed. The bootstrap does not measure training-run stability; the seeds do.
+
+### Prior work and the contribution
+
+- AlphaProof ([Nature, s41586-025-09833-y](https://www.nature.com/articles/s41586-025-09833-y)) trains a prover with RL and tree search over Lean tactic states, at a scale far above ours.
+- TreeRL ([arXiv:2506.11902](https://arxiv.org/abs/2506.11902)) uses on-policy tree search in RL for math and code, with step signals from the improvement over the parent node.
+- VinePPO ([arXiv:2410.01679](https://arxiv.org/abs/2410.01679)) replaces the PPO critic with Monte Carlo values of intermediate states.
+- Kim and Yun ([arXiv:2606.20068](https://arxiv.org/abs/2606.20068)) use first-error credit from Lean in GRPO at 7B.
+- DeepSeek-Prover-V1.5 ([arXiv:2408.08152](https://arxiv.org/abs/2408.08152)) uses truncate-and-resume at the first error.
+- Not read yet: "Fix, Not Just Resample: Bounded Compiler-Guided Repair in Lean 4" ([arXiv:2610.26942](https://arxiv.org/abs/2610.26942)), the closest work to operator RP.
+
+No concept here is new. The contribution is the measurement: at 0.8B, in a low pass-rate regime, with the controls that separate search (C2), the RL update (C3) and credit placement (C4), and with M1 to M7 to show how the gain arises.
+
+### Estimates and engineering
+
+- EXP-038: 5 operators × 64 theorems × $B$, about 1.5 GPU-hours (estimate from the EXP-034 throughput).
+- EXP-037: 11 runs, about 3.5 h each, about 38 GPU-hours, about 19 h of wall time on two lanes (estimate).
+- Code needed, each with a test: step segmentation of a body; verified-prefix check; the tree with UCT, insertion and backup; the token-to-step map; the per-token advantage in `policy_loss`; arms EI and S-perm; M1 to M8 in the step report.
+
+### Decisions for Manas before launch
+
+- The band rule of EXP-035 (DEV pass rate 0.05 to 0.5).
+- $c_{\mathrm{uct}} = 1$, the budget $B = 16 \bar L$, and 2 children before a node counts as expanded.
+- The claim rule of EXP-037 (interval excludes 0 and the sign holds in every seed).
+
 ## Decision log
 
 Entries from 20 October back to 11 October run newest first. Below them, entries from 24 September to 11 October run oldest first.
 
+- 2026-12-10: Program v2 replaces the arms of EXP-037 ([program v2](#exp-035-to-exp-038-rl-with-lean-verified-search-program-v2)). Manas asks for RL with search, defined for an RL audience, with a clear account of why and how it helps. Claims C1 to C4, Lean-verified reward only, step advantages from Monte Carlo values in a tree of verified prefixes, controls for search, the RL update and credit placement, and measurements M1 to M8. New EXP-038 screens the search operators. Not approved and not launched.
 - 2026-12-10: Amend the EXP-035 to EXP-037 plan ([amendment](#exp-035-to-exp-037-amendment-cheap-process-credit-10-december-2026)): keep GRPO, add a Monte Carlo prefix-value arm V in place of a PPO critic, validate cheap Lean-derived process signals against Monte Carlo prefix values before any becomes a reward, and decide long RL from the pass@k curve of the start. Correction: the rows already keep `first_error_body_line`. Not approved and not launched.
 - 2026-12-10: Proposed EXP-035 to EXP-037 ([plan](#exp-035-to-exp-037-plan-of-the-rl-comparison)): an SFT gate for reward contrast, a DEV set of the V4 DEV groups outside the pilot panel, and GRPO with first-error credit against terminal credit, a random-mask control and rejection-sampling fine-tuning. Not approved and not launched.
 - 2026-12-10: EXP-034 lane checks pass on both lanes ([lane checks](#exp-034-lane-checks-10-december-2026)). Later RL runs use the registered proof-cap rule (2,048 tokens, reward 0 without a Lean call at the cap), the stop rules, and the environment lock; the job environment comes from `vllm_env.sh` only. Open decisions for Manas: a heartbeat limit for the 1 Lean verdict in 648 that does not repeat, and whether `#`, `hint` and `observe` stay forbidden (review finding P2).

@@ -1,0 +1,1347 @@
+{
+  "model": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final",
+  "sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887",
+  "source": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397",
+  "seed": 7462,
+  "attempts": 4,
+  "horizon": 5,
+  "action_tokens": 128,
+  "total_tokens": 512,
+  "cases": [
+    {
+      "problem_id": "c35907",
+      "round": 7,
+      "slot": 3,
+      "move": 2,
+      "stratum": "zero_witness",
+      "header": "theorem train_c35907 :\n  ∃ k : ℕ, k/5 - k%34 = 8 ∧ ∀ m : ℕ, m/5 - m%34 = 8 → k ≤ m",
+      "prefix": [],
+      "before": [
+        "⊢ ∃ k, k / 5 - k % 34 = 8 ∧ ∀ (m : ℕ), m / 5 - m % 34 = 8 → k ≤ m"
+      ],
+      "after": [
+        "case h\n⊢ 0 / 5 - 0 % 34 = 8 ∧ ∀ (m : ℕ), m / 5 - m % 34 = 8 → 0 ≤ m"
+      ],
+      "original_action": "use 0",
+      "generated": "```lean\nuse 0\n```",
+      "judgment": {
+        "diagnosis": "The proof attempt has introduced a specific case with k = 0, but this does not satisfy the equation k/5 - k%34 = 8.",
+        "hint": "Check if k = 0 satisfies the equation k/5 - k%34 = 8.",
+        "confidence": "high",
+        "progress": "no_clear_advance",
+        "evidence": "⊢ 0 / 5 - 0 % 34 = 8 ∧ ∀ (m : ℕ), m / 5 - m % 34 = 8 → 0 ≤ m"
+      },
+      "original_bonus": 0.0,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c15422",
+      "round": 4,
+      "slot": 3,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c15422 (n : ℕ) (h₀ : 1 < n)  (h₁ : ∑ k in Finset.range n, k % 2 = 0) : (∑ k in Finset.range n, k) % 2 = 1",
+      "prefix": [
+        "have h₂ : 1 ∈ Finset.range n := by\n  rw [Finset.mem_range]\n  <;> omega",
+        "have h₃ : ∑ k in Finset.range n, k % 2 = 0 := h₁"
+      ],
+      "before": [
+        "n : ℕ\nh₀ : 1 < n\nh₁ : ∑ k ∈ Finset.range n, k % 2 = 0\nh₂ : 1 ∈ Finset.range n\nh₃ : ∑ k ∈ Finset.range n, k % 2 = 0\n⊢ (∑ k ∈ Finset.range n, k) % 2 = 1"
+      ],
+      "after": [
+        "n : ℕ\nh₀ : 1 < n\nh₁ : ∑ k ∈ Finset.range n, k % 2 = 0\nh₂ : 1 ∈ Finset.range n\nh₃ : ∑ k ∈ Finset.range n, k % 2 = 0\nh₄ : ¬1 % 2 = 0\n⊢ (∑ k ∈ Finset.range n, k) % 2 = 1"
+      ],
+      "original_action": "have h₄ : ¬1 % 2 = 0 := by\n  norm_num\n  <;> omega",
+      "generated": "```lean\nhave h₄ : ¬1 % 2 = 0 := by\n  norm_num\n  <;> omega\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that 1 % 2 ≠ 0, which is a known fact but may be useful in the context of the theorem.",
+        "hint": "Consider using the new hypothesis h₄ to derive a contradiction or to manipulate the sum modulo 2.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₄ : ¬1 % 2 = 0"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c21898",
+      "round": 1,
+      "slot": 1,
+      "move": 3,
+      "stratum": "endorsed",
+      "header": "theorem train_c21898 (p : ℕ) (hp : Nat.Prime p) (m k : ℕ)\n  (hm : 0 < m) (hk : 0 < k) (h : k ≤ m) :\n  ⌊(p^m : ℚ) / (p^k : ℚ)⌋ = (p^(m - k) : ℤ)",
+      "prefix": [
+        "have h₀ : (p : ℚ) ^ m / (p : ℚ) ^ k = (p : ℚ) ^ (m - k) := by\n  have h₁ : m = k + (m - k) := by\n    have h₂ : k ≤ m := h\n    have h₃ : m = k + (m - k) := by\n      rw [Nat.add_comm]\n      <;> omega\n    exact h₃\n  rw [h₁]\n  have h₂ : (p : ℚ) ^ (k + (m - k)) = (p : ℚ) ^ k * (p : ℚ) ^ (m - k) := by\n    rw [pow_add]\n  rw [h₂]\n  <;> field_simp [pow_ne_zero, hp.ne_zero]\n  <;> ring\n  <;> norm_cast",
+        "have h₁ : ⌊(p : ℚ) ^ m / (p : ℚ) ^ k⌋ = ⌊(p : ℚ) ^ (m - k)⌋ := by\n  rw [h₀]\n  <;>\n  norm_num\n  <;>\n  simp_all [Int.floor_eq_iff, Int.cast_inj]\n  <;>\n  norm_num\n  <;>\n  linarith",
+        "have h₂ : ⌊(p : ℚ) ^ (m - k)⌋ = (p ^ (m - k) : ℤ) := by\n  have h₃ : (p : ℚ) ^ (m - k) = (p ^ (m - k) : ℚ) := by norm_cast\n  rw [h₃]\n  have h₄ : (p ^ (m - k) : ℚ) = (p ^ (m - k) : ℤ) := by norm_cast\n  rw [h₄]\n  simp [Int.floor_eq_iff, Int.cast_nonneg]\n  <;>\n  (try norm_num) <;>\n  (try\n    {\n      have h₅ : 0 < p ^ (m - k) := by\n        apply Nat.pos_pow_of_pos\n        exact Nat.Prime.pos hp\n      norm_num [h₅]\n      <;>\n      simp_all [Nat.cast_nonneg]\n      <;>\n      norm_num\n    }) <;>\n  (try\n    {\n      have h₅ : 0 < p ^ (m - k) := by\n        apply Nat.pos_pow_of_pos\n        exact Nat.Prime.pos hp\n      norm_num [h₅]\n      <;>\n      simp_all [Nat.cast_nonneg]\n      <;>\n      norm_num\n    })"
+      ],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nm k : ℕ\nhm : 0 < m\nhk : 0 < k\nh : k ≤ m\nh₀ : ↑p ^ m / ↑p ^ k = ↑p ^ (m - k)\nh₁ : ⌊↑p ^ m / ↑p ^ k⌋ = ⌊↑p ^ (m - k)⌋\nh₂ : ⌊↑p ^ (m - k)⌋ = ↑p ^ (m - k)\n⊢ ⌊↑p ^ m / ↑p ^ k⌋ = ↑p ^ (m - k)"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nm k : ℕ\nhm : 0 < m\nhk : 0 < k\nh : k ≤ m\nh₀ : ↑p ^ m / ↑p ^ k = ↑p ^ (m - k)\nh₁ : ⌊↑p ^ m / ↑p ^ k⌋ = ⌊↑p ^ (m - k)⌋\nh₂ : ⌊↑p ^ (m - k)⌋ = ↑p ^ (m - k)\nh₃ : ⌊↑p ^ m / ↑p ^ k⌋ = ↑p ^ (m - k)\n⊢ ⌊↑p ^ m / ↑p ^ k⌋ = ↑p ^ (m - k)"
+      ],
+      "original_action": "have h₃ : ⌊(p^m : ℚ) / (p^k : ℚ)⌋ = (p^(m - k) : ℤ) := by\n  rw [h₁]\n  rw [h₂]\n  <;>\n  aesop",
+      "generated": "```lean\nhave h₃ : ⌊(p^m : ℚ) / (p^k : ℚ)⌋ = (p^(m - k) : ℤ) := by\n  rw [h₁]\n  rw [h₂]\n  <;>\n  aesop\n```",
+      "judgment": {
+        "diagnosis": "The proof has successfully derived the desired conclusion by combining the intermediate results.",
+        "hint": "",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₃ : ⌊↑p ^ m / ↑p ^ k⌋ = ↑p ^ (m - k)"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c13752",
+      "round": 6,
+      "slot": 1,
+      "move": 3,
+      "stratum": "endorsed",
+      "header": "theorem train_c13752 (n : ℕ) (hn : n ≠ 0) :  ((∑ k in Finset.filter (fun k =>  k % n = 0) (Finset.Icc n (n ^ 2)), (k : ℚ)) : ℚ) ≥ n",
+      "prefix": [
+        "have h₀ : n ^ 2 > 0 := by positivity"
+      ],
+      "before": [
+        "n : ℕ\nhn : n ≠ 0\nh₀ : n ^ 2 > 0\n⊢ ∑ k ∈ Finset.filter (fun k => k % n = 0) (Finset.Icc n (n ^ 2)), ↑k ≥ ↑n"
+      ],
+      "after": [
+        "n : ℕ\nhn : n ≠ 0\nh₀ : n ^ 2 > 0\nh₁ : ∀ k ∈ Finset.Icc n (n ^ 2), k % n < n\n⊢ ∑ k ∈ Finset.filter (fun k => k % n = 0) (Finset.Icc n (n ^ 2)), ↑k ≥ ↑n"
+      ],
+      "original_action": "have h₁ : ∀ k ∈ Finset.Icc n (n ^ 2), k % n < n := by\n  intro x hx\n  simp only [Finset.mem_Icc] at hx\n  exact Nat.mod_lt _ (by nlinarith)",
+      "generated": "```lean\nhave h₁ : ∀ k ∈ Finset.Icc n (n ^ 2), k % n < n := by\n  intro x hx\n  simp only [Finset.mem_Icc] at hx\n  exact Nat.mod_lt _ (by nlinarith)\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a useful property about modulo operations within the interval.",
+        "hint": "Consider analyzing the filtered sum using the property that k % n = 0 for elements in the filtered set.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : ∀ k ∈ Finset.Icc n (n ^ 2), k % n < n"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c94",
+      "round": 7,
+      "slot": 3,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c94 ( p : ℕ) ( hp : Nat.Prime p ∧ p ≠ 2)\n    ( a : ℕ) ( h : a^2 ∣ p) :\n        Finset.card (Finset.filter (fun x => x ≡ 7 [ZMOD p]) (Finset.Icc 1  ( p + 1))) ≤ p + 1",
+      "prefix": [],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p ∧ p ≠ 2\na : ℕ\nh : a ^ 2 ∣ p\n⊢ (Finset.filter (fun x => x ≡ 7 [ZMOD ↑p]) (Finset.Icc 1 (↑p + 1))).card ≤ p + 1"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p ∧ p ≠ 2\na : ℕ\nh : a ^ 2 ∣ p\nh₁ : p ≠ 0\n⊢ (Finset.filter (fun x => x ≡ 7 [ZMOD ↑p]) (Finset.Icc 1 (↑p + 1))).card ≤ p + 1"
+      ],
+      "original_action": "have h₁ : p ≠ 0 := hp.1.ne_zero",
+      "generated": "```lean\nhave h₁ : p ≠ 0 := hp.1.ne_zero\n```",
+      "judgment": {
+        "diagnosis": "A non-zero value for p has been established, which is a necessary condition for the modulus operation.",
+        "hint": "Consider the properties of the modulus operation and the implications of p being a prime number different from 2.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : p ≠ 0"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c945",
+      "round": 8,
+      "slot": 1,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c945 (G : Type*) [Group G] [Fintype G] (a : G) (h₀ : a ≠ 1) (h₁ : (Fintype.card G : ℤ) ∣ 3) : a ^ (-3 : ℤ) = a ^ 3",
+      "prefix": [],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\na : G\nh₀ : a ≠ 1\nh₁ : ↑(Fintype.card G) ∣ 3\n⊢ a ^ (-3) = a ^ 3"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\na : G\nh₀ : a ≠ 1\nh₁ : ↑(Fintype.card G) ∣ 3\nh₂ : a ^ Fintype.card G = 1\n⊢ a ^ (-3) = a ^ 3"
+      ],
+      "original_action": "have h₂ : a ^ Fintype.card G = 1 := pow_card_eq_one",
+      "generated": "```lean\nhave h₂ : a ^ Fintype.card G = 1 := pow_card_eq_one\n\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a useful intermediate goal about the order of the element a.",
+        "hint": "Use the intermediate goal h₂ to manipulate the exponents in the target equation.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₂ : a ^ Fintype.card G = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c33560",
+      "round": 3,
+      "slot": 1,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c33560 : ∀ m : ℕ, m ≡ 0 [MOD 3] → ((2 : ℚ) / 3) ^ m ≤ 2",
+      "prefix": [
+        "intro m h"
+      ],
+      "before": [
+        "m : ℕ\nh : m ≡ 0 [MOD 3]\n⊢ (2 / 3) ^ m ≤ 2"
+      ],
+      "after": [
+        "m : ℕ\nh : m ≡ 0 [MOD 3]\nh₃ : 2 / 3 ≥ 0\n⊢ (2 / 3) ^ m ≤ 2"
+      ],
+      "original_action": "have h₃ : (2 / 3 : ℚ) ≥ 0 := by\n  have h₄ : (2 : ℚ) > 0 := by positivity\n  have h₅ : (2 / 3 : ℚ) ≥ 0 := by\n    apply div_nonneg\n    positivity\n    norm_num\n  exact_mod_cast h₅",
+      "generated": "```lean\nhave h₃ : (2 / 3 : ℚ) ≥ 0 := by\n  have h₄ : (2 : ℚ) > 0 := by positivity\n  have h₅ : (2 / 3 : ℚ) ≥ 0 := by\n    apply div_nonneg\n    positivity\n    norm_num\n  exact_mod_cast h₅\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that 2/3 is non-negative, which is a useful step towards proving the inequality.",
+        "hint": "Consider using the non-negativity of 2/3 and properties of exponents to proceed with the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₃ : 2 / 3 ≥ 0"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c39636",
+      "round": 6,
+      "slot": 4,
+      "move": 3,
+      "stratum": "endorsed",
+      "header": "theorem train_c39636 {p : ℕ} [Fact (Nat.Prime p)]\n        (G : Type*) [Group G] [Fintype G] (hG : Nat.card G = p) :\n        (∃ x : G, orderOf x = p) ↔ IsCyclic G ∧ (∃ (a : G), a ≠ 1)",
+      "prefix": [
+        "have h1 : Fact (Nat.Prime p):= ‹_›"
+      ],
+      "before": [
+        "p : ℕ\ninst✝² : Fact (Nat.Prime p)\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G = p\nh1 : Fact (Nat.Prime p)\n⊢ (∃ x, orderOf x = p) ↔ IsCyclic G ∧ ∃ a, a ≠ 1"
+      ],
+      "after": [
+        "case mp\np : ℕ\ninst✝² : Fact (Nat.Prime p)\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G = p\nh1 : Fact (Nat.Prime p)\n⊢ (∃ x, orderOf x = p) → IsCyclic G ∧ ∃ a, a ≠ 1",
+        "case mpr\np : ℕ\ninst✝² : Fact (Nat.Prime p)\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G = p\nh1 : Fact (Nat.Prime p)\n⊢ (IsCyclic G ∧ ∃ a, a ≠ 1) → ∃ x, orderOf x = p"
+      ],
+      "original_action": "constructor",
+      "generated": "```lean\nconstructor\n```",
+      "judgment": {
+        "diagnosis": "The proof has split the biconditional into two directions, 'mp' and 'mpr', which is a standard approach for such statements.",
+        "hint": "Focus on proving one direction at a time, starting with the 'mp' case.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ (∃ x, orderOf x = p) → IsCyclic G ∧ ∃ a, a ≠ 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c37210",
+      "round": 2,
+      "slot": 4,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c37210 {G : Type*} [Group G] [Fintype G]\n        (hG : Fintype.card G ∣ 2)    : (∀ a : G, a * a = 1) ↔  ∀ x : G, x⁻¹ = x  ∧   ∀ x y : G, x * y * x * y = 1",
+      "prefix": [
+        "constructor",
+        "intro h",
+        "have h1 : ∀ x : G, x⁻¹ = x := by\n  intro x\n  have h2 : x * x = 1 := h x\n  simp_all [mul_eq_one_iff_inv_eq]",
+        "have h2 : ∀ x y : G, x * y * x * y = 1 := by\n  intro x y\n  have h3 : (x * y) * (x * y) = 1 := by\n    simpa [sq, h] using h (x * y)\n  simpa [mul_assoc] using h3",
+        "simp_all"
+      ],
+      "before": [
+        "case mpr\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Fintype.card G ∣ 2\n⊢ (∀ (x : G), x⁻¹ = x ∧ ∀ (x y : G), x * y * x * y = 1) → ∀ (a : G), a * a = 1"
+      ],
+      "after": [
+        "case mpr\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Fintype.card G ∣ 2\nh : ∀ (x : G), x⁻¹ = x ∧ ∀ (x y : G), x * y * x * y = 1\n⊢ ∀ (a : G), a * a = 1"
+      ],
+      "original_action": "rintro h",
+      "generated": "```lean\nrintro h\n```",
+      "judgment": {
+        "diagnosis": "The proof has successfully introduced the hypothesis h and transformed the goal into a simpler form.",
+        "hint": "Use the hypothesis h to directly prove the goal by showing that for all a in G, a * a = 1.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : ∀ (x : G), x⁻¹ = x ∧ ∀ (x y : G), x * y * x * y = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c15065",
+      "round": 8,
+      "slot": 4,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c15065 (n : ℕ) (h₀ : 1 < n) (h₁ : n < 100) :\n    (Nat.factorial n / n ∣ n.factorial)",
+      "prefix": [
+        "apply Nat.dvd_of_mod_eq_zero"
+      ],
+      "before": [
+        "case H\nn : ℕ\nh₀ : 1 < n\nh₁ : n < 100\n⊢ n ! % (n ! / n) = 0"
+      ],
+      "after": [
+        "case H.H\nn : ℕ\nh₀ : 1 < n\nh₁ : n < 100\n⊢ n ! / n ∣ n !"
+      ],
+      "original_action": "apply Nat.mod_eq_zero_of_dvd",
+      "generated": "```lean\napply Nat.mod_eq_zero_of_dvd\n```",
+      "judgment": {
+        "diagnosis": "The proof is moving towards showing divisibility by transforming the goal into a divisibility statement.",
+        "hint": "Consider using properties of factorials and divisibility to simplify the goal.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ n ! / n ∣ n !"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c26186",
+      "round": 7,
+      "slot": 1,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c26186 (p n : ℕ) (hp : Nat.Prime p) (hp1 :  p ≠ 2) (hn : n ≠ 0) :   (p: ℤ)^ (n^2) ≠ 3 * (n^2) % p",
+      "prefix": [],
+      "before": [
+        "p n : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nhn : n ≠ 0\n⊢ ↑p ^ n ^ 2 ≠ 3 * ↑n ^ 2 % ↑p"
+      ],
+      "after": [
+        "p n : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nhn : n ≠ 0\nh : ↑p > 1\n⊢ ↑p ^ n ^ 2 ≠ 3 * ↑n ^ 2 % ↑p"
+      ],
+      "original_action": "have h : (p : ℤ) > 1 := by norm_cast; exact Nat.Prime.one_lt hp",
+      "generated": "```lean\nhave h : (p : ℤ) > 1 := by norm_cast; exact Nat.Prime.one_lt hp\n```",
+      "judgment": {
+        "diagnosis": "A new hypothesis that p > 1 has been introduced, which may be useful for later steps in the proof.",
+        "hint": "Consider using the hypothesis h: p > 1 to analyze the properties of p and its relation to n^2.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : ↑p > 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c966",
+      "round": 2,
+      "slot": 3,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c966 (G : Type*) [Group G] [Fintype G]  (a : G) (h₁ : a ≠ 1) (h₂ : Nat.card G ∣ 2) : a ^ 4 = 1 ↔ orderOf a ≤ 4",
+      "prefix": [
+        "have h₃ : a ^ orderOf a = 1 := pow_orderOf_eq_one a",
+        "have h₄ : orderOf a ∣ Fintype.card G := orderOf_dvd_card",
+        "have h₅ : Fintype.card G ∣ 2 := by simpa [Nat.card_eq_fintype_card] using h₂"
+      ],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\na : G\nh₁ : a ≠ 1\nh₂ : Nat.card G ∣ 2\nh₃ : a ^ orderOf a = 1\nh₄ : orderOf a ∣ Fintype.card G\nh₅ : Fintype.card G ∣ 2\n⊢ a ^ 4 = 1 ↔ orderOf a ≤ 4"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\na : G\nh₁ : a ≠ 1\nh₂ : Nat.card G ∣ 2\nh₃ : a ^ orderOf a = 1\nh₄ : orderOf a ∣ Fintype.card G\nh₅ : Fintype.card G ∣ 2\nh₆ : orderOf a ∣ 2\n⊢ a ^ 4 = 1 ↔ orderOf a ≤ 4"
+      ],
+      "original_action": "have h₆ : orderOf a ∣ 2 := dvd_trans h₄ h₅",
+      "generated": "```lean\nhave h₆ : orderOf a ∣ 2 := dvd_trans h₄ h₅\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that the order of a divides 2, which is a useful step toward proving the equivalence.",
+        "hint": "Use the new hypothesis h₆ to analyze the possible values of orderOf a and show that it must be ≤ 4.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₆ : orderOf a ∣ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c40254",
+      "round": 7,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c40254 {p : ℕ} [Fact p.Prime]   (a : ℕ)  (h₀ : p ∣ 4) : a ^ 2 ^ (p * 2) ≠ 9",
+      "prefix": [],
+      "before": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\na : ℕ\nh₀ : p ∣ 4\n⊢ a ^ 2 ^ (p * 2) ≠ 9"
+      ],
+      "after": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\na : ℕ\nh₀ : p ∣ 4\nh₁ : 2 ≤ p\n⊢ a ^ 2 ^ (p * 2) ≠ 9"
+      ],
+      "original_action": "have h₁ := Nat.Prime.two_le (Fact.out (p := p.Prime))",
+      "generated": "```lean\nhave h₁ := Nat.Prime.two_le (Fact.out (p := p.Prime))\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a useful inequality about the prime number p.",
+        "hint": "Consider using the given divisibility condition h₀ : p ∣ 4 to derive more information about p.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : 2 ≤ p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c2721",
+      "round": 1,
+      "slot": 4,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c2721 (N : ℕ) (hN : 0 < N) :\n  (∃ a b : ℕ, a^2 - b^2 = N) ↔ N % 4 ≠ 2",
+      "prefix": [
+        "have h_forward : (∃ a b : ℕ, a^2 - b^2 = N) → N % 4 ≠ 2 := by\n  intro h\n  rcases h with ⟨a, b, h⟩\n  have h₁ : a^2 % 4 = 0 ∨ a^2 % 4 = 1 := by\n    have : a % 4 = 0 ∨ a % 4 = 1 ∨ a % 4 = 2 ∨ a % 4 = 3 := by omega\n    rcases this with (h₂ | h₂ | h₂ | h₂) <;> simp [h₂, pow_two, Nat.mul_mod, Nat.add_mod]\n  have h₂ : b^2 % 4 = 0 ∨ b^2 % 4 = 1 := by\n    have : b % 4 = 0 ∨ b % 4 = 1 ∨ b % 4 = 2 ∨ b % 4 = 3 := by omega\n    rcases this with (h₃ | h₃ | h₃ | h₃) <;> simp [h₃, pow_two, Nat.mul_mod, Nat.add_mod]\n  have h₃ : (a^2 - b^2) % 4 = N % 4 := by omega\n  have h₄ : N % 4 = 0 ∨ N % 4 = 1 ∨ N % 4 = 3 := by\n    rcases h₁ with (h₁ | h₁) <;> rcases h₂ with (h₂ | h₂) <;>\n      (try omega) <;>\n      (try {\n        have h₅ : a^2 ≥ b^2 := by\n          by_contra h₅\n          have h₆ : a^2 - b^2 = 0 := by\n            have h₇ : a^2 < b^2 := by omega\n            have h₈ : a^2 - b^2 = 0 := by\n              omega\n            exact h₈\n          omega\n        omega\n      }) <;>\n      (try {\n        omega\n      }) <;>\n      (try {\n        have h₅ : a^2 ≥ b^2 := by\n          by_contra h₅\n          have h₆ : a^2 - b^2 = 0 := by\n            have h₇ : a^2 < b^2 := by omega\n            have h₈ : a^2 - b^2 = 0 := by\n              omega\n            exact h₈\n          omega\n        omega\n      }) <;>\n      (try {\n        omega\n      })\n  rcases h₄ with (h₄ | h₄ | h₄) <;> omega",
+        "have h_backward : N % 4 ≠ 2 → (∃ a b : ℕ, a^2 - b^2 = N) := by\n  intro h\n  have h₁ : N % 4 = 0 ∨ N % 4 = 1 ∨ N % 4 = 3 := by\n    have h₂ : N % 4 ≠ 2 := h\n    have h₃ : N % 4 = 0 ∨ N % 4 = 1 ∨ N % 4 = 3 := by\n      omega\n    exact h₃\n  rcases h₁ with (h₁ | h₁ | h₁)\n  · \n    have h₂ : 4 ∣ N := by\n      omega\n    have h₃ : ∃ k : ℕ, N = 4 * k := by\n      obtain ⟨k, hk⟩ := h₂\n      exact ⟨k, by linarith⟩\n    obtain ⟨k, hk⟩ := h₃\n    have h₄ : k ≥ 1 := by\n      by_contra h₄\n      have h₅ : k = 0 := by\n        omega\n      rw [h₅] at hk\n      omega\n    use k + 1, k - 1\n    have h₅ : k ≥ 1 := h₄\n    have h₆ : (k + 1 : ℕ) ^ 2 - (k - 1 : ℕ) ^ 2 = 4 * k := by\n      cases k with\n      | zero => contradiction\n      | succ k' =>\n        simp [Nat.mul_succ, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> omega\n    rw [h₆, hk]\n    <;> simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.add_assoc]\n    <;> ring_nf at *\n    <;> omega\n  · \n    have h₂ : N % 2 = 1 := by\n      omega\n    have h₃ : ∃ k : ℕ, N = 2 * k + 1 := by\n      use N / 2\n      have h₄ : N % 2 = 1 := h₂\n      omega\n    obtain ⟨k, hk⟩ := h₃\n    use k + 1, k\n    have h₄ : (k + 1 : ℕ) ^ 2 - k ^ 2 = 2 * k + 1 := by\n      cases k with\n      | zero => simp\n      | succ k' =>\n        simp [Nat.mul_succ, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> omega\n    rw [h₄, hk]\n    <;> ring_nf at *\n    <;> omega\n  · \n    have h₂ : N % 2 = 1 := by\n      omega\n    have h₃ : ∃ k : ℕ, N = 2 * k + 1 := by\n      use N / 2\n      have h₄ : N % 2 = 1 := h₂\n      omega\n    obtain ⟨k, hk⟩ := h₃\n    use k + 1, k\n    have h₄ : (k + 1 : ℕ) ^ 2 - k ^ 2 = 2 * k + 1 := by\n      cases k with\n      | zero => simp\n      | succ k' =>\n        simp [Nat.mul_succ, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> omega\n    rw [h₄, hk]\n    <;> ring_nf at *\n    <;> omega"
+      ],
+      "before": [
+        "N : ℕ\nhN : 0 < N\nh_forward : (∃ a b, a ^ 2 - b ^ 2 = N) → N % 4 ≠ 2\nh_backward : N % 4 ≠ 2 → ∃ a b, a ^ 2 - b ^ 2 = N\n⊢ (∃ a b, a ^ 2 - b ^ 2 = N) ↔ N % 4 ≠ 2"
+      ],
+      "after": [
+        "N : ℕ\nhN : 0 < N\nh_forward : (∃ a b, a ^ 2 - b ^ 2 = N) → N % 4 ≠ 2\nh_backward : N % 4 ≠ 2 → ∃ a b, a ^ 2 - b ^ 2 = N\nh_main : (∃ a b, a ^ 2 - b ^ 2 = N) ↔ N % 4 ≠ 2\n⊢ (∃ a b, a ^ 2 - b ^ 2 = N) ↔ N % 4 ≠ 2"
+      ],
+      "original_action": "have h_main : (∃ a b : ℕ, a^2 - b^2 = N) ↔ N % 4 ≠ 2 := by\n  constructor\n  · \n    intro h\n    exact h_forward h\n  · \n    intro h\n    exact h_backward h",
+      "generated": "```lean\nhave h_main : (∃ a b : ℕ, a^2 - b^2 = N) ↔ N % 4 ≠ 2 := by\n  constructor\n  · \n    intro h\n    exact h_forward h\n  · \n    intro h\n    exact h_backward h\n```",
+      "judgment": {
+        "diagnosis": "The proof has successfully constructed the biconditional statement using the forward and backward implications.",
+        "hint": "No further action is needed as the biconditional has been established.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h_main : (∃ a b, a ^ 2 - b ^ 2 = N) ↔ N % 4 ≠ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c19649",
+      "round": 7,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c19649 (p : ℕ) (hp : Nat.Prime p) (h1 : 2 < p)  :  ((p - 1) / 2) / 2 ≤ p^(p - 2) - 1",
+      "prefix": [],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nh1 : 2 < p\n⊢ (p - 1) / 2 / 2 ≤ p ^ (p - 2) - 1"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nh1 : 2 < p\nh₁ : 2 ≤ p\n⊢ (p - 1) / 2 / 2 ≤ p ^ (p - 2) - 1"
+      ],
+      "original_action": "have h₁ : 2 ≤ p := by linarith",
+      "generated": "```lean\nhave h₁ : 2 ≤ p := by linarith\n```",
+      "judgment": {
+        "diagnosis": "A new hypothesis h₁: 2 ≤ p has been introduced, which may be useful for further steps in the proof.",
+        "hint": "Consider using h₁ to simplify or bound the left-hand side of the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : 2 ≤ p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c39725",
+      "round": 2,
+      "slot": 2,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c39725 {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (h₀ : a ^ p = p) : a ≡ 0  [MOD p] ↔ a = 0 ∨ a ≡ 0 [MOD p] ∧ p ∣ a^2",
+      "prefix": [
+        "have h₁ := (Fact.out : Nat.Prime p).pos",
+        "have h₂ := (Fact.out : Nat.Prime p).two_le"
+      ],
+      "before": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\na : ℕ\nh₀ : a ^ p = p\nh₁ : 0 < p\nh₂ : 2 ≤ p\n⊢ a ≡ 0 [MOD p] ↔ a = 0 ∨ a ≡ 0 [MOD p] ∧ p ∣ a ^ 2"
+      ],
+      "after": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\na : ℕ\nh₀ : a ^ p = p\nh₁ : 0 < p\nh₂ : 2 ≤ p\nh₃ : 1 < p\n⊢ a ≡ 0 [MOD p] ↔ a = 0 ∨ a ≡ 0 [MOD p] ∧ p ∣ a ^ 2"
+      ],
+      "original_action": "have h₃ := (Fact.out : Nat.Prime p).one_lt",
+      "generated": "```lean\nhave h₃ := (Fact.out : Nat.Prime p).one_lt\n```",
+      "judgment": {
+        "diagnosis": "The proof has added a new hypothesis about the prime number p being greater than 1, which may be useful for further reasoning.",
+        "hint": "Consider using the properties of prime numbers and modular arithmetic to analyze the congruence relation.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₃ : 1 < p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c37759",
+      "round": 2,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c37759 {G : Type*} [Group G] [Fintype G] [ Fact (Nat.card G ∣ 2)] (x : G)\n       : x ^ 2 = 1 ↔    ∀ x y : G, x * y = y⁻¹ * x⁻¹ ∧ ∀ n : ℕ, x ^ (n + 2) = x ^ n",
+      "prefix": [
+        "have h1 : Nat.card G ∣ 2 := Fact.out (p := _)",
+        "have h2 : ∀ x : G, x ^ 2 = 1 := by\n  intro x\n  have h3 : x ^ 2 = 1 := by\n    have h4 : x ^ Nat.card G = 1 := by\n      simp [pow_card_eq_one]\n    have h5 : Nat.card G ∣ 2 := Fact.out (p := _)\n    have h6 : x ^ 2 = 1 := by\n      rw [← Nat.mul_div_cancel' h5]\n      simp_all [pow_mul, pow_two]\n    exact h6\n  exact h3",
+        "constructor",
+        "intro h",
+        "intro x y",
+        "constructor",
+        "· have h3 : x * y = y⁻¹ * x⁻¹ := by\n    have h4 : x ^ 2 = 1 := h2 x\n    have h5 : y ^ 2 = 1 := h2 y\n    have h6 : (x * y) ^ 2 = 1 := h2 (x * y)\n    simp [pow_two, mul_eq_one_iff_inv_eq] at h4 h5 h6 ⊢\n    simp_all [mul_eq_one_iff_inv_eq]\n  exact h3",
+        "· intro n\n  have h3 : x ^ (n + 2) = x ^ n := by\n    have h4 : x ^ 2 = 1 := h2 x\n    have h5 : x ^ (n + 2) = x ^ n := by\n      rw [show (n + 2) = n + 2 by rfl]\n      simp_all [pow_add, pow_two, mul_eq_one_iff_inv_eq]\n    exact h5\n  exact h3"
+      ],
+      "before": [
+        "case mpr\nG : Type u_1\ninst✝² : Group G\ninst✝¹ : Fintype G\ninst✝ : Fact (Nat.card G ∣ 2)\nx : G\nh1 : Nat.card G ∣ 2\nh2 : ∀ (x : G), x ^ 2 = 1\n⊢ (∀ (x y : G), x * y = y⁻¹ * x⁻¹ ∧ ∀ (n : ℕ), x ^ (n + 2) = x ^ n) → x ^ 2 = 1"
+      ],
+      "after": [
+        "case mpr\nG : Type u_1\ninst✝² : Group G\ninst✝¹ : Fintype G\ninst✝ : Fact (Nat.card G ∣ 2)\nx : G\nh1 : Nat.card G ∣ 2\nh2 : ∀ (x : G), x ^ 2 = 1\nh : ∀ (x y : G), x * y = y⁻¹ * x⁻¹ ∧ ∀ (n : ℕ), x ^ (n + 2) = x ^ n\n⊢ x ^ 2 = 1"
+      ],
+      "original_action": "rintro h",
+      "generated": "```lean\nrintro h\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced the hypothesis 'h' and is now working towards proving 'x ^ 2 = 1'.",
+        "hint": "Use the hypothesis 'h' to derive the required equality for 'x ^ 2 = 1'.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : ∀ (x y : G), x * y = y⁻¹ * x⁻¹ ∧ ∀ (n : ℕ), x ^ (n + 2) = x ^ n"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c16847",
+      "round": 2,
+      "slot": 3,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c16847 (n : ℕ) : (n^5 ≡ n [MOD 3]) → 3 ∣ n ^ 3 - n",
+      "prefix": [
+        "intro h",
+        "have h₁ : n ^ 5 ≡ n [MOD 3] := h"
+      ],
+      "before": [
+        "n : ℕ\nh h₁ : n ^ 5 ≡ n [MOD 3]\n⊢ 3 ∣ n ^ 3 - n"
+      ],
+      "after": [
+        "n : ℕ\nh : n ^ 5 ≡ n [MOD 3]\nh₁ : n ^ 5 % 3 = n % 3\n⊢ 3 ∣ n ^ 3 - n"
+      ],
+      "original_action": "rw [Nat.ModEq] at h₁",
+      "generated": "```lean\nrw [Nat.ModEq] at h₁\n```",
+      "judgment": {
+        "diagnosis": "The proof has rewritten the congruence relation into an equality, which may be useful for further manipulation.",
+        "hint": "Consider using the rewritten equality to express n^5 % 3 = n % 3 and explore implications for n^3 - n.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : n ^ 5 % 3 = n % 3"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c4107",
+      "round": 6,
+      "slot": 1,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c4107 (a : ℕ)\n  (h₀ : 0 < a)\n  (h₁ : a ≤ 1024)\n  (h₂ : Even a)\n  (h₃ : ∑ k in Finset.Icc 1 1024, k = 524800)\n  (h₄ : ∑ k in Finset.Icc 1 (1024 / 2), (2 * k - 1) = 262400)\n  (h₅ : ∑ k in Finset.Icc 1 (1024 / 4), (4 * k - 2) = 131200)\n  (h₆ : ∑ k in Finset.Icc 1 (1024 / 8), (8 * k - 4) = 65600)\n  (h₇ : ∑ k in Finset.Icc 1 (1024 / 16), (16 * k - 8) = 32800)\n  (h₈ : ∑ k in Finset.Icc 1 (1024 / 32), (32 * k - 16) = 16400)\n  (h₉ : ∑ k in Finset.Icc 1 (1024 / 64), (64 * k - 32) = 8200)\n  (h₁₀ : ∑ k in Finset.Icc 1 (1024 / 128), (128 * k - 64) = 4100)\n  (h₁₁ : ∑ k in Finset.Icc 1 (1024 / 256), (256 * k - 128) = 2050)\n  (h₁₂ : ∑ k in Finset.Icc 1 (1024 / 512), (512 * k - 256) = 1025)\n  (h₁₃ : ∑ k in Finset.Icc 1 (1024 / 1024), (1024 * k - 512) = 512) :\n  a ∈ Finset.Icc 0 1014",
+      "prefix": [],
+      "before": [
+        "a : ℕ\nh₀ : 0 < a\nh₁ : a ≤ 1024\nh₂ : Even a\nh₃ : ∑ k ∈ Finset.Icc 1 1024, k = 524800\nh₄ : ∑ k ∈ Finset.Icc 1 (1024 / 2), (2 * k - 1) = 262400\nh₅ : ∑ k ∈ Finset.Icc 1 (1024 / 4), (4 * k - 2) = 131200\nh₆ : ∑ k ∈ Finset.Icc 1 (1024 / 8), (8 * k - 4) = 65600\nh₇ : ∑ k ∈ Finset.Icc 1 (1024 / 16), (16 * k - 8) = 32800\nh₈ : ∑ k ∈ Finset.Icc 1 (1024 / 32), (32 * k - 16) = 16400\nh₉ : ∑ k ∈ Finset.Icc 1 (1024 / 64), (64 * k - 32) = 8200\nh₁₀ : ∑ k ∈ Finset.Icc 1 (1024 / 128), (128 * k - 64) = 4100\nh₁₁ : ∑ k ∈ Finset.Icc 1 (1024 / 256), (256 * k - 128) = 2050\nh₁₂ : ∑ k ∈ Finset.Icc 1 (1024 / 512), (512 * k - 256) = 1025\nh₁₃ : ∑ k ∈ Finset.Icc 1 (1024 / 1024), (1024 * k - 512) = 512\n⊢ a ∈ Finset.Icc 0 1014"
+      ],
+      "after": [
+        "a : ℕ\nh₀ : 0 < a\nh₁ : a ≤ 1024\nh₂ : Even a\nh₃ : ∑ k ∈ Finset.Icc 1 1024, k = 524800\nh₄ : ∑ k ∈ Finset.Icc 1 (1024 / 2), (2 * k - 1) = 262400\nh₅ : ∑ k ∈ Finset.Icc 1 (1024 / 4), (4 * k - 2) = 131200\nh₆ : ∑ k ∈ Finset.Icc 1 (1024 / 8), (8 * k - 4) = 65600\nh₇ : ∑ k ∈ Finset.Icc 1 (1024 / 16), (16 * k - 8) = 32800\nh₈ : ∑ k ∈ Finset.Icc 1 (1024 / 32), (32 * k - 16) = 16400\nh₉ : ∑ k ∈ Finset.Icc 1 (1024 / 64), (64 * k - 32) = 8200\nh₁₀ : ∑ k ∈ Finset.Icc 1 (1024 / 128), (128 * k - 64) = 4100\nh₁₁ : ∑ k ∈ Finset.Icc 1 (1024 / 256), (256 * k - 128) = 2050\nh₁₂ : ∑ k ∈ Finset.Icc 1 (1024 / 512), (512 * k - 256) = 1025\nh₁₃ : ∑ k ∈ Finset.Icc 1 (1024 / 1024), (1024 * k - 512) = 512\nh_a_ge_one : a ≥ 1\n⊢ a ∈ Finset.Icc 0 1014"
+      ],
+      "original_action": "have h_a_ge_one : a ≥ 1 := by\n  omega",
+      "generated": "```lean\nhave h_a_ge_one : a ≥ 1 := by\n  omega\n```",
+      "judgment": {
+        "diagnosis": "A new hypothesis h_a_ge_one is added, which states a ≥ 1.",
+        "hint": "Use h_a_ge_one along with h₀ to show a ≥ 1 and then use h₁ to show a ≤ 1024 to narrow the range.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h_a_ge_one : a ≥ 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c1450",
+      "round": 8,
+      "slot": 3,
+      "move": 3,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c1450 (G : Type*) [Group G] [Fintype G] (hG : Nat.card G = 5) : (∃ p : ℕ, Nat.Prime p ∧ Nat.card G = p) ∧ IsCyclic G ↔ ∃ x : G, IsUnit x ∧ ∃ y : G , orderOf y = 5",
+      "prefix": [],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G = 5\n⊢ (∃ p, Nat.Prime p ∧ Nat.card G = p) ∧ IsCyclic G ↔ ∃ x, IsUnit x ∧ ∃ y, orderOf y = 5"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG h1 : Nat.card G = 5\n⊢ (∃ p, Nat.Prime p ∧ Nat.card G = p) ∧ IsCyclic G ↔ ∃ x, IsUnit x ∧ ∃ y, orderOf y = 5"
+      ],
+      "original_action": "have h1 : Nat.card G = 5:= hG",
+      "generated": "```lean\nhave h1 : Nat.card G = 5:= hG\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a duplicate hypothesis h1 from hG, which is redundant since hG already states the same fact.",
+        "hint": "Remove the redundant hypothesis h1 to simplify the goal.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "hG h1 : Nat.card G = 5"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c9112",
+      "round": 7,
+      "slot": 2,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c9112 (k : ℕ) (hk : k > 0) (p : ℕ) [Fact (Nat.Prime p)]\n  (h_exists : ∃ a b : ℤ, ¬ (p^2 : ℤ) ∣ ((a + b)^k - a^k - b^k)) :\n  ∀ n : ℤ, (p^2 : ℤ) ∣ n → ∃ x y : ℤ, ¬ n ∣ ((x + y)^k - x^k - y^k)",
+      "prefix": [],
+      "before": [
+        "k : ℕ\nhk : k > 0\np : ℕ\ninst✝ : Fact (Nat.Prime p)\nh_exists : ∃ a b, ¬↑p ^ 2 ∣ (a + b) ^ k - a ^ k - b ^ k\n⊢ ∀ (n : ℤ), ↑p ^ 2 ∣ n → ∃ x y, ¬n ∣ (x + y) ^ k - x ^ k - y ^ k"
+      ],
+      "after": [
+        "k : ℕ\nhk : k > 0\np : ℕ\ninst✝ : Fact (Nat.Prime p)\nh_exists : ∃ a b, ¬↑p ^ 2 ∣ (a + b) ^ k - a ^ k - b ^ k\nn : ℤ\nhn : ↑p ^ 2 ∣ n\n⊢ ∃ x y, ¬n ∣ (x + y) ^ k - x ^ k - y ^ k"
+      ],
+      "original_action": "intro n hn",
+      "generated": "```lean\nintro n hn\n```",
+      "judgment": {
+        "diagnosis": "The goal has been transformed into a specific instance with variables n and hn, indicating progress in structuring the proof.",
+        "hint": "Consider using the given h_exists to find suitable a and b that satisfy the condition for the specific n.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ ∃ x y, ¬n ∣ (x + y) ^ k - x ^ k - y ^ k"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c19406",
+      "round": 4,
+      "slot": 3,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c19406 (p : ℕ) (hp : Nat.Prime p) (h :  p ≡ 5 [ZMOD 8]) : (1 : ℤ) ≠ (p : ℤ) ∧ (1 : ℤ) ≠ - (p : ℤ) ∧ ∀ k : ℕ, (p : ℤ) ≠ k^2 -1",
+      "prefix": [
+        "have h₁ := hp.eq_two_or_odd"
+      ],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nh : ↑p ≡ 5 [ZMOD 8]\nh₁ : p = 2 ∨ p % 2 = 1\n⊢ 1 ≠ ↑p ∧ 1 ≠ -↑p ∧ ∀ (k : ℕ), ↑p ≠ ↑k ^ 2 - 1"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nh : ↑p ≡ 5 [ZMOD 8]\nh₁ : p = 2 ∨ p % 2 = 1\nh₂ : 2 ≤ p\n⊢ 1 ≠ ↑p ∧ 1 ≠ -↑p ∧ ∀ (k : ℕ), ↑p ≠ ↑k ^ 2 - 1"
+      ],
+      "original_action": "have h₂ := hp.two_le",
+      "generated": "```lean\nhave h₂ := hp.two_le\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that 2 ≤ p, which is useful for further reasoning about the prime number p.",
+        "hint": "Use the new hypothesis h₂ : 2 ≤ p to eliminate the case p = 2 in the disjunction h₁.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₂ : 2 ≤ p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c21067",
+      "round": 3,
+      "slot": 1,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c21067 (p : ℕ) (hp : Nat.Prime p) (hp1 : p ≠ 2) : ∑ k in Finset.range p, (2 * k + 3) > p^2 / (p + 1)",
+      "prefix": [
+        "have h1 := Nat.Prime.one_lt hp"
+      ],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nh1 : 1 < p\n⊢ ∑ k ∈ Finset.range p, (2 * k + 3) > p ^ 2 / (p + 1)"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nh1 : 1 < p\nh2 : p ≥ 3\n⊢ ∑ k ∈ Finset.range p, (2 * k + 3) > p ^ 2 / (p + 1)"
+      ],
+      "original_action": "have h2 : p ≥ 3 := by omega",
+      "generated": "```lean\nhave h2 : p ≥ 3 := by omega\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that p ≥ 3, which is useful for further reasoning.",
+        "hint": "Consider using the new hypothesis h2 : p ≥ 3 to bound the sum or simplify the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h2 : p ≥ 3"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c7180",
+      "round": 1,
+      "slot": 4,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c7180 (a b n : ℕ) (hab : a ≡ b [ZMOD n]) (h bn : b.Coprime n) : a.Coprime n",
+      "prefix": [
+        "have h₁ : a % n = b % n := by\n  have h₂ : (a : ℤ) % (n : ℤ) = (b : ℤ) % (n : ℤ) := by simpa [Int.ModEq] using hab\n  have h₃ : (a : ℤ) % (n : ℤ) = (a % n : ℤ) := by\n    norm_cast\n    <;> simp [Int.emod_emod, Int.emod_emod]\n    <;> simp_all [Int.emod_eq_of_lt]\n    <;> norm_cast\n    <;> simp [Nat.mod_eq_of_lt]\n    <;> omega\n  have h₄ : (b : ℤ) % (n : ℤ) = (b % n : ℤ) := by\n    norm_cast\n    <;> simp [Int.emod_emod, Int.emod_emod]\n    <;> simp_all [Int.emod_eq_of_lt]\n    <;> norm_cast\n    <;> simp [Nat.mod_eq_of_lt]\n    <;> omega\n  have h₅ : (a % n : ℤ) = (b % n : ℤ) := by linarith\n  norm_cast at h₅ ⊢\n  <;> simp_all [Nat.mod_eq_of_lt]\n  <;> omega",
+        "have h₂ : Nat.gcd a n = Nat.gcd (a % n) n := by\n  have h₃ : Nat.gcd a n = Nat.gcd n a := by apply Nat.gcd_comm\n  have h₄ : Nat.gcd n a = Nat.gcd (a % n) n := by\n    rw [← Nat.gcd_comm]\n    <;> simpa [Nat.gcd_comm] using Nat.gcd_rec n a\n  rw [h₃, h₄]\n  <;> simp [Nat.gcd_comm]\n  <;> simp [Nat.gcd_comm]",
+        "have h₃ : Nat.gcd a n = Nat.gcd (b % n) n := by\n  rw [h₂, h₁]\n  <;>\n  simp_all [Nat.gcd_comm]\n  <;>\n  omega",
+        "have h₄ : Nat.gcd a n = Nat.gcd b n := by\n  have h₅ : Nat.gcd b n = Nat.gcd (b % n) n := by\n    have h₅₁ : Nat.gcd b n = Nat.gcd n b := by apply Nat.gcd_comm\n    have h₅₂ : Nat.gcd n b = Nat.gcd (b % n) n := by\n      rw [← Nat.gcd_comm]\n      <;> simpa [Nat.gcd_comm] using Nat.gcd_rec n b\n    rw [h₅₁, h₅₂]\n    <;> simp [Nat.gcd_comm]\n    <;> simp [Nat.gcd_comm]\n  rw [h₃, h₅]\n  <;>\n  simp_all [Nat.gcd_comm]\n  <;>\n  omega"
+      ],
+      "before": [
+        "a b n : ℕ\nhab : ↑a ≡ ↑b [ZMOD ↑n]\nh bn : b.Coprime n\nh₁ : a % n = b % n\nh₂ : a.gcd n = (a % n).gcd n\nh₃ : a.gcd n = (b % n).gcd n\nh₄ : a.gcd n = b.gcd n\n⊢ a.Coprime n"
+      ],
+      "after": [
+        "a b n : ℕ\nhab : ↑a ≡ ↑b [ZMOD ↑n]\nh bn : b.Coprime n\nh₁ : a % n = b % n\nh₂ : a.gcd n = (a % n).gcd n\nh₃ : a.gcd n = (b % n).gcd n\nh₄ : a.gcd n = b.gcd n\nh₅ : a.gcd n = 1\n⊢ a.Coprime n"
+      ],
+      "original_action": "have h₅ : Nat.gcd a n = 1 := by\n  norm_num [Nat.gcd_comm, Nat.gcd_comm, Nat.gcd_comm, Nat.gcd_comm] at *\n  <;> simp [h₄]\n  <;>\n  (try omega) <;>\n  (try aesop) <;>\n  (try\n    {\n      cases' n with n\n      <;> simp_all [Nat.coprime_iff_gcd_eq_one]\n      <;>\n      norm_num\n      <;>\n      aesop\n    })",
+      "generated": "```lean\nhave h₅ : Nat.gcd a n = 1 := by\n  norm_num [Nat.gcd_comm, Nat.gcd_comm, Nat.gcd_comm, Nat.gcd_comm] at *\n  <;> simp [h₄]\n  <;>\n  (try omega) <;>\n  (try aesop) <;>\n  (try\n    {\n      cases' n with n\n      <;> simp_all [Nat.coprime_iff_gcd_eq_one]\n      <;>\n      norm_num\n      <;>\n      aesop\n    })\n```",
+      "judgment": {
+        "diagnosis": "The proof has successfully shown that the gcd of a and n is 1, which is the key step to proving a.Coprime n.",
+        "hint": "Use the fact that gcd a n = 1 to conclude a.Coprime n directly.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₅ : a.gcd n = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c34506",
+      "round": 6,
+      "slot": 3,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c34506 : ∀ p : ℕ, Nat.Prime p → (Nat.gcd 18 p ≠ 1 ↔ p = 2 ∨ p = 3)",
+      "prefix": [],
+      "before": [
+        "⊢ ∀ (p : ℕ), Nat.Prime p → (Nat.gcd 18 p ≠ 1 ↔ p = 2 ∨ p = 3)"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\n⊢ Nat.gcd 18 p ≠ 1 ↔ p = 2 ∨ p = 3"
+      ],
+      "original_action": "intro p hp",
+      "generated": "```lean\nintro p hp\n```",
+      "judgment": {
+        "diagnosis": "The theorem is being approached by introducing the variables and hypotheses.",
+        "hint": "Consider analyzing the gcd condition and the properties of prime numbers.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ Nat.gcd 18 p ≠ 1 ↔ p = 2 ∨ p = 3"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c21385",
+      "round": 2,
+      "slot": 3,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c21385 (p : ℕ) (hp : Nat.Prime p)\n    (hp_not_two : p ≠ 2)\n    (f : ℕ → ℕ) (hf : ∀ x, f x = (x : ℕ) / p) :\n      (∑ k in Finset.filter (fun x => x % p = 0) (Finset.range p), f k) ≤ p * (p - 1)",
+      "prefix": [
+        "have h₀ : p > 0 := Nat.Prime.pos hp"
+      ],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nhp_not_two : p ≠ 2\nf : ℕ → ℕ\nhf : ∀ (x : ℕ), f x = x / p\nh₀ : p > 0\n⊢ ∑ k ∈ Finset.filter (fun x => x % p = 0) (Finset.range p), f k ≤ p * (p - 1)"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nhp_not_two : p ≠ 2\nf : ℕ → ℕ\nhf : ∀ (x : ℕ), f x = x / p\nh₀ : p > 0\nh₁ : p ≥ 2\n⊢ ∑ k ∈ Finset.filter (fun x => x % p = 0) (Finset.range p), f k ≤ p * (p - 1)"
+      ],
+      "original_action": "have h₁ : (p : ℕ) ≥ 2 := Nat.Prime.two_le hp",
+      "generated": "```lean\nhave h₁ : (p : ℕ) ≥ 2 := Nat.Prime.two_le hp\n```",
+      "judgment": {
+        "diagnosis": "The proof has added a useful hypothesis about p being at least 2, which may help in bounding the sum.",
+        "hint": "Consider analyzing the filtered sum by examining the values of x that are multiples of p within the range [0, p).",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : p ≥ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c20330",
+      "round": 8,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c20330 (p : ℕ) (hp : Nat.Prime p) (hp : p > 2) : 2^p * (2^p - 1) ≤ (2^p + 1) ^ 2",
+      "prefix": [],
+      "before": [
+        "p : ℕ\nhp✝ : Nat.Prime p\nhp : p > 2\n⊢ 2 ^ p * (2 ^ p - 1) ≤ (2 ^ p + 1) ^ 2"
+      ],
+      "after": [
+        "p : ℕ\nhp✝ : Nat.Prime p\nhp : p > 2\nh₁ : 2 ^ p - 1 ≤ 2 ^ p\n⊢ 2 ^ p * (2 ^ p - 1) ≤ (2 ^ p + 1) ^ 2"
+      ],
+      "original_action": "have h₁ : 2 ^ p - 1 ≤ 2 ^ p:= by\n  exact Nat.sub_le _ _",
+      "generated": "```lean\nhave h₁ : 2 ^ p - 1 ≤ 2 ^ p:= by\n  exact Nat.sub_le _ _\n```",
+      "judgment": {
+        "diagnosis": "A useful inequality has been established to aid in the proof.",
+        "hint": "Use the established inequality h₁ to bound the left-hand side of the main goal.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₁ : 2 ^ p - 1 ≤ 2 ^ p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c6732",
+      "round": 7,
+      "slot": 1,
+      "move": 6,
+      "stratum": "endorsed",
+      "header": "theorem train_c6732 (a b c : ℤ) (h₁ : a ∣ b) (h₂ : b ∣ c)  : a * b ∣ b * c → a ∣ c",
+      "prefix": [],
+      "before": [
+        "a b c : ℤ\nh₁ : a ∣ b\nh₂ : b ∣ c\n⊢ a * b ∣ b * c → a ∣ c"
+      ],
+      "after": [
+        "a b c : ℤ\nh₁ : a ∣ b\nh₂ : b ∣ c\nh : a * b ∣ b * c\n⊢ a ∣ c"
+      ],
+      "original_action": "intro h",
+      "generated": "```lean\nintro h\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced the hypothesis h, which is the premise of the implication.",
+        "hint": "Use the divisibility properties and the given hypotheses h₁ and h₂ to derive the conclusion.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : a * b ∣ b * c"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c20475",
+      "round": 7,
+      "slot": 1,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c20475 (p : ℕ) (hp : Nat.Prime p) (hp1 : Nat.Prime (p+1))\n  : (p ^ (p + 1)) ≠ 1 ∧ ¬ Nat.Prime (p ^ (p + 1))",
+      "prefix": [],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : Nat.Prime (p + 1)\n⊢ p ^ (p + 1) ≠ 1 ∧ ¬Nat.Prime (p ^ (p + 1))"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : Nat.Prime (p + 1)\nh1 : p ≥ 2\n⊢ p ^ (p + 1) ≠ 1 ∧ ¬Nat.Prime (p ^ (p + 1))"
+      ],
+      "original_action": "have h1 : p ≥ 2 := Nat.Prime.two_le hp",
+      "generated": "```lean\nhave h1 : p ≥ 2 := Nat.Prime.two_le hp\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a useful fact that p ≥ 2 based on the primality of p.",
+        "hint": "Next, consider proving that p^(p+1) is not prime by showing it has a divisor other than 1 and itself.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h1 : p ≥ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c15281",
+      "round": 7,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c15281 (n : ℕ) (h₀ : 1 < n) (h₁ : ¬Nat.Prime n) : 2 ≠ Nat.gcd n (n + 2) / 3",
+      "prefix": [],
+      "before": [
+        "n : ℕ\nh₀ : 1 < n\nh₁ : ¬Nat.Prime n\n⊢ 2 ≠ n.gcd (n + 2) / 3"
+      ],
+      "after": [
+        "n : ℕ\nh₀ : 1 < n\nh₁ : ¬Nat.Prime n\nH : 2 = n.gcd (n + 2) / 3\n⊢ False"
+      ],
+      "original_action": "intro H",
+      "generated": "```lean\nintro H\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a contradiction by assuming 2 equals the gcd expression.",
+        "hint": "Consider using properties of gcd and the given conditions to derive a contradiction.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "H : 2 = n.gcd (n + 2) / 3"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c798",
+      "round": 4,
+      "slot": 4,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c798 (G : Type*) [Group G] [Finite G]\n        (hG : Nat.card G = 2)\n       (a : G) : a ^ (2 * 2) = a ^ 3 ↔ orderOf a ∣ 3",
+      "prefix": [
+        "haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩",
+        "have hG' : Nat.card G = 2 := hG"
+      ],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Finite G\nhG : Nat.card G = 2\na : G\nthis : Fact (Nat.Prime 2)\nhG' : Nat.card G = 2\n⊢ a ^ (2 * 2) = a ^ 3 ↔ orderOf a ∣ 3"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Finite G\nhG : Nat.card G = 2\na : G\nthis✝ : Fact (Nat.Prime 2)\nhG' : Nat.card G = 2\nthis : ∀ (x : G), x ^ 2 = 1\n⊢ a ^ (2 * 2) = a ^ 3 ↔ orderOf a ∣ 3"
+      ],
+      "original_action": "have : ∀ x : G, x ^ 2 = 1:= by\n  intro x\n  have hx : x ^ Nat.card G = 1 := by\n    simp [pow_card_eq_one]\n  simp_all",
+      "generated": "```lean\nhave : ∀ x : G, x ^ 2 = 1:= by\n  intro x\n  have hx : x ^ Nat.card G = 1 := by\n    simp [pow_card_eq_one]\n  simp_all\n```",
+      "judgment": {
+        "diagnosis": "A new lemma stating that every element squared equals the identity has been introduced, which may help simplify the main goal.",
+        "hint": "Use the new lemma to simplify the left-hand side of the biconditional.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "this : ∀ (x : G), x ^ 2 = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c9233",
+      "round": 4,
+      "slot": 2,
+      "move": 3,
+      "stratum": "endorsed",
+      "header": "theorem train_c9233 (k : ℕ) (h₁ : 1 < k) (h₂ : 2 ∣ k ^ 2 - 1)  :  (k + 1) ^ (2 * k) ≥ 4 ^ k - 2^k",
+      "prefix": [
+        "have h₂' : 2 ∣ k ^ 2 - 1 := h₂",
+        "have h₃' : k ≠ 0 := by linarith"
+      ],
+      "before": [
+        "k : ℕ\nh₁ : 1 < k\nh₂ h₂' : 2 ∣ k ^ 2 - 1\nh₃' : k ≠ 0\n⊢ (k + 1) ^ (2 * k) ≥ 4 ^ k - 2 ^ k"
+      ],
+      "after": [
+        "k : ℕ\nh₁ : 1 < k\nh₂ h₂' : 2 ∣ k ^ 2 - 1\nh₃' : k ≠ 0\nh₄ : k ≥ 1\n⊢ (k + 1) ^ (2 * k) ≥ 4 ^ k - 2 ^ k"
+      ],
+      "original_action": "have h₄ : k ≥ 1 := by omega",
+      "generated": "```lean\nhave h₄ : k ≥ 1 := by omega\n```",
+      "judgment": {
+        "diagnosis": "The proof has added a new hypothesis that k ≥ 1, which is a useful step towards proving the inequality.",
+        "hint": "Consider using the new hypothesis h₄ : k ≥ 1 to simplify or bound the expressions in the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₄ : k ≥ 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c8631",
+      "round": 8,
+      "slot": 1,
+      "move": 5,
+      "stratum": "endorsed",
+      "header": "theorem train_c8631 (f : ℕ → ℕ) (h₀ : ∀ n, f n = Nat.gcd n (5 + n)) :  ∀ n, f n ≤ n + 5",
+      "prefix": [],
+      "before": [
+        "f : ℕ → ℕ\nh₀ : ∀ (n : ℕ), f n = n.gcd (5 + n)\n⊢ ∀ (n : ℕ), f n ≤ n + 5"
+      ],
+      "after": [
+        "f : ℕ → ℕ\nh₀ : ∀ (n : ℕ), f n = n.gcd (5 + n)\nn : ℕ\n⊢ f n ≤ n + 5"
+      ],
+      "original_action": "intro n",
+      "generated": "```lean\nintro n\n```",
+      "judgment": {
+        "diagnosis": "The goal has been introduced with a new variable n, setting up the context for the inequality to be proven.",
+        "hint": "Use the hypothesis h₀ to substitute f n with n.gcd (n + 5) and then apply properties of gcd to establish the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ f n ≤ n + 5"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c2192",
+      "round": 2,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c2192 (G : Type*) [Group G] [Fintype G]\n     (h₁ : Nat.card G ∣ 2) (a : G) :  a^4 = 1 ↔ a = a⁻¹ ∧ ∀ x y : G, x * y * x * y = 1",
+      "prefix": [
+        "have h₂ : Fintype.card G ∣ 2 := by simp_all [Nat.card_eq_fintype_card]",
+        "have h₃ : ∀ x : G, x ^ 2 = 1 := by\n  intro x\n  have : x ^ Fintype.card G = 1 := by\n    apply pow_card_eq_one\n  rw [Nat.dvd_prime Nat.prime_two] at h₂\n  rcases h₂ with (h₂ | h₂) <;> simp_all",
+        "constructor",
+        "intro h",
+        "constructor",
+        "have h₄ : a = a⁻¹ := by\n  have h₅ : a ^ 2 = 1 := h₃ a\n  simp_all [pow_two, mul_eq_one_iff_inv_eq]",
+        "exact h₄",
+        "intro x y",
+        "have h₄ : (x * y) ^ 2 = 1 := h₃ (x * y)",
+        "have h₅ : x * y * (x * y) = 1 := by\n  simp_all [pow_two]",
+        "simp_all [mul_assoc]"
+      ],
+      "before": [
+        "case mpr\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nh₁ : Nat.card G ∣ 2\na : G\nh₂ : Fintype.card G ∣ 2\nh₃ : ∀ (x : G), x ^ 2 = 1\n⊢ (a = a⁻¹ ∧ ∀ (x y : G), x * y * x * y = 1) → a ^ 4 = 1"
+      ],
+      "after": [
+        "case mpr.intro\nG : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nh₁ : Nat.card G ∣ 2\na : G\nh₂ : Fintype.card G ∣ 2\nh₃ : ∀ (x : G), x ^ 2 = 1\nh_ge : a = a⁻¹\nh_fun : ∀ (x y : G), x * y * x * y = 1\n⊢ a ^ 4 = 1"
+      ],
+      "original_action": "rintro ⟨h_ge, h_fun⟩",
+      "generated": "```lean\nrintro ⟨h_ge, h_fun⟩\n```",
+      "judgment": {
+        "diagnosis": "The proof is attempting to show the right-to-left implication of the biconditional by using the given properties of the group and the hypothesis that all elements squared equal 1.",
+        "hint": "Use the fact that a^2 = 1 to simplify a^4 and show it equals 1.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ a ^ 4 = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c35049",
+      "round": 5,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c35049 :\n  ∀ x y : ℤ, x > 0 → y > 0 → 3 * x^2 - 8 * y^2 + 3 * (x * y)^2 = 2008 →\n  (Even x ∨ Odd y)",
+      "prefix": [],
+      "before": [
+        "⊢ ∀ (x y : ℤ), x > 0 → y > 0 → 3 * x ^ 2 - 8 * y ^ 2 + 3 * (x * y) ^ 2 = 2008 → Even x ∨ Odd y"
+      ],
+      "after": [
+        "x y : ℤ\nhx : x > 0\nhy : y > 0\nh : 3 * x ^ 2 - 8 * y ^ 2 + 3 * (x * y) ^ 2 = 2008\n⊢ Even x ∨ Odd y"
+      ],
+      "original_action": "intro x y hx hy h",
+      "generated": "```lean\nintro x y hx hy h\n```",
+      "judgment": {
+        "diagnosis": "The theorem has been introduced with variables and hypotheses, setting up the goal to prove the disjunction.",
+        "hint": "Consider analyzing the equation modulo 2 to explore properties of Even and Odd numbers.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : 3 * x ^ 2 - 8 * y ^ 2 + 3 * (x * y) ^ 2 = 2008"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c24966",
+      "round": 7,
+      "slot": 4,
+      "move": 2,
+      "stratum": "endorsed",
+      "header": "theorem train_c24966 (p : ℕ) [Fact (Nat.Prime p)]  (h₀ : 4 ≤ p) :   (p : ℕ) ^ 2 ≤ p.factorial * (2 * p - 1)",
+      "prefix": [],
+      "before": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\nh₀ : 4 ≤ p\n⊢ p ^ 2 ≤ p ! * (2 * p - 1)"
+      ],
+      "after": [
+        "p : ℕ\ninst✝ : Fact (Nat.Prime p)\nh₀ : 4 ≤ p\nh₂ : Nat.Prime p\n⊢ p ^ 2 ≤ p ! * (2 * p - 1)"
+      ],
+      "original_action": "have h₂ : p.Prime := Fact.out",
+      "generated": "```lean\nhave h₂ : p.Prime := Fact.out\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced the prime nature of p, which is a useful step towards proving the inequality.",
+        "hint": "Use the prime nature of p to analyze the factorial and the inequality.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₂ : Nat.Prime p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c23896",
+      "round": 3,
+      "slot": 2,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c23896 (p : ℕ) (h₀ : Nat.Prime p) (h₁ : ∃ x : ℕ, x ≠ 0 ∧ p^x = 9) :\n       p = 3",
+      "prefix": [
+        "obtain ⟨x, ⟨h₁, h₂⟩⟩ := h₁"
+      ],
+      "before": [
+        "case intro.intro\np : ℕ\nh₀ : Nat.Prime p\nx : ℕ\nh₁ : x ≠ 0\nh₂ : p ^ x = 9\n⊢ p = 3"
+      ],
+      "after": [
+        "case intro.intro\np : ℕ\nh₀ : Nat.Prime p\nx : ℕ\nh₁ : x ≠ 0\nh₂ : p ^ x = 9\nh₃ : p ≥ 2\n⊢ p = 3"
+      ],
+      "original_action": "have h₃ : p ≥ 2 := Nat.Prime.two_le h₀",
+      "generated": "```lean\nhave h₃ : p ≥ 2 := Nat.Prime.two_le h₀\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a new hypothesis that p ≥ 2, which is a useful property given the context of prime numbers and the equation p^x = 9.",
+        "hint": "Use the new hypothesis h₃ : p ≥ 2 along with the equation p^x = 9 to deduce possible values for p and x.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₃ : p ≥ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c26345",
+      "round": 4,
+      "slot": 4,
+      "move": 1,
+      "stratum": "endorsed",
+      "header": "theorem train_c26345 (p n : ℕ) (hp :   p.Prime) (hp1 : p ≠ 2) (hp2 : 2 < p) :   (p^n)^p ≠ 4^p",
+      "prefix": [
+        "intro heq"
+      ],
+      "before": [
+        "p n : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nhp2 : 2 < p\nheq : (p ^ n) ^ p = 4 ^ p\n⊢ False"
+      ],
+      "after": [
+        "p n : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nhp2 : 2 < p\nheq : (p ^ n) ^ p = 4 ^ p\nh1 : p ≥ 2\n⊢ False"
+      ],
+      "original_action": "have h1 : p ≥ 2 := hp.two_le",
+      "generated": "```lean\nhave h1 : p ≥ 2 := hp.two_le\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a useful fact about p being greater than or equal to 2, which is a step toward contradiction.",
+        "hint": "Consider using the given prime properties and inequalities to derive a contradiction from the equality (p^n)^p = 4^p.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h1 : p ≥ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c36227",
+      "round": 5,
+      "slot": 3,
+      "move": 2,
+      "stratum": "other_witness",
+      "header": "theorem train_c36227 :\n  ∃ y : ℕ, y > 0 ∧\n    (7^3 : ℕ) ∣ (3^y * 5^y - 1) ∧\n    (∀ z : ℕ, 0 < z ∧ z < y → ¬(7^3 : ℕ) ∣ (3^z * 5^z - 1)) ∧\n    y = 49",
+      "prefix": [],
+      "before": [
+        "⊢ ∃ y > 0, 7 ^ 3 ∣ 3 ^ y * 5 ^ y - 1 ∧ (∀ (z : ℕ), 0 < z ∧ z < y → ¬7 ^ 3 ∣ 3 ^ z * 5 ^ z - 1) ∧ y = 49"
+      ],
+      "after": [
+        "case h\n⊢ 49 > 0 ∧ 7 ^ 3 ∣ 3 ^ 49 * 5 ^ 49 - 1 ∧ (∀ (z : ℕ), 0 < z ∧ z < 49 → ¬7 ^ 3 ∣ 3 ^ z * 5 ^ z - 1) ∧ 49 = 49"
+      ],
+      "original_action": "use 49",
+      "generated": "```lean\nuse 49\n```",
+      "judgment": {
+        "diagnosis": "The proof has advanced by splitting the goal into a case for y = 49.",
+        "hint": "Verify the divisibility condition for y = 49 and the universal quantifier for z < 49.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ 49 > 0 ∧ 7 ^ 3 ∣ 3 ^ 49 * 5 ^ 49 - 1 ∧ (∀ (z : ℕ), 0 < z ∧ z < 49 → ¬7 ^ 3 ∣ 3 ^ z * 5 ^ z - 1) ∧ 49 = 49"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c32307",
+      "round": 2,
+      "slot": 4,
+      "move": 1,
+      "stratum": "zero_witness",
+      "header": "theorem train_c32307 :\n  ∀ (a : ℕ), a > 0 → ∃ (k : ℕ), 5 ∣ ((a + 2 * k)^2 + 1) ∧ ¬ Nat.Prime ((a + 2 * k)^2 + 1)",
+      "prefix": [
+        "intro a ha"
+      ],
+      "before": [
+        "a : ℕ\nha : a > 0\n⊢ ∃ k, 5 ∣ (a + 2 * k) ^ 2 + 1 ∧ ¬Nat.Prime ((a + 2 * k) ^ 2 + 1)"
+      ],
+      "after": [
+        "case h\na : ℕ\nha : a > 0\n⊢ 5 ∣ (a + 2 * 0) ^ 2 + 1 ∧ ¬Nat.Prime ((a + 2 * 0) ^ 2 + 1)"
+      ],
+      "original_action": "use 0",
+      "generated": "```lean\nuse 0\n```",
+      "judgment": {
+        "diagnosis": "The proof attempt has introduced a specific case with k = 0, simplifying the goal to a concrete expression.",
+        "hint": "Evaluate the simplified expression to check if it satisfies the divisibility and non-prime conditions.",
+        "confidence": "medium",
+        "progress": "useful_advance",
+        "evidence": "⊢ 5 ∣ (a + 2 * 0) ^ 2 + 1 ∧ ¬Nat.Prime ((a + 2 * 0) ^ 2 + 1)"
+      },
+      "original_bonus": 0.0,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c18579",
+      "round": 6,
+      "slot": 4,
+      "move": 2,
+      "stratum": "other_witness",
+      "header": "theorem train_c18579 (p : ℕ) (hp : 0 < p)  : ∀ M : ℕ, ∃ q : ℕ, q > p ∧ q > M ∧ Nat.Coprime p q ∧ (q ^ 9 : ℕ) ≠ p^8",
+      "prefix": [
+        "intro M"
+      ],
+      "before": [
+        "p : ℕ\nhp : 0 < p\nM : ℕ\n⊢ ∃ q > p, q > M ∧ p.Coprime q ∧ q ^ 9 ≠ p ^ 8"
+      ],
+      "after": [
+        "case h\np : ℕ\nhp : 0 < p\nM : ℕ\n⊢ p * (M + 1) ^ 2 > p ∧ p * (M + 1) ^ 2 > M ∧ p.Coprime (p * (M + 1) ^ 2) ∧ (p * (M + 1) ^ 2) ^ 9 ≠ p ^ 8"
+      ],
+      "original_action": "use p * (M + 1)^2",
+      "generated": "```lean\nuse p * (M + 1)^2\n```",
+      "judgment": {
+        "diagnosis": "The proof move introduces a candidate q as p * (M + 1)^2 and splits the goal into subgoals.",
+        "hint": "Verify the coprimality condition and the inequality (q^9 ≠ p^8) for the constructed q.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ p * (M + 1) ^ 2 > p ∧ p * (M + 1) ^ 2 > M ∧ p.Coprime (p * (M + 1) ^ 2) ∧ (p * (M + 1) ^ 2) ^ 9 ≠ p ^ 8"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c29147",
+      "round": 2,
+      "slot": 1,
+      "move": 1,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c29147 : (∀ (G : Type*) [Group G] [Fintype G] (hG : Nat.card G = 5), (∃ (g : G), g ≠ 1)  ↔ IsCyclic G ∧ Nat.Prime (Nat.card G))",
+      "prefix": [
+        "intro G _ _ hG"
+      ],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G = 5\n⊢ (∃ g, g ≠ 1) ↔ IsCyclic G ∧ Nat.Prime (Nat.card G)"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG this : Nat.card G = 5\n⊢ (∃ g, g ≠ 1) ↔ IsCyclic G ∧ Nat.Prime (Nat.card G)"
+      ],
+      "original_action": "have : Nat.card G = 5 := hG",
+      "generated": "```lean\nhave : Nat.card G = 5 := hG\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced the hypothesis hG as a new variable, which may be useful for further reasoning.",
+        "hint": "Use the hypothesis hG to leverage the fact that the group has order 5, which is a prime number.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "hG this : Nat.card G = 5"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c6025",
+      "round": 8,
+      "slot": 4,
+      "move": 4,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c6025 (a b : ℤ) (h₁ : 0 < a ∧ 0 < b) (h₂ : a^4 - b^4 = 1) : a ≡ b^3 [ZMOD a] ↔ a ∣ 1",
+      "prefix": [],
+      "before": [
+        "a b : ℤ\nh₁ : 0 < a ∧ 0 < b\nh₂ : a ^ 4 - b ^ 4 = 1\n⊢ a ≡ b ^ 3 [ZMOD a] ↔ a ∣ 1"
+      ],
+      "after": [
+        "a b : ℤ\nh₁ : 0 < a ∧ 0 < b\nh₂ h₄ : a ^ 4 - b ^ 4 = 1\n⊢ a ≡ b ^ 3 [ZMOD a] ↔ a ∣ 1"
+      ],
+      "original_action": "have h₄ : a^4 - b^4 = 1 := by simpa [h₂] using h₂",
+      "generated": "```lean\nhave h₄ : a^4 - b^4 = 1 := by simpa [h₂] using h₂\n```",
+      "judgment": {
+        "diagnosis": "The proof step introduced a redundant hypothesis.",
+        "hint": "Consider removing the redundant hypothesis h₄.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₂ h₄ : a ^ 4 - b ^ 4 = 1"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c11546",
+      "round": 7,
+      "slot": 3,
+      "move": 1,
+      "stratum": "other_witness",
+      "header": "theorem train_c11546 (n : ℕ) (hn : 0 < n) (hn2 : Odd n) (h2 : n ≠ 1)  : ∃ k : ℕ, k ≠ 0 ∧ (1 / k) ≤ n / (n - 1)",
+      "prefix": [],
+      "before": [
+        "n : ℕ\nhn : 0 < n\nhn2 : Odd n\nh2 : n ≠ 1\n⊢ ∃ k, k ≠ 0 ∧ 1 / k ≤ n / (n - 1)"
+      ],
+      "after": [
+        "case h\nn : ℕ\nhn : 0 < n\nhn2 : Odd n\nh2 : n ≠ 1\n⊢ 2 ≠ 0 ∧ 1 / 2 ≤ n / (n - 1)"
+      ],
+      "original_action": "use 2",
+      "generated": "```lean\nuse 2\n```",
+      "judgment": {
+        "diagnosis": "The proof attempt has introduced a case for k = 2 and is now trying to prove the goal for this specific value.",
+        "hint": "Verify whether the inequality 1/2 ≤ n/(n - 1) holds for the given conditions on n.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "⊢ 2 ≠ 0 ∧ 1 / 2 ≤ n / (n - 1)"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c37403",
+      "round": 2,
+      "slot": 3,
+      "move": 1,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c37403 {G : Type*} [Group G] [Fintype G]\n        (hG : Nat.card G ∣ 2) :\n       ∀ x : G, x ^ 4 = 1 ↔ ∀ x : G, x⁻¹ = x^3",
+      "prefix": [
+        "intro x"
+      ],
+      "before": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G ∣ 2\nx : G\n⊢ x ^ 4 = 1 ↔ ∀ (x : G), x⁻¹ = x ^ 3"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : Nat.card G ∣ 2\nx : G\nh : Nat.card G ∣ 2\n⊢ x ^ 4 = 1 ↔ ∀ (x : G), x⁻¹ = x ^ 3"
+      ],
+      "original_action": "have h : Nat.card G ∣ 2 := hG",
+      "generated": "```lean\nhave h : Nat.card G ∣ 2 := hG\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a redundant hypothesis h that duplicates hG.",
+        "hint": "Remove the redundant hypothesis h.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h : Nat.card G ∣ 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c36577",
+      "round": 8,
+      "slot": 3,
+      "move": 1,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c36577 {G : Type*} [CommGroup G] [Finite G]\n (hG : Nat.card G = 2)\n {a : G} : orderOf a ∣ 2 ↔ a = a⁻¹ ∧ ∃ (g : G), orderOf g = 2",
+      "prefix": [],
+      "before": [
+        "G : Type u_1\ninst✝¹ : CommGroup G\ninst✝ : Finite G\nhG : Nat.card G = 2\na : G\n⊢ orderOf a ∣ 2 ↔ a = a⁻¹ ∧ ∃ g, orderOf g = 2"
+      ],
+      "after": [
+        "G : Type u_1\ninst✝¹ : CommGroup G\ninst✝ : Finite G\nhG : Nat.card G = 2\na : G\nthis : Nat.card G = 2\n⊢ orderOf a ∣ 2 ↔ a = a⁻¹ ∧ ∃ g, orderOf g = 2"
+      ],
+      "original_action": "have : Nat.card G = 2 := hG",
+      "generated": "```lean\nhave : Nat.card G = 2 := hG\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced the hypothesis hG as a new fact, which is useful for further reasoning.",
+        "hint": "Use the fact that the order of an element divides the order of the group, which is 2 in this case.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "this : Nat.card G = 2"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c20875",
+      "round": 8,
+      "slot": 4,
+      "move": 1,
+      "stratum": "duplicate_fact",
+      "header": "theorem train_c20875 (p : ℕ) (hp : Nat.Prime p) (hp1 : p ≠ 2) (n : ℕ) (hn : n ≥ 4) : ∃ (f : ℕ → ℕ),\n    f 0 = 1 ∧ (∀ m, f (m + 1) = p * f m) ∧ n ^ 2 ≤ f n * n !",
+      "prefix": [],
+      "before": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nn : ℕ\nhn : n ≥ 4\n⊢ ∃ f, f 0 = 1 ∧ (∀ (m : ℕ), f (m + 1) = p * f m) ∧ n ^ 2 ≤ f n * n !"
+      ],
+      "after": [
+        "p : ℕ\nhp : Nat.Prime p\nhp1 : p ≠ 2\nn : ℕ\nhn : n ≥ 4\nh₀ : Nat.Prime p\n⊢ ∃ f, f 0 = 1 ∧ (∀ (m : ℕ), f (m + 1) = p * f m) ∧ n ^ 2 ≤ f n * n !"
+      ],
+      "original_action": "have h₀ : p.Prime := by assumption",
+      "generated": "```lean\nhave h₀ : p.Prime := by assumption\n```",
+      "judgment": {
+        "diagnosis": "The proof has introduced a redundant hypothesis about the primality of p.",
+        "hint": "Consider removing the redundant h₀ hypothesis as it does not contribute to the proof.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "h₀ : Nat.Prime p"
+      },
+      "original_bonus": 0.2,
+      "horizon": 5
+    },
+    {
+      "problem_id": "c4760",
+      "round": 6,
+      "slot": 1,
+      "move": 6,
+      "stratum": "zero_witness",
+      "header": "theorem train_c4760 (a : ℤ) : ∃ k : ℕ, (a^2) % 4 = k^2 % 4",
+      "prefix": [
+        "norm_cast"
+      ],
+      "before": [
+        "a : ℤ\n⊢ ∃ k, a ^ 2 % 4 = ↑(k ^ 2 % 4)"
+      ],
+      "after": [
+        "case h\na : ℤ\n⊢ a ^ 2 % 4 = ↑(0 ^ 2 % 4)"
+      ],
+      "original_action": "use 0",
+      "generated": "```lean\nuse 0\n```",
+      "judgment": {
+        "diagnosis": "The proof attempt uses 0 as a candidate for k, simplifying the goal to check if a^2 % 4 equals 0^2 % 4.",
+        "hint": "Consider the possible values of a^2 % 4 for integers a and verify if 0 is a valid candidate for k.",
+        "confidence": "high",
+        "progress": "useful_advance",
+        "evidence": "a ^ 2 % 4 = ↑(0 ^ 2 % 4)"
+      },
+      "original_bonus": 0.0,
+      "horizon": 5
+    }
+  ]
+}

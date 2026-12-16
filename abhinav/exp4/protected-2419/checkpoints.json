@@ -1,0 +1,18 @@
+{
+  "sft": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final",
+    "sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887"
+  },
+  "revised_teacher": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/revised-2405/round-08/teacher.safetensors",
+    "sha256": "2262d18d8d29118ed12cf160c6406bb11240840b77c4a085405df10c0ce364fc"
+  },
+  "terminal_only": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397/round-08/terminal.safetensors",
+    "sha256": "b7957e41a8ec20d774a1afc9a477b2913450f3707b9f12a4431968f75e16a1e2"
+  },
+  "sft_controls": [
+    "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/protected-test-2303",
+    "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/protected-test-setup-2306"
+  ]
+}

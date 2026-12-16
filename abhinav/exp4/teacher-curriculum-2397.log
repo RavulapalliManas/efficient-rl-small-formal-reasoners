@@ -1,0 +1,155 @@
+{"event": "curriculum", "counts": {"late_prefix": 64, "short_prefix": 64, "theorem_start": 128}, "resume_after": 0}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{"event": "rollout", "round": 1, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 1, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.64it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.60it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.64it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.40it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.02it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"event": "round_complete", "round": 1, "phase": "late_prefix", "arm": "terminal", "states": 32, "attempts": 128, "completed": 29, "teacher_positive": 0, "outcomes": {"changed": 136, "rejected": 245, "unchanged_or_repeated": 4, "format_error": 62, "accepted": 29}, "censored": {}, "informative_groups": 8, "loss": -2.015709400868218, "gradient_norm": 1.6576805114746094}
+{"event": "round_complete", "round": 1, "phase": "late_prefix", "arm": "teacher", "states": 32, "attempts": 128, "completed": 29, "teacher_positive": 47, "outcomes": {"changed": 136, "rejected": 245, "unchanged_or_repeated": 4, "format_error": 62, "accepted": 29}, "censored": {}, "informative_groups": 20, "loss": -2.3033612698382058, "gradient_norm": 1.981885313987732}
+{"event": "rollout", "round": 2, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 2, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.65it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.64it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.67it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.44it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.06it/s]
+{"event": "round_complete", "round": 2, "phase": "late_prefix", "arm": "terminal", "states": 32, "attempts": 128, "completed": 14, "teacher_positive": 0, "outcomes": {"rejected": 267, "format_error": 42, "changed": 179, "accepted": 14}, "censored": {}, "informative_groups": 8, "loss": -1.398820563146728, "gradient_norm": 2.0302207469940186}
+{"event": "round_complete", "round": 2, "phase": "late_prefix", "arm": "teacher", "states": 32, "attempts": 128, "completed": 15, "teacher_positive": 59, "outcomes": {"rejected": 267, "format_error": 37, "changed": 183, "accepted": 15}, "censored": {}, "informative_groups": 23, "loss": -1.5677472291863523, "gradient_norm": 2.205578565597534}
+{"event": "rollout", "round": 3, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 3, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.63it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.63it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.66it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.44it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.05it/s]
+{"event": "round_complete", "round": 3, "phase": "short_prefix", "arm": "terminal", "states": 32, "attempts": 128, "completed": 10, "teacher_positive": 0, "outcomes": {"format_error": 79, "rejected": 445, "changed": 201, "unchanged_or_repeated": 3, "accepted": 10}, "censored": {}, "informative_groups": 4, "loss": -1.3249524857383221, "gradient_norm": 1.8953827619552612}
+{"event": "round_complete", "round": 3, "phase": "short_prefix", "arm": "teacher", "states": 32, "attempts": 128, "completed": 9, "teacher_positive": 52, "outcomes": {"format_error": 89, "rejected": 435, "changed": 201, "accepted": 9, "unchanged_or_repeated": 2}, "censored": {}, "informative_groups": 19, "loss": -1.5693315193966555, "gradient_norm": 1.9780055284500122}
+{"event": "rollout", "round": 4, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 4, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.64it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.64it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.67it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.45it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.06it/s]
+{"event": "round_complete", "round": 4, "phase": "short_prefix", "arm": "terminal", "states": 32, "attempts": 128, "completed": 11, "teacher_positive": 0, "outcomes": {"format_error": 105, "changed": 200, "accepted": 11, "rejected": 425, "unchanged_or_repeated": 3}, "censored": {}, "informative_groups": 8, "loss": -2.5675699462553894, "gradient_norm": 2.4170756340026855}
+{"event": "round_complete", "round": 4, "phase": "short_prefix", "arm": "teacher", "states": 32, "attempts": 128, "completed": 11, "teacher_positive": 56, "outcomes": {"format_error": 107, "changed": 197, "accepted": 11, "rejected": 428, "unchanged_or_repeated": 3}, "censored": {}, "informative_groups": 17, "loss": -3.985278283649677, "gradient_norm": 2.8881728649139404}
+{"event": "rollout", "round": 5, "arm": "terminal", "processed": 5, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "terminal", "processed": 8, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "terminal", "processed": 16, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "terminal", "processed": 24, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "terminal", "processed": 32, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "teacher", "processed": 8, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "teacher", "processed": 16, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "teacher", "processed": 24, "censored": {"c27852": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 5, "arm": "teacher", "processed": 32, "censored": {"c27852": "terminal: TimeoutError"}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.62it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.55it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.61it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.82it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.40it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.01it/s]
+{"event": "round_complete", "round": 5, "phase": "theorem_start", "arm": "terminal", "states": 31, "attempts": 124, "completed": 14, "teacher_positive": 0, "outcomes": {"changed": 228, "accepted": 14, "rejected": 580, "format_error": 98, "unchanged_or_repeated": 3}, "censored": {"c27852": "terminal: TimeoutError"}, "informative_groups": 9, "loss": -6.757200712723716, "gradient_norm": 3.4975712299346924}
+{"event": "round_complete", "round": 5, "phase": "theorem_start", "arm": "teacher", "states": 31, "attempts": 124, "completed": 13, "teacher_positive": 39, "outcomes": {"changed": 239, "accepted": 13, "rejected": 576, "format_error": 91, "unchanged_or_repeated": 3}, "censored": {"c27852": "terminal: TimeoutError"}, "informative_groups": 20, "loss": -6.739727483702154, "gradient_norm": 3.5994374752044678}
+{"event": "rollout", "round": 6, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 6, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.64it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.64it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.67it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.87it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.45it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.06it/s]
+{"event": "round_complete", "round": 6, "phase": "theorem_start", "arm": "terminal", "states": 32, "attempts": 128, "completed": 14, "teacher_positive": 0, "outcomes": {"changed": 251, "accepted": 14, "rejected": 623, "format_error": 66, "unchanged_or_repeated": 7}, "censored": {}, "informative_groups": 6, "loss": -2.540710530173328, "gradient_norm": 2.9273648262023926}
+{"event": "round_complete", "round": 6, "phase": "theorem_start", "arm": "teacher", "states": 32, "attempts": 128, "completed": 11, "teacher_positive": 59, "outcomes": {"changed": 241, "accepted": 11, "rejected": 639, "format_error": 71, "unchanged_or_repeated": 5}, "censored": {}, "informative_groups": 20, "loss": -5.271430919073962, "gradient_norm": 3.696272134780884}
+{"event": "rollout", "round": 7, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 7, "arm": "terminal", "processed": 13, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "terminal", "processed": 16, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "terminal", "processed": 24, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "terminal", "processed": 32, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "teacher", "processed": 8, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "teacher", "processed": 16, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "teacher", "processed": 24, "censored": {"c8998": "terminal: TimeoutError"}}
+{"event": "rollout", "round": 7, "arm": "teacher", "processed": 32, "censored": {"c8998": "terminal: TimeoutError"}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.64it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.63it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.66it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.45it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.06it/s]
+{"event": "round_complete", "round": 7, "phase": "theorem_start", "arm": "terminal", "states": 31, "attempts": 124, "completed": 6, "teacher_positive": 0, "outcomes": {"rejected": 562, "changed": 273, "format_error": 99, "accepted": 6, "unchanged_or_repeated": 2}, "censored": {"c8998": "terminal: TimeoutError"}, "informative_groups": 5, "loss": -2.8748884751694277, "gradient_norm": 2.305781126022339}
+{"event": "round_complete", "round": 7, "phase": "theorem_start", "arm": "teacher", "states": 31, "attempts": 124, "completed": 6, "teacher_positive": 61, "outcomes": {"rejected": 554, "changed": 278, "format_error": 102, "accepted": 6, "unchanged_or_repeated": 2}, "censored": {"c8998": "terminal: TimeoutError"}, "informative_groups": 18, "loss": -3.1816433972528557, "gradient_norm": 2.2555882930755615}
+{"event": "rollout", "round": 8, "arm": "terminal", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "terminal", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "terminal", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "terminal", "processed": 32, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "teacher", "processed": 8, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "teacher", "processed": 16, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "teacher", "processed": 24, "censored": {}}
+{"event": "rollout", "round": 8, "arm": "teacher", "processed": 32, "censored": {}}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.64it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.63it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.66it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.41it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.03it/s]
+{"event": "round_complete", "round": 8, "phase": "theorem_start", "arm": "terminal", "states": 32, "attempts": 128, "completed": 5, "teacher_positive": 0, "outcomes": {"format_error": 81, "rejected": 608, "changed": 295, "accepted": 5, "unchanged_or_repeated": 9}, "censored": {}, "informative_groups": 4, "loss": -1.1764022401766852, "gradient_norm": 1.7204689979553223}
+{"event": "round_complete", "round": 8, "phase": "theorem_start", "arm": "teacher", "states": 32, "attempts": 128, "completed": 5, "teacher_positive": 75, "outcomes": {"format_error": 71, "rejected": 623, "changed": 297, "accepted": 5, "unchanged_or_repeated": 6}, "censored": {}, "informative_groups": 22, "loss": -2.3792473652820263, "gradient_norm": 2.27156925201416}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+base: problems 1–24, move 4/16
+base: problems 1–24, move 8/16
+base: problems 1–24, move 12/16
+base: problems 1–24, move 16/16
+{"arm": "base", "panel_processed": 24, "eligible": 24, "solved_so_far": 3}
+base: problems 25–48, move 4/16
+base: problems 25–48, move 8/16
+base: problems 25–48, move 12/16
+base: problems 25–48, move 16/16
+{"arm": "base", "panel_processed": 48, "eligible": 48, "solved_so_far": 13}
+base: problems 49–72, move 4/16
+base: problems 49–72, move 8/16
+base: problems 49–72, move 12/16
+base: problems 49–72, move 16/16
+{"arm": "base", "panel_processed": 72, "eligible": 72, "solved_so_far": 18}
+base: problems 73–96, move 4/16
+base: problems 73–96, move 8/16
+base: problems 73–96, move 12/16
+base: problems 73–96, move 16/16
+{"arm": "base", "panel_processed": 96, "eligible": 96, "solved_so_far": 28}
+trained: problems 1–24, move 4/16
+trained: problems 1–24, move 8/16
+trained: problems 1–24, move 12/16
+trained: problems 1–24, move 16/16
+{"arm": "trained", "panel_processed": 24, "eligible": 24, "solved_so_far": 3}
+trained: problems 25–48, move 4/16
+trained: problems 25–48, move 8/16
+trained: problems 25–48, move 12/16
+trained: problems 25–48, move 16/16
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 13}
+trained: problems 49–72, move 4/16
+trained: problems 49–72, move 8/16
+trained: problems 49–72, move 12/16
+trained: problems 49–72, move 16/16
+{"arm": "trained", "panel_processed": 72, "eligible": 72, "solved_so_far": 19}
+trained: problems 73–96, move 4/16
+trained: problems 73–96, move 8/16
+trained: problems 73–96, move 12/16
+trained: problems 73–96, move 16/16
+{"arm": "trained", "panel_processed": 96, "eligible": 96, "solved_so_far": 27}
+sft: problems 1–24, move 4/16
+sft: problems 1–24, move 8/16
+sft: problems 1–24, move 12/16
+sft: problems 1–24, move 16/16
+{"arm": "sft", "panel_processed": 24, "eligible": 24, "solved_so_far": 5}
+sft: problems 25–48, move 4/16
+sft: problems 25–48, move 8/16
+sft: problems 25–48, move 12/16
+sft: problems 25–48, move 16/16
+{"arm": "sft", "panel_processed": 48, "eligible": 48, "solved_so_far": 16}
+sft: problems 49–72, move 4/16
+sft: problems 49–72, move 8/16
+sft: problems 49–72, move 12/16
+sft: problems 49–72, move 16/16
+{"arm": "sft", "panel_processed": 72, "eligible": 72, "solved_so_far": 22}
+sft: problems 73–96, move 4/16
+sft: problems 73–96, move 8/16
+sft: problems 73–96, move 12/16
+sft: problems 73–96, move 16/16
+{"arm": "sft", "panel_processed": 96, "eligible": 96, "solved_so_far": 31}
+{"panel_size": 96, "model_paths": {"base": "/tmp/lean-rl256-2397.mEAj2z/terminal", "trained": "/tmp/lean-rl256-2397.mEAj2z/teacher", "sft": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final"}, "scores": {"base": {"root_rejections": [], "action_outcomes": {"rejected": 1955, "changed": 1507, "format_error": 548, "accepted": 60, "no_progress": 15, "cycle": 8}, "eligible": 96, "pass_at_1": 0.1875, "pass_at_4": 0.2916666666666667, "solved_at_1": ["c13675", "c16450", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26035", "c30775", "c32160", "c35194", "c35831", "c36770", "c5633", "c6123", "c9587"], "solved_at_4": ["c13675", "c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37110", "c37657", "c5590", "c5633", "c6123", "c6648", "c9587"]}, "trained": {"root_rejections": [], "action_outcomes": {"rejected": 1863, "changed": 1508, "format_error": 573, "accepted": 63, "no_progress": 13, "cycle": 6}, "eligible": 96, "pass_at_1": 0.16666666666666666, "pass_at_4": 0.28125, "solved_at_1": ["c16450", "c20226", "c20797", "c20816", "c23157", "c24444", "c24698", "c26035", "c30775", "c32160", "c35194", "c35831", "c36770", "c37657", "c5590", "c9587"], "solved_at_4": ["c15077", "c16391", "c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37110", "c37657", "c5590", "c6648", "c9587"]}, "sft": {"root_rejections": [], "action_outcomes": {"rejected": 1942, "changed": 1510, "format_error": 542, "accepted": 65, "no_progress": 4, "cycle": 1}, "eligible": 96, "pass_at_1": 0.20833333333333334, "pass_at_4": 0.3229166666666667, "solved_at_1": ["c16450", "c17877", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26035", "c30775", "c32160", "c35194", "c35831", "c36770", "c37657", "c37766", "c38580", "c6123", "c9587"], "solved_at_4": ["c15077", "c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24225", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30518", "c30775", "c32160", "c33936", "c34510", "c35194", "c3537", "c35831", "c36770", "c37657", "c37766", "c38580", "c5590", "c6123", "c6648", "c9587"]}}, "both_solved_at_4": ["c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37110", "c37657", "c5590", "c6648", "c9587"], "seconds": 3105.5000376217067, "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit", "production_checker_loaded": false, "new_live_lean_timeout": 120}

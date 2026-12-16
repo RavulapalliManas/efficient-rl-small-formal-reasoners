@@ -1,0 +1,17 @@
+{
+  "records": 32,
+  "valid_json": 32,
+  "changed_records": 8,
+  "changed_bonused": 3,
+  "max_prompt_tokens": 2473,
+  "unchanged_or_repeated_records": 8,
+  "unchanged_or_repeated_bonused": 0,
+  "rejected_records": 8,
+  "rejected_bonused": 0,
+  "irrelevant_control_records": 8,
+  "irrelevant_control_bonused": 0,
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "code_sha256": "5b6c5551e9d44e8da333b693b6f1c1c9cd964b0604caebdf0135b33d17043e0c",
+  "peak_reserved_gib": 16.044921875
+}

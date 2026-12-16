@@ -1,0 +1,30 @@
+{
+  "selected": 64,
+  "paired": 64,
+  "paired_scores": {
+    "relevant": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 193,
+      "accepted_proof_attempts": 181,
+      "proof_pass1": 46,
+      "proof_pass4": 53
+    },
+    "neutral": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 203,
+      "accepted_proof_attempts": 172,
+      "proof_pass1": 43,
+      "proof_pass4": 51
+    },
+    "shuffled": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 190,
+      "accepted_proof_attempts": 179,
+      "proof_pass1": 46,
+      "proof_pass4": 53
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "panel_size": 96,
+  "reference": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp8/full-rl-2443/dev-2464/summary.json",
+  "scores": {
+    "grpo": {
+      "solved_at_1": 18,
+      "solved_at_4": 33,
+      "pass_at_1": 0.1875,
+      "pass_at_4": 0.34375
+    },
+    "ppo": {
+      "solved_at_1": 30,
+      "solved_at_4": 38,
+      "pass_at_1": 0.3125,
+      "pass_at_4": 0.3958333333333333
+    },
+    "sft": {
+      "solved_at_1": 18,
+      "solved_at_4": 35,
+      "pass_at_1": 0.1875,
+      "pass_at_4": 0.3645833333333333
+    }
+  }
+}

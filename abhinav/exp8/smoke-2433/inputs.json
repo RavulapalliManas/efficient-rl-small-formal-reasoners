@@ -1,0 +1,156 @@
+{
+  "source": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/run-2379/inputs.json",
+  "source_sha256": "b87d7d2edafad9740e465c2af0515427f31c57ee5d7f74e59eac65a74ccdaa20",
+  "checkpoint": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/run-2313/student/final",
+  "weights_sha256": "5021de177046f905043b89ab37df4cfb7118ad50ae57c25ba86cc82770065c98",
+  "settings": {
+    "base": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final",
+    "base_weights_sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887",
+    "audit": {
+      "records": 32,
+      "valid_json": 32,
+      "changed_records": 8,
+      "changed_bonused": 3,
+      "max_prompt_tokens": 2473,
+      "unchanged_or_repeated_records": 8,
+      "unchanged_or_repeated_bonused": 0,
+      "rejected_records": 8,
+      "rejected_bonused": 0,
+      "irrelevant_control_records": 8,
+      "irrelevant_control_bonused": 0,
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "code_sha256": "5b6c5551e9d44e8da333b693b6f1c1c9cd964b0604caebdf0135b33d17043e0c",
+      "peak_reserved_gib": 16.044921875
+    },
+    "rounds": 3,
+    "groups_per_round": 8,
+    "tries": 4,
+    "max_tokens": 128,
+    "seed": 2404,
+    "learning_rate": 3e-05,
+    "train_trace_sha256": "b8ac8463f60322d860e27055ef416f25a8d96d549caf47f3e352607cda314cca",
+    "cases": [
+      {
+        "problem_id": "c39744",
+        "step": 2,
+        "proof_id": "c39744_p0"
+      },
+      {
+        "problem_id": "c25860",
+        "step": 4,
+        "proof_id": "c25860_p0"
+      },
+      {
+        "problem_id": "c18166",
+        "step": 6,
+        "proof_id": "c18166_p0"
+      },
+      {
+        "problem_id": "c9434",
+        "step": 1,
+        "proof_id": "c9434_p0"
+      },
+      {
+        "problem_id": "c17201",
+        "step": 3,
+        "proof_id": "c17201_p0"
+      },
+      {
+        "problem_id": "c27946",
+        "step": 1,
+        "proof_id": "c27946_p0"
+      },
+      {
+        "problem_id": "c17822",
+        "step": 5,
+        "proof_id": "c17822_p0"
+      },
+      {
+        "problem_id": "c16385",
+        "step": 3,
+        "proof_id": "c16385_p0"
+      },
+      {
+        "problem_id": "c22372",
+        "step": 2,
+        "proof_id": "c22372_p0"
+      },
+      {
+        "problem_id": "c34368",
+        "step": 1,
+        "proof_id": "c34368_p0"
+      },
+      {
+        "problem_id": "c15311",
+        "step": 3,
+        "proof_id": "c15311_p0"
+      },
+      {
+        "problem_id": "c22766",
+        "step": 3,
+        "proof_id": "c22766_p0"
+      },
+      {
+        "problem_id": "c22101",
+        "step": 3,
+        "proof_id": "c22101_p1"
+      },
+      {
+        "problem_id": "c12010",
+        "step": 3,
+        "proof_id": "c12010_p0"
+      },
+      {
+        "problem_id": "c11548",
+        "step": 5,
+        "proof_id": "c11548_p0"
+      },
+      {
+        "problem_id": "c31861",
+        "step": 2,
+        "proof_id": "c31861_p0"
+      },
+      {
+        "problem_id": "c33044",
+        "step": 3,
+        "proof_id": "c33044_p0"
+      },
+      {
+        "problem_id": "c832",
+        "step": 8,
+        "proof_id": "c832_p0"
+      },
+      {
+        "problem_id": "c21397",
+        "step": 2,
+        "proof_id": "c21397_p0"
+      },
+      {
+        "problem_id": "c25046",
+        "step": 3,
+        "proof_id": "c25046_p0"
+      },
+      {
+        "problem_id": "c25925",
+        "step": 2,
+        "proof_id": "c25925_p0"
+      },
+      {
+        "problem_id": "c30931",
+        "step": 3,
+        "proof_id": "c30931_p0"
+      },
+      {
+        "problem_id": "c9200",
+        "step": 7,
+        "proof_id": "c9200_p0"
+      },
+      {
+        "problem_id": "c27386",
+        "step": 1,
+        "proof_id": "c27386_p0"
+      }
+    ]
+  }
+}

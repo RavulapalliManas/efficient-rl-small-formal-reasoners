@@ -1,0 +1,39 @@
+{
+  "round": 7,
+  "phase": "theorem_start",
+  "states": 31,
+  "verified_proofs": 13,
+  "attempts": 124,
+  "action_outcomes": {
+    "changed": 303,
+    "accepted": 13,
+    "rejected": 498,
+    "unchanged_or_repeated": 7,
+    "format_error": 102
+  },
+  "optimizer_passes": [
+    {
+      "pass_number": 1,
+      "policy_loss": 0.05378914525687336,
+      "value_loss": 0.09658511575206247,
+      "actor_gradient_norm": 0.037237461656332016,
+      "critic_gradient_norm": 8.862504959106445,
+      "gradient_norm": 8.86258316040039,
+      "clipped_tokens": 0,
+      "policy_tokens": 37634,
+      "max_behavior_replay_error": 0.0
+    },
+    {
+      "pass_number": 2,
+      "policy_loss": 0.05370807874527192,
+      "value_loss": 0.09401943651591274,
+      "actor_gradient_norm": 0.029408011585474014,
+      "critic_gradient_norm": 6.094081401824951,
+      "gradient_norm": 6.094152450561523,
+      "clipped_tokens": 1,
+      "policy_tokens": 37634
+    }
+  ],
+  "seconds": 1333.3,
+  "peak_cuda_gib": 5.456
+}

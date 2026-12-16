@@ -1,0 +1,16 @@
+{
+  "round": 3,
+  "states": 32,
+  "phase": "short_prefix",
+  "informative_groups": 9,
+  "loss": -1.6044079978528316,
+  "gradient_norm": 3.749990940093994,
+  "outcomes": {
+    "completed": 18,
+    "rejected": 349,
+    "format_error": 96,
+    "changed": 258,
+    "accepted": 18,
+    "unchanged_or_repeated": 2
+  }
+}

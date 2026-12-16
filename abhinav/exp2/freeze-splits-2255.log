@@ -1,0 +1,43 @@
+{
+  "train_problems": 36298,
+  "inferred_families": 35970,
+  "family_holdout_problems": 400,
+  "family_holdout_families": 393,
+  "unseen_holdout_problems": 64,
+  "unseen_source_families": 64,
+  "eligible_within_families": 282,
+  "quarantined_problems": 6,
+  "remaining_train_problems": 35828,
+  "combined_holdout_problems": 464,
+  "dev_problems": 493,
+  "test_problems": 7188,
+  "overlap_candidates_before_quarantine": {
+    "exact_ids": 0,
+    "aliases": 0,
+    "normalized_statements": 4
+  },
+  "remaining_protected_overlap": 0
+}
+	Command being timed: "/raid/home/abhinav_hari/.venvs/lean-prover-b200/bin/python -u freeze_train_splits.py --train repo/data/exp031_splits_v4/train.jsonl.gz --dev repo/data/exp031_splits_v4/dev.jsonl --test repo/data/exp031_splits_v4/test_pool.jsonl --output frozen-splits-20261201"
+	User time (seconds): 20.62
+	System time (seconds): 0.25
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 644676
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 176787
+	Voluntary context switches: 1
+	Involuntary context switches: 48
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

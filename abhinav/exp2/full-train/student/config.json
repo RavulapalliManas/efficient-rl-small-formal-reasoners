@@ -1,0 +1,42 @@
+{
+  "seed": 20261201,
+  "learning_rate": 1e-05,
+  "warmup_ratio": 0.0,
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum": 8,
+  "max_length": 2048,
+  "max_action_tokens": 256,
+  "gradient_checkpointing": true,
+  "logging_steps": 745,
+  "eval_steps": 14909,
+  "eval_rows": 1166,
+  "max_steps": -1,
+  "milestone_steps": [
+    3728,
+    7455,
+    11182
+  ],
+  "train_rows": 119265,
+  "train_total_tokens": 68671610,
+  "milestones": [
+    {
+      "percent": 25,
+      "optimizer_step": 3728
+    },
+    {
+      "percent": 50,
+      "optimizer_step": 7455
+    },
+    {
+      "percent": 75,
+      "optimizer_step": 11182
+    },
+    {
+      "percent": 100,
+      "optimizer_step": 14909
+    }
+  ],
+  "train_sha256": "b8ac8463f60322d860e27055ef416f25a8d96d549caf47f3e352607cda314cca",
+  "val_sha256": "90e8dcd1579d33f8db1f01981ba79166fb703e0c67770ada612e1dcd2fe7f489"
+}

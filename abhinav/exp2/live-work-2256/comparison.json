@@ -1,0 +1,16 @@
+{
+  "examples": 36,
+  "proofs": 8,
+  "models": {
+    "base": {
+      "mean_answer_token_loss": 1.4073069514557957,
+      "answer_token_accuracy": 0.7054313099041534,
+      "answer_tokens": 1565
+    },
+    "tuned": {
+      "mean_answer_token_loss": 0.8006277603844103,
+      "answer_token_accuracy": 0.7955271565495208,
+      "answer_tokens": 1565
+    }
+  }
+}

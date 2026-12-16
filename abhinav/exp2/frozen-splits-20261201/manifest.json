@@ -1,0 +1,70 @@
+{
+  "purpose": "deterministic EXP-031 TRAIN-only production candidate holdouts; not DEV/test",
+  "seed": 310031,
+  "inputs": {
+    "train": {
+      "path": "repo/data/exp031_splits_v4/train.jsonl.gz",
+      "sha256": "f8f00f7cafd9306d5b747e8c83f04120dde956e216dcd8e1e54affc248273c65",
+      "problems": 36298
+    },
+    "dev_audit_only": {
+      "path": "repo/data/exp031_splits_v4/dev.jsonl",
+      "sha256": "44a67e71a698dcc57a5490eda351e31453e478c1b439b7ed3d76241bb4e40c17",
+      "problems": 493
+    },
+    "test_audit_only": {
+      "path": "repo/data/exp031_splits_v4/test_pool.jsonl",
+      "sha256": "e1988901d1f9ae50214e6dda6e9ecf5eddff46684864f895f8644b243dbdfddd",
+      "problems": 7188
+    }
+  },
+  "method": {
+    "family_signals": [
+      "row IDs plus merged/source/alias IDs",
+      "exact token-normalized statement",
+      "same specific declaration name in reference proof",
+      "token 3-shingle Jaccard >= 0.82, blocked by shingles occurring in <=40 rows"
+    ],
+    "selection": "seeded randomized exact subset-sum over whole inferred family sizes, then seeded sample of one individual problem per remaining family of size >=2",
+    "limits": [
+      "Approximate family inference can miss related theorems with materially different statements or merge unrelated theorems sharing substantial text.",
+      "Reference proof declaration names are a heuristic and are not semantic equivalence labels.",
+      "Common shingles are deliberately ignored, reducing broad false links but potentially missing families.",
+      "A problem may participate in only one connected-component family; transitive similarity can enlarge a family."
+    ],
+    "audit": "TRAIN checked against DEV and all protected test-pool variants for exact IDs, aliases and normalized statements. Entire overlapping inferred families are quarantined."
+  },
+  "counts": {
+    "train_problems": 36298,
+    "inferred_families": 35970,
+    "family_holdout_problems": 400,
+    "family_holdout_families": 393,
+    "unseen_holdout_problems": 64,
+    "unseen_source_families": 64,
+    "eligible_within_families": 282,
+    "quarantined_problems": 6,
+    "remaining_train_problems": 35828,
+    "combined_holdout_problems": 464,
+    "dev_problems": 493,
+    "test_problems": 7188,
+    "overlap_candidates_before_quarantine": {
+      "exact_ids": 0,
+      "aliases": 0,
+      "normalized_statements": 4
+    },
+    "remaining_protected_overlap": 0
+  },
+  "artifact_sha256": {
+    "excluded_ids.json": "8611da1c0c0ca08f920d08d897a9ce310555e257a655f6946959e192d9dc3285",
+    "families.jsonl": "4197adf49610e0cf8a57f210bc8082b158d69be4767479e4056311183fd02a51",
+    "family_holdout.json": "c4ae5c10369e4257abf3d4c5e0a5bd126638819774299a1aa5d74f2524d53213",
+    "heldout_ids.json": "41ef4d438ec9e2ebb666937fe14fe19a9e0ab53a15e2b02addd4ff8e5a87eb7a",
+    "quarantine_ids.json": "108e81c4bce553caba91f919f64a81f084a82378ef3812f4ebefd4253577b1a0",
+    "unseen_holdout.json": "eda4523909192c97ac87cab675091a245c8ed736509ac0d3c057b15fc1a43ed3"
+  },
+  "artifacts": [
+    "heldout_ids.json (combined explicit IDs)",
+    "family_holdout.json (whole-family IDs and membership)",
+    "unseen_holdout.json (64 individual IDs and source family IDs)"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "trace_sha256": {
+    "verified_traces.jsonl:0": "e737809763a2a53aae947f782c18e828ba30130ccdce0b2b13821d2cad85a965",
+    "verified_traces.jsonl:1": "bee1669a72b025568725248fdfaf41f3a8a4e3ca5b1d501671cc42102a792dd5"
+  },
+  "checks": {
+    "theorems_probed": 56,
+    "steps_replayed": 219,
+    "exact_prompt_matches": 210,
+    "closed_in_live_repl": 55,
+    "closed_nested_in_live_repl": 34,
+    "exported_proofs": 51,
+    "longest_row_tokens": 1238,
+    "match": 52,
+    "steps_with_state_mismatch": 10,
+    "state_mismatch": 3,
+    "replay_error": 1,
+    "proofs_excluded_for_token_budget": 4,
+    "fit_proofs": 43,
+    "fit_rows": 169,
+    "monitor_proofs": 8,
+    "monitor_rows": 36,
+    "monitor_families": 8,
+    "fit_families": 43
+  },
+  "production_checker_loaded": false,
+  "nested_selected": 34
+}

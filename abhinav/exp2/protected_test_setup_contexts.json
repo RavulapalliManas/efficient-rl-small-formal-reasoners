@@ -1,0 +1,2955 @@
+{
+  "original_panel_sha256": "f5a5b7f745c101d38d507defe7f3373b498cb93c6b84ca41ee99b5c95506115e",
+  "sources": {
+    "formalmath": {
+      "revision": "8eea2550",
+      "sha256": "4497c68a209c0591b58283257156876873ea800ab10649965c071c25100a22c9"
+    },
+    "proverbench": {
+      "revision": "3b9f0670",
+      "sha256": "37974883580aa0f4ab053b3e4748170eb90c3bd439e9acdbece4fd896338e1f7"
+    },
+    "putnambench": {
+      "revision": "a635813f",
+      "sha256": "046ad05c7acb6cdd6bbb40fe44b6bcc9f351caa5eb9458ed49e0b62e9f7d5337"
+    }
+  },
+  "contexts": {
+    "r1122": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_734"
+    },
+    "r1150": {
+      "prefix": "def f (n : ℕ) := match n with\n| 0 => 1\n| 1 => 0\n| 2 => 1\n| 3 => 0\n| 4 => 1\n| 5 => 0\n| n + 6 => (f n + f (n + 1) + f (n + 2) + f (n + 3) + f (n + 4) + f (n + 5)) % 10\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_653"
+    },
+    "r1161": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_613"
+    },
+    "r1171": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_594"
+    },
+    "r1187": {
+      "prefix": "open Real\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_375"
+    },
+    "r1215": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_246"
+    },
+    "r1217": {
+      "prefix": "def f (n : ℕ) : ℕ := match n with\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => f (n + 1) + f n\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_244"
+    },
+    "r1223": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_233"
+    },
+    "r1257": {
+      "prefix": "def f (k : ℕ) := 2^(2^k) + 1\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_161"
+    },
+    "r1260": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_157"
+    },
+    "r1267": {
+      "prefix": "def S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_141"
+    },
+    "r1278": {
+      "prefix": "def S : ℕ → Set ℕ\n| n => (Nat.divisors n)\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_101"
+    },
+    "r1279": {
+      "prefix": "def isGood (C : Finset ℕ) : Prop :=\n  ∀ k, ∃ a ∈ C, ∃ b ∈ C, a ≠ b ∧ ¬Nat.Coprime (a + k) (b + k)\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_99"
+    },
+    "r1281": {
+      "prefix": "open Finset Real Nat\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_92"
+    },
+    "r1285": {
+      "prefix": "def f (n : ℕ) : ℕ := (Nat.digits 10 n).toFinset.card\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2071"
+    },
+    "r1310": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1588"
+    },
+    "r1311": {
+      "prefix": "open Finset\n\ndef tau : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1864"
+    },
+    "r1352": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2076"
+    },
+    "r1355": {
+      "prefix": "def isLoose (n : ℕ) := n.divisors.card = 6 ∧ ∀ a ∈ n.divisors, ∀ b ∈ n.divisors, a < b → b ≥ 2 * a\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1405"
+    },
+    "r1357": {
+      "prefix": "open Finset\n\ndef phi_factorial (n : ℕ) := ∏ i ∈ (Icc 1 n).filter (fun x => Nat.Coprime x n), i\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1404"
+    },
+    "r1375": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1358"
+    },
+    "r1384": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1343"
+    },
+    "r1387": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1366"
+    },
+    "r1422": {
+      "prefix": "def f (n : ℕ) := (Nat.digits 2 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1208"
+    },
+    "r1424": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_25"
+    },
+    "r1431": {
+      "prefix": "open Finset\n\ndef tau (x : ℕ) := x.divisors.card\n\nabbrev seq (k : ℕ)(hk : 2 ≤ k) : ℕ → ℕ\n| 0 => k\n| n + 1 => tau (seq k hk n)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4234"
+    },
+    "r1438": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4230"
+    },
+    "r1469": {
+      "prefix": "def f : ℕ → ℚ\n| 0 => 0\n| 1 => 3 / 2\n| n + 2 => (5 / 2) * f (n + 1) - f n\n\nopen Real\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4140"
+    },
+    "r1475": {
+      "prefix": "open Finset\n\ndef S : Set ℕ := {x | x.Prime ∧ x ≤ 26}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4172"
+    },
+    "r1478": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_420"
+    },
+    "r1523": {
+      "prefix": "open Nat\n\ndef Solution := {(a, b, p) : ℕ × ℕ × ℕ | a > 0 ∧ b > 0 ∧ p.Prime ∧ a ^ p = b ! + p}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4194"
+    },
+    "r1550": {
+      "prefix": "open Finset\n\ndef solution_set := {(x, y) : ℕ × ℕ | x > 0 ∧ y > 0 ∧ Nat.Coprime (2 * x - 1) (2 * y + 1) ∧ (x + y) ∣ (4 * x * y + 1)}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4043"
+    },
+    "r1577": {
+      "prefix": "def isLusophon (n : ℕ) : Prop :=\n  n ∈ Finset.Icc 100 999 ∧ ∃ k, k^2 = n + (100 * (n % 10) + 10 * ((n / 10) % 10) + (n / 100))\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4016"
+    },
+    "r1581": {
+      "prefix": "open Nat\n\ndef solutionSet : Set (ℕ × ℕ × ℕ) := {(0, 0, 2), (1, 1, 2), (2, 2, 3)}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4013"
+    },
+    "r1593": {
+      "prefix": "def S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4006"
+    },
+    "r1607": {
+      "prefix": "open Nat\n\ndef isGood (n : ℕ) := ∀ d ∈ Nat.digits 10 (n ^ 2), Odd d\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4216"
+    },
+    "r1609": {
+      "prefix": "open Finset\n\ndef property (k : ℕ) := ∃ A : Fin k → Set ℕ,\n    (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧\n    (∀ n ≥ 15, ∀ i, ∃ a ∈ A i, ∃ b ∈ A i, a ≠ b ∧ a + b = n)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3993"
+    },
+    "r1614": {
+      "prefix": "open Finset\n\ndef s : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4326"
+    },
+    "r1628": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_694"
+    },
+    "r1647": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_672"
+    },
+    "r1655": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "u-math_663"
+    },
+    "r1656": {
+      "prefix": "open Finset\n\ndef solution_set : Set (ℕ × ℕ) := {(m, n) | ¬(m ∣ n) ∧ ¬(n ∣ m)}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3905"
+    },
+    "r1661": {
+      "prefix": "def d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3903"
+    },
+    "r1666": {
+      "prefix": "open Nat\n\ndef property_3960 (n : ℕ) : Prop :=\n  let d := n.divisors.sort LE.le\n  let k := d.length\n  ∀ i ∈ Finset.range (k - 2), d[i]! ∣ d[i + 1]! + d[i + 2]!\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3960"
+    },
+    "r1687": {
+      "prefix": "open Finset\n\ndef solution_set : Set ℕ := {n | ∃ m, (2^n - 1) ∣ (m^2 + 9)}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3882"
+    },
+    "r1704": {
+      "prefix": "open Nat\n\ndef f (x : ℕ) := x * 5\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4335"
+    },
+    "r1713": {
+      "prefix": "def SolutionSet : Set (ℤ × ℤ) := {(0, 0), (-588, 784), (588, 784)}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4085"
+    },
+    "r1716": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "u-math_1008"
+    },
+    "r1721": {
+      "prefix": "def is_palindrome (n : ℕ) := Nat.digits 10 n = List.reverse (Nat.digits 10 n)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4206"
+    },
+    "r1735": {
+      "prefix": "open Real\n\nnoncomputable def sumOfSquares (n : ℕ) : ℕ := ∑ k in Finset.Icc 1 n, k ^ 2\n",
+      "source": "formalmath",
+      "name": "omni_theorem_131"
+    },
+    "r1736": {
+      "prefix": "def isGood (M : ℕ) := ∃ a b c d : ℕ, M ≤ a ∧ a < b ∧ b ≤ c ∧ c < d ∧ d ≤ M + 49 ∧ a * d = b * c\n",
+      "source": "formalmath",
+      "name": "omni_theorem_103"
+    },
+    "r1741": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_89"
+    },
+    "r1744": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_113"
+    },
+    "r1753": {
+      "prefix": "open Finset\n\ndef sol := {(2, 2)} ∪ {((i + 1)^2 + 1, (i + 2)^2 + 1) | i : ℕ}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_57"
+    },
+    "r1756": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_54"
+    },
+    "r1757": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_59"
+    },
+    "r1759": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_39"
+    },
+    "r1766": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_85"
+    },
+    "r1810": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1219"
+    },
+    "r1859": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5532"
+    },
+    "r1865": {
+      "prefix": "open Nat\n\ndef property (a : ℕ) : Prop :=\n  ∃ N, ∀ n, N ≤ n → (a ^ (2 ^ n)) % 100 = (a ^ (2 ^ (n + 1))) % 100\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5397"
+    },
+    "r1874": {
+      "prefix": "open Nat\n\ndef S : Set ℕ := {n : ℕ | n ≠ 0 ∧ (2 * n) % (Nat.totient n) = 0}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5622"
+    },
+    "r1875": {
+      "prefix": "def squirrels (n : ℕ) : ℕ := match n with\n| 0 => 1\n| k + 1 => 2 * squirrels k + 2019\n\ndef rabbits (n : ℕ) : ℕ := match n with\n| 0 => 1\n| k + 1 => 4 * rabbits k - 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5380"
+    },
+    "r1883": {
+      "prefix": "def isWeird (n : ℕ) := ¬(n ∣ Nat.factorial (n - 2))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5374"
+    },
+    "r1885": {
+      "prefix": "def S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5372"
+    },
+    "r1897": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5335"
+    },
+    "r1903": {
+      "prefix": "def is_palindrome (n : ℕ) := Nat.digits 10 n = List.reverse (Nat.digits 10 n)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5328"
+    },
+    "r1910": {
+      "prefix": "def f (n : ℕ) : ℕ := ((Nat.primeFactors n).filter fun x ↦ x < 6).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5763"
+    },
+    "r1921": {
+      "prefix": "def is_primer (n : ℕ) := n.primeFactors.card.Prime\n\ndef is_primest (n : ℕ) :=\n  ∃ k, n.primeFactors.card = k ∧ is_primer k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5277"
+    },
+    "r1935": {
+      "prefix": "def card (n : ℕ) : Finset ℕ := Finset.Icc 1 n\n\ndef prod (s : Finset ℕ) : ℕ :=\n  s.prod id\n\ndef property (n : ℕ) : Prop :=\n  ∀ m > 0, ∃ t ⊆ card n, 100 ∣ prod t - m\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5950"
+    },
+    "r1937": {
+      "prefix": "open Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5957"
+    },
+    "r1943": {
+      "prefix": "open Nat\n\ndef f (x : ℕ) := x^2 + x + 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5988"
+    },
+    "r1951": {
+      "prefix": "def is_perfect_power (n : ℕ) := ∃ a k, 1 ≤ a ∧ k ≥ 2 ∧ n = a ^ k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6039"
+    },
+    "r1958": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5204"
+    },
+    "r1961": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6077"
+    },
+    "r1971": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5170"
+    },
+    "r1974": {
+      "prefix": "open Nat Set\n\ndef s : Finset ℕ := {1^1, 2^2, 3^3, 4^4, 5^5, 6^6, 7^7, 8^8, 9^9, 10^10}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6147"
+    },
+    "r1977": {
+      "prefix": "def isCubicSquare (n : ℕ) := ∃ a b, 0 < a ∧ 0 < b ∧ n = Nat.gcd (a^2) (b^3)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5138"
+    },
+    "r1978": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6155"
+    },
+    "r1984": {
+      "prefix": "def isLoose (n : ℕ) : Prop :=\n  n.divisors.card = 6 ∧ ∀ a ∈ n.divisors, ∀ b ∈ n.divisors, a < b → b ≥ 2 * a\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6222"
+    },
+    "r1999": {
+      "prefix": "open Finset\n\ndef s7 : ℕ → ℕ\n| n => (Nat.digits 7 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5089"
+    },
+    "r2005": {
+      "prefix": "def is_powerful (k : ℕ) : Prop :=\n  ∃ p q r s t : ℕ, p > 0 ∧ q > 0 ∧ r > 0 ∧ s > 0 ∧ t > 0 ∧ p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ p ≠ t ∧ q ≠ r ∧ q ≠ s ∧ q ≠ t ∧ r ≠ s ∧ r ≠ t ∧ s ≠ t ∧ k % (p^2) = 0 ∧ k % (q^3) = 0 ∧ k % (r^5) = 0 ∧ k % (s^7) = 0 ∧ k % (t^11) = 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5073"
+    },
+    "r2021": {
+      "prefix": "open Nat\n\ndef isGood (n : ℕ) (k : ℕ) : Prop :=\n  ∃ y z, n = y * 10 ^ (Nat.digits 10 z).length + z ∧ y = k * z\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3880"
+    },
+    "r2023": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_700"
+    },
+    "r2028": {
+      "prefix": "def base_2298 (x y : ℤ) : Prop := x^2 + 73 = y^2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2298"
+    },
+    "r2048": {
+      "prefix": "open Nat\n\ndef REF_BASE : ℕ := 2014\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2415"
+    },
+    "r2068": {
+      "prefix": "open scoped BigOperators\n\ndef is_admissible (A : Set ℤ) : Prop :=\n  ∀ x ∈ A, ∀ y ∈ A, ∀ k : ℤ, x^2 + k * x * y + y^2 ∈ A\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2265"
+    },
+    "r2076": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9983"
+    },
+    "r2078": {
+      "prefix": "def Belgium (p x y : ℕ) : Prop :=\n  p.Prime ∧ x > 0 ∧ y > 0 ∧ ∃ k l, x^(p-1)+y = p^k ∧ x+y^(p-1) = p^l\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8416"
+    },
+    "r2094": {
+      "prefix": "open Nat\n\ndef ref (n m : ℕ) := n.Prime ∧ m.Prime ∧ n ∣ (5 ^ m + 1) ∧ m ∣ (5 ^ n + 1)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2420"
+    },
+    "r2099": {
+      "prefix": "def is_quadratic (a : ℕ → ℤ) : Prop :=\n  ∀ i, |a i - a (i - 1)| = i ^ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9976"
+    },
+    "r2110": {
+      "prefix": "def ref (n : ℕ) : List ℕ := Nat.digits 10 (n ^ 2)\n\ndef isOdd (l : List ℕ) : Prop :=\n  l.all (Odd ·)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_607"
+    },
+    "r2116": {
+      "prefix": "def d : ℕ → ℕ\n| k => (Nat.divisors k).card\n\ndef s : ℕ → ℕ\n| k => (Nat.digits 10 k).sum\n\ndef is_amusing (n : ℕ) := ∃ k, 0 < k ∧ d k = n ∧ s k = n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_606"
+    },
+    "r2129": {
+      "prefix": "def other_566884 (a b : ℤ) : Prop := (a + 1) * (b - 1) = a ^ 2 * b ^ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2435"
+    },
+    "r2135": {
+      "prefix": "open Nat BigOperators\n\ndef propertyP : ℕ → Prop :=\n  fun n => ∀ a, n ∣ a^n - 1 → n^2 ∣ a^n - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9886"
+    },
+    "r2145": {
+      "prefix": "def S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_578"
+    },
+    "r2149": {
+      "prefix": "def is_radical (n : ℕ) := Nat.Prime (2^n - 1)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3770"
+    },
+    "r2152": {
+      "prefix": "def pa(p : ℕ × ℕ) := 3 ^ p.1 - 7 ^ p.2 = 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3066"
+    },
+    "r2156": {
+      "prefix": "open scoped EuclideanGeometry\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2227"
+    },
+    "r2176": {
+      "prefix": "def ref (m n : ℕ) := 3 * 2 ^ m + 1 = n ^ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2465"
+    },
+    "r2179": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) : Prop :=\n  ∃ a : Fin n → ℤ, (∀ i, 0 < a i) ∧ (∑ i, a i ^ 2) ∣ (∑ i, a i) ^ 2 - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2203"
+    },
+    "r2186": {
+      "prefix": "def ref (n : ℕ) := (Nat.digits 10 n).length = 12 ∧\n    (Nat.digits 10 n).all (fun d => d = 1 ∨ d = 5 ∨ d = 9) ∧\n    37 ∣ n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_567"
+    },
+    "r2200": {
+      "prefix": "def u : ℕ → ℤ\n| 0 => 1\n| 1 => 1\n| n + 2 => 4 * u (n + 1) - u n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2471"
+    },
+    "r2203": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2184"
+    },
+    "r2225": {
+      "prefix": "def is_balanced (V : Finset (EuclideanSpace ℝ (Fin 2))) : Prop :=\n  V.Nonempty ∧ ∀ A ∈ V, ∀ B ∈ V, A ≠ B → ∃ C ∈ V, dist A C = dist B C\n\ndef is_center_free (V : Finset (EuclideanSpace ℝ (Fin 2))) : Prop :=\n  ∀ A ∈ V, ∀ B ∈ V, ∀ C ∈ V, A ≠ B ∧ A ≠ C ∧ B ≠ C → ¬∃ P ∈ V, dist P A = dist P B ∧ dist P B = dist P C\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8511"
+    },
+    "r2243": {
+      "prefix": "open Function\n\ndef is_k_good (k : ℕ) : Prop :=\n  ∃ f : ℕ+ → ℕ+, ∀ m n, m ≠ n → Nat.gcd (f m + n) (f n + m) ≤ k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8525"
+    },
+    "r2246": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) := 4 * n - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_545"
+    },
+    "r2249": {
+      "prefix": "def isKGood (k : ℕ) (f : ℕ → ℕ) : Prop :=\n  ∀ m n, m > 0 → n > 0 → m ≠ n → Nat.gcd (f m + n) (f n + m) ≤ k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8526"
+    },
+    "r2263": {
+      "prefix": "open Nat Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2165"
+    },
+    "r2267": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8534"
+    },
+    "r2285": {
+      "prefix": "open Nat\n\ndef REF_BASE (n : ℕ) := ∃ r c, r * c = n ∧ r > 0 ∧ c > 0 ∧\n  ∃ t : Fin r → Fin c → ℕ,\n    (∀ i j, t i j > 0 ∧ t i j ∣ n) ∧\n    (∀ i j k l, i ≠ k → j ≠ l → t i j ≠ t k l) ∧\n    (∃ s : ℕ, ∀ i, ∑ j : Fin c, t i j = s) ∧\n    (∃ s : ℕ, ∀ j, ∑ i : Fin r, t i j = s)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8544"
+    },
+    "r2303": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8577"
+    },
+    "r2311": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2130"
+    },
+    "r2320": {
+      "prefix": "def S : ℕ → ℕ\n| x => (Nat.digits 10 x).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2502"
+    },
+    "r2327": {
+      "prefix": "def constraint (s : Finset ℕ) : Prop :=\n  s.card > 0 ∧\n  (∀ m ∈ s, m > 0) ∧\n  ∃ r c : ℕ, r * c = s.card ∧\n  ∃ t : Fin r → Fin c → ℕ,\n    (∀ i j, t i j ∈ s) ∧\n    (∀ i j k, i ≠ k → t i j ≠ t k j) ∧\n    (∀ i j k, j ≠ k → t i j ≠ t i k) ∧\n    ∃ x y : ℤ, (∀ i, ∑ j : Fin c, t i j = x) ∧\n    (∀ j, ∑ i : Fin r, t i j = y)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8592"
+    },
+    "r2331": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3131"
+    },
+    "r2340": {
+      "prefix": "open Polynomial GCDMonoid\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3598"
+    },
+    "r2346": {
+      "prefix": "def isGood (a : Fin 3 → Fin 3 → ℕ) : Prop :=\n  (∀ i j, a i j > 0)\n  ∧ a 0 0 = 1\n  ∧ a 2 2 = 2009\n  ∧ (∀ i j, j + 1 < 3 → a i j ∣ a i (j + 1))\n  ∧ (∀ i j, i + 1 < 3 → a i j ∣ a (i + 1) j)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3567"
+    },
+    "r2353": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2112"
+    },
+    "r2354": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_489"
+    },
+    "r2355": {
+      "prefix": "def ggt (m n : ℕ) : ℕ := Nat.gcd m n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3140"
+    },
+    "r2359": {
+      "prefix": "def is_superbe (k : ℕ) := ∃ m n a : ℕ, 0 < m ∧ 0 < n ∧ 0 < a ∧ 5 ^ m + 63 * n + 49 = a ^ k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2108"
+    },
+    "r2361": {
+      "prefix": "def S : Set ℝ := {x | -1 < x}\n\ndef imo5 (f : ℝ → ℝ) : Prop :=\n  (∀ x ∈ S, ∀ y ∈ S, f (x + f y + x * f y) = y + f x + y * f x) ∧\n  StrictMonoOn (fun x => f x / x) (Set.Ioo (-1) 0) ∧\n  StrictMonoOn (fun x => f x / x) (Set.Ioi 0)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9928"
+    },
+    "r2368": {
+      "prefix": "def ref (n : ℕ) : Prop :=\n  ∀ a : ℤ, a ^ (n + 1) ≡ a [ZMOD n]\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2511"
+    },
+    "r2373": {
+      "prefix": "open Nat\n\ndef im (a b : ℕ) : Prop :=\n  a > 0 ∧ b.Prime ∧ ∃ x, x^2 = b^a + a^4\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9243"
+    },
+    "r2374": {
+      "prefix": "def isWobbly (n : ℕ) := (Nat.digits 10 n).length > 0 ∧\n    (∀ i, i < (Nat.digits 10 n).length → ((i % 2 = 0 ∧ (Nat.digits 10 n)[i]! ≠ 0) ∨ (i % 2 ≠ 0 ∧ (Nat.digits 10 n)[i]! = 0))) ∧\n    (Nat.digits 10 n)[0]! ≠ 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9927"
+    },
+    "r2381": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8660"
+    },
+    "r2384": {
+      "prefix": "open Nat BigOperators\n\ndef REF (n : ℕ) := ∀ p, p.Prime ∧ p ∣ n^6 - 1 → p ∣ (n^3 - 1) ∨ p ∣ (n^2 - 1)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_479"
+    },
+    "r2392": {
+      "prefix": "def τ : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5488"
+    },
+    "r2396": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9222"
+    },
+    "r2421": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8685"
+    },
+    "r2443": {
+      "prefix": "open Finset\nopen Classical\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8698"
+    },
+    "r2444": {
+      "prefix": "open Polynomial\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_287"
+    },
+    "r2446": {
+      "prefix": "def ref (x y z t : ℕ) := 2^x * 3^y + 5^z = 7^t\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2030"
+    },
+    "r2466": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2545"
+    },
+    "r2468": {
+      "prefix": "open GCDMonoid (gcd lcm)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_264"
+    },
+    "r2478": {
+      "prefix": "def ref (n k : ℕ) : Prop :=\n  n > 0 ∧ k > 0 ∧ n ≠ k ∧ ∃ s : ℕ, 0 < s ∧ (s * n).divisors.card = (s * k).divisors.card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8751"
+    },
+    "r2483": {
+      "prefix": "def is_dsum (s : Finset ℕ) := ∀ n ∈ s, n ∣ (∑ m ∈ s, m)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9900"
+    },
+    "r2498": {
+      "prefix": "def overweight (n : ℕ) := n.divisors.card ≥ 3 ∧ n.divisors.card < 4\n\ndef obese (n : ℕ) := n.divisors.card ≥ 4\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3480"
+    },
+    "r2512": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2551"
+    },
+    "r2517": {
+      "prefix": "def σ (n : ℕ) := ∑ d ∈ Nat.divisors n, d\n",
+      "source": "formalmath",
+      "name": "aime_all_2021_I_14"
+    },
+    "r2541": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "aime_all_2010_I_12"
+    },
+    "r2566": {
+      "prefix": "def d (n : ℕ) := (∑ i in Finset.Icc 1 n, i) % 10\n",
+      "source": "formalmath",
+      "name": "aime_all_2017_I_3"
+    },
+    "r2613": {
+      "prefix": "open Nat\n\ndef τ : ℕ → ℕ\n| n => (Nat.divisors n).card\n\ndef S : ℕ → ℕ\n| n => ∑ i in Finset.Icc 1 n, τ i\n",
+      "source": "formalmath",
+      "name": "aime_all_2005_I_12"
+    },
+    "r2626": {
+      "prefix": "def S : ℕ → Set ℕ\n| i => Finset.Ico (100 * i) (100 * (i + 1))\n",
+      "source": "formalmath",
+      "name": "aime_all_2008_I_7"
+    },
+    "r2644": {
+      "prefix": "def is_seven_ten_double (n : ℕ) : Prop :=\n  (Nat.digits 7 n).length > 0 ∧\n  Nat.ofDigits 10 (List.reverse (Nat.digits 7 n)) = 2 * n\n",
+      "source": "formalmath",
+      "name": "aime_all_2001_I_8"
+    },
+    "r2649": {
+      "prefix": "def k_nice (N k : ℕ) := ∃ a : ℕ, 0 < a ∧ (a ^ k).divisors.card = N\n",
+      "source": "formalmath",
+      "name": "aime_all_2016_II_11"
+    },
+    "r2665": {
+      "prefix": "open Real Filter Function\nopen scoped Topology\n",
+      "source": "formalmath",
+      "name": "u-math_201"
+    },
+    "r2680": {
+      "prefix": "def Ewan_sequence : ℕ → ℕ\n| n => 3 + 11 * n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2942"
+    },
+    "r2682": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3539"
+    },
+    "r2757": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2719"
+    },
+    "r2785": {
+      "prefix": "def original (x : ℝ) : ℝ := x + 4\ndef new (x : ℝ) : ℝ := original x - 6\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2661"
+    },
+    "r2787": {
+      "prefix": "open Nat\n\ndef is_perfect_power (n : ℕ) := ∃ a k, a ≥ 1 ∧ k ≥ 2 ∧ n = a ^ k\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2660"
+    },
+    "r2798": {
+      "prefix": "def a : Fin 4 → ℤ := fun n => match n with\n  | 0 => 222\n  | 1 => 2222\n  | 2 => 22222\n  | 3 => 222222\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2782"
+    },
+    "r2808": {
+      "prefix": "open Nat\n\ndef sumOfDigits (b : ℕ) (n : ℕ) := (Nat.digits b n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2538"
+    },
+    "r2818": {
+      "prefix": "def isMagical (n : ℕ) : Prop :=\n  ⌊Real.sqrt (⌈Real.sqrt n⌉)⌋ = ⌈Real.sqrt (⌊Real.sqrt n⌋)⌉\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5032"
+    },
+    "r2819": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_81"
+    },
+    "r2820": {
+      "prefix": "def S : Set (ℕ × ℕ) := {p : ℕ × ℕ | p.1 > 0 ∧ p.2 > 0 ∧ Nat.gcd p.1 p.2 = 1}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6465"
+    },
+    "r2823": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5031"
+    },
+    "r2833": {
+      "prefix": "open Finset Real\n\ndef odot (n : ℕ) (s t : Fin n → ℤ) : Fin n → ℤ :=\n  fun i ↦ s i * t i\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_5026"
+    },
+    "r2835": {
+      "prefix": "open Nat\n\ndef s : ℕ → ℕ\n| n => (Nat.digits 4 (2^n - 1)).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6512"
+    },
+    "r2865": {
+      "prefix": "open Nat\n\ndef sol := (Finset.Icc 1000 9999).filter\n  fun n => 11 ∣ n ∧ (Nat.digits 10 n).sum ≡ 0 [MOD 11]\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6620"
+    },
+    "r2872": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_19"
+    },
+    "r2897": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4953"
+    },
+    "r2899": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6657"
+    },
+    "r2905": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1121"
+    },
+    "r2918": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11715"
+    },
+    "r2931": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11701"
+    },
+    "r2933": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11687"
+    },
+    "r2942": {
+      "prefix": "open BigOperators\n\ndef S : Set ℕ := {s : ℕ | s > 0 ∧ ∀ p ∈ Nat.primeFactors s, p = 2 ∨ p = 2017}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4908"
+    },
+    "r2943": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11674"
+    },
+    "r2944": {
+      "prefix": "def is_feared (n : ℕ) := (Nat.digits 10 n).contains 13\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_6752"
+    },
+    "r2952": {
+      "prefix": "open Nat\n\ndef is_composite (n : ℕ) : Prop :=\n  n ≠ 1 ∧ ¬n.Prime\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11657"
+    },
+    "r2958": {
+      "prefix": "def isgreat (f : ℕ → ℕ → ℤ) : Prop :=\n  ∀ m n, f (m + 1) (n + 1) * f m n - f (m + 1) n * f m (n + 1) = 1\n\ndef sim (a b : ℕ → ℤ) : Prop :=\n  ∃ f, isgreat f ∧ (∀ n, f n 0 = a n) ∧ (∀ n, f 0 n = b n)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11643"
+    },
+    "r2965": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4900"
+    },
+    "r2989": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11537"
+    },
+    "r2999": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11518"
+    },
+    "r3001": {
+      "prefix": "open Finset\nopen Nat\n\ndef base_11513 : (ℕ → ℕ → ℕ → Prop) :=\n  fun a b n ↦ ∀ i ∈ Icc 0 n, ∀ j ∈ Icc 0 n,\n    a + i > 0 → b + j > 0 → Nat.gcd (a + i) (b + j) > 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11513"
+    },
+    "r3023": {
+      "prefix": "open Finset Real\n\ndef s : ℕ → ℕ\n| m => (Nat.digits 10 m).sum\n\ndef k_stable (S : Finset ℕ) (k : ℕ) :=\n  ∀ X ⊆ S, X ≠ ∅ → s (∑ x ∈ X, x) = k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11450"
+    },
+    "r3040": {
+      "prefix": "def isGood (n : ℕ) := n.totient + 4 * n.divisors.card = n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4855"
+    },
+    "r3066": {
+      "prefix": "open Real\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7027"
+    },
+    "r3070": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4839"
+    },
+    "r3081": {
+      "prefix": "def ref (p q : ℕ) := p.Prime ∧ q.Prime ∧ (∃ n, n^2 = p - q) ∧ (∃ m, m^2 = p * q - q)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11360"
+    },
+    "r3082": {
+      "prefix": "def W : ℕ → ℕ → ℕ\n| n, 0 => n^n\n| n, k + 1 => W (W n k) k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4832"
+    },
+    "r3087": {
+      "prefix": "def ref (S : Finset ℕ) : Prop :=\n  ∀ s ∈ S, ∀ d ∈ Nat.divisors s, ∃! t ∈ S, Nat.gcd s t = d\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11352"
+    },
+    "r3094": {
+      "prefix": "def d (p1 p2 : ℤ × ℤ) := ((p1.1 - p2.1) ^ 2 + (p1.2 - p2.2) ^ 2) % 2017\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4821"
+    },
+    "r3102": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7098"
+    },
+    "r3113": {
+      "prefix": "def s (b : ℕ) (n : ℕ) := (Nat.digits b n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11292"
+    },
+    "r3123": {
+      "prefix": "def phi_factorial (n : ℕ) := ∏ m ∈ (Finset.Icc 1 n).filter (fun x => Nat.Coprime x n), m\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4802"
+    },
+    "r3134": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4798"
+    },
+    "r3140": {
+      "prefix": "def sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n\ndef A : Finset ℕ := (Finset.Icc 1 10000).filter fun n => sumOfDigits n = 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4797"
+    },
+    "r3158": {
+      "prefix": "def IsBad (n : ℕ) : Prop :=\n  ∃ c : ℤ, ¬∃ x : ℕ, x ^ x ≡ c [ZMOD n]\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4784"
+    },
+    "r3169": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11227"
+    },
+    "r3171": {
+      "prefix": "def is_shh (n : ℕ) := ∃ a b, a > 1 ∧ b > 1 ∧ n = a ^ b + b\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11221"
+    },
+    "r3215": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1029"
+    },
+    "r3218": {
+      "prefix": "open Nat\n\ndef ref (x y p : ℕ) : Prop :=\n  x > 0 ∧ y > 0 ∧ p.Prime ∧ x^3 + y^3 = p * (x * y + p)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11158"
+    },
+    "r3236": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11095"
+    },
+    "r3245": {
+      "prefix": "open Nat BigOperators\n\ndef lambda (n : ℕ) : ℤ := (-1) ^ (∑ i ∈ n.primeFactors, n.factorization i)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11080"
+    },
+    "r3252": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4724"
+    },
+    "r3266": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1594"
+    },
+    "r3281": {
+      "prefix": "open Real\n\nnoncomputable def sec (t : ℝ) := 1 / cos t\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4701"
+    },
+    "r3289": {
+      "prefix": "open Finset\n\ndef Peacock := {n : ℕ | n ∈ Icc 1000000000 9876543210 ∧ (Nat.digits 10 n).length = 10 ∧\n    (Nat.digits 10 n).toFinset.card = 10}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1116"
+    },
+    "r3301": {
+      "prefix": "def lucas (n : ℕ) : ℕ := match n with\n  | 0 => 2\n  | 1 => 1\n  | n + 2 => lucas (n + 1) + lucas n\n\nopen Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1075"
+    },
+    "r3311": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_995"
+    },
+    "r3316": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1267"
+    },
+    "r3317": {
+      "prefix": "open Finset\n\ndef s : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n\ndef isZesty (n : ℕ) :=\n  ∃ x y, x > 1 ∧ y > 1 ∧ x * y = n ∧ s x * s y = s n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_981"
+    },
+    "r3342": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_926"
+    },
+    "r3352": {
+      "prefix": "open Nat\n\ndef isWeird (n : ℕ) := ¬(n ∣ factorial (n - 2))\n",
+      "source": "formalmath",
+      "name": "omni_theorem_817"
+    },
+    "r3358": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_814"
+    },
+    "r3361": {
+      "prefix": "open Finset\n\ndef Squirrels (y : ℕ) := match y with\n| 0 => 1\n| y + 1 => 2 * Squirrels y + 2019\n\ndef Rabbits (y : ℕ) := match y with\n| 0 => 1\n| y + 1 => 4 * Rabbits y - 2\n",
+      "source": "formalmath",
+      "name": "omni_theorem_832"
+    },
+    "r3377": {
+      "prefix": "def isSpicy (a b : ℕ) := Nat.gcd (a + b) (a * b + 1) = 1\n",
+      "source": "formalmath",
+      "name": "omni_theorem_741"
+    },
+    "r3382": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_771"
+    },
+    "r3385": {
+      "prefix": "open Nat\n\ndef property (n : ℕ) : Prop :=\n  IsLeast {n | 0 < n ∧ (∀ m ∈ (Nat.digits 10 n).permutations, 63 ∣ Nat.ofDigits 10 m) ∧\n    ∀ k < n, ∃ p ∈ (Nat.digits 10 k).permutations, ¬63 ∣ Nat.ofDigits 10 p} n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_702"
+    },
+    "r3394": {
+      "prefix": "open Finset\n\ndef S : Set ℕ := {x | x ∈ Icc 1 2004 ∧ ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ (m * n + 1) / (m + n) = x}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_653"
+    },
+    "r3408": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_628"
+    },
+    "r3418": {
+      "prefix": "open Polynomial\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9874"
+    },
+    "r3420": {
+      "prefix": "open Nat\n\ndef d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2555"
+    },
+    "r3440": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1899"
+    },
+    "r3447": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2581"
+    },
+    "r3449": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9851"
+    },
+    "r3475": {
+      "prefix": "def property (A : Set ℕ) : Prop :=\n  ∀ s : Finset ℕ, (∀ i ∈ s, i ∈ A) → ¬∃ a b : ℕ, a > 1 ∧ b > 1 ∧ (∑ i ∈ s, i) = a ^ b\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2601"
+    },
+    "r3477": {
+      "prefix": "def S : Finset ℕ := Finset.Icc 1 280\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9837"
+    },
+    "r3480": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1671"
+    },
+    "r3482": {
+      "prefix": "def olymid (n : ℕ) := ∃ m d, 1 ≤ m ∧ 1 < d ∧ m ∣ n ∧ n = d^3 + m^3 ∧ d = n.minFac\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1669"
+    },
+    "r3484": {
+      "prefix": "def inst (p q : ℕ) := p.Prime ∧ q.Prime ∧ p * (p ^ 2 - p - 1) = q * (2 * q + 3)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1666"
+    },
+    "r3485": {
+      "prefix": "def f (k : ℕ) := (Nat.digits 10 k).sum ^ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9832"
+    },
+    "r3502": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1606"
+    },
+    "r3506": {
+      "prefix": "open Nat\n\ndef f (n : ℕ) (a b c : ℕ) := a.gcd b + b.gcd c + c.gcd a\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1597"
+    },
+    "r3511": {
+      "prefix": "def mid (p q : ℕ) : Prop :=\n  p > 0 ∧ q > 0 ∧ p * 2 ^ q = q * 2 ^ p\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2635"
+    },
+    "r3513": {
+      "prefix": "open Nat\n\ndef imo_3 (n : ℕ) : Prop :=\n  n > 0 ∧ (2^n + 1) % (n^2) = 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9822"
+    },
+    "r3514": {
+      "prefix": "def ggd (a b : ℕ) : ℕ := Nat.gcd a b\n\ndef is_occupied (k : ℕ) (a : ℕ → ℕ) : Prop :=\n  (∀ n : ℕ, 0 < a n) ∧\n  (∀ n : ℕ, a n = ggd (a (n + k)) (a (n + k + 1))) ∧\n  ¬∃ c : ℕ, ∀ n : ℕ, a n = c\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1590"
+    },
+    "r3517": {
+      "prefix": "open Finset\nopen Function\n\ndef P (k : ℕ) := ∃ A B : Finset ℕ, A ∪ B = Icc 1990 (1990 + k) ∧ A ∩ B = ∅ ∧ ∑ x ∈ A, x = ∑ x ∈ B, x\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9813"
+    },
+    "r3519": {
+      "prefix": "open Nat\n\ndef ref (p : ℕ) (a b c : ℕ) : Prop :=\n  a ≥ 1 ∧ b ≥ 1 ∧ c ≥ 1 ∧ a ^ p + b ^ p = p ^ c\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2645"
+    },
+    "r3522": {
+      "prefix": "open Nat BigOperators\n\ndef ref (n : ℕ) : Prop :=\n  (∃ k : ℕ, 0 < k ∧ ∀ d : ℕ, 0 < d → d ∣ n → (d - k) ∣ n)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1574"
+    },
+    "r3524": {
+      "prefix": "def _IsQualified (n : ℕ) : Prop :=\n  ∃ k, 0 < k ∧ ∀ d, 0 < d → d ∣ n → (d - k) ∣ n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1573"
+    },
+    "r3525": {
+      "prefix": "def swe_2_5 (n : ℕ) : Prop :=\n  ∃ N : ℕ, ∀ i ∈ Finset.Icc 1 n, ¬∃ p k : ℕ, p.Prime ∧ (i + N) = p ^ k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9798"
+    },
+    "r3539": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1501"
+    },
+    "r3567": {
+      "prefix": "def minus (a b : ℕ) := (a - b) / Nat.gcd a b\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1440"
+    },
+    "r3568": {
+      "prefix": "def ref (a b : ℤ) : Prop :=\n  a^2 + b^2 ∣ a^3 + b ∧ a^2 + b^2 ∣ a + b^3\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2687"
+    },
+    "r3577": {
+      "prefix": "def is_riep (p : ℕ → ℕ) : Prop :=\n  (∀ n, Nat.Prime (p n)) ∧ (∀ n, p (n + 1) = 2 * p n + 1 ∨ p (n + 1) = 2 * p n - 1)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1424"
+    },
+    "r3608": {
+      "prefix": "def isContagious (N : ℕ) := ∃ k, ∑ i ∈ Finset.range 1000, (Nat.digits 10 (k + i)).sum = N\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3820"
+    },
+    "r3610": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3797"
+    },
+    "r3628": {
+      "prefix": "def p (a b : ℤ) := (0 < a ∧ 0 < b)\n\ndef q1 (a b : ℤ) := ∃ c : ℤ, (a ^ 2 + b) / (b ^ 2 - a) = c\n\ndef q2 (a b : ℤ) := ∃ d : ℤ, (b ^ 2 + a) / (a ^ 2 - b) = d\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3941"
+    },
+    "r3631": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_464"
+    },
+    "r3667": {
+      "prefix": "def S : Finset ℕ := Finset.Icc 1 280\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3844"
+    },
+    "r3674": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3711"
+    },
+    "r3688": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "u-math_399"
+    },
+    "r3698": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "u-math_327"
+    },
+    "r3703": {
+      "prefix": "def A (n : ℕ) := 2^(3*n) + 3^(6*n + 2) + 5^(6*n + 2)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3692"
+    },
+    "r3737": {
+      "prefix": "open Nat\n\ndef is_prime_pair (p q : ℕ) := p.Prime ∧ q.Prime\n\ndef is_solution (p q r : ℕ) := p > 0 ∧ q > 0 ∧ r > 0 ∧ is_prime_pair p q ∧ (r ^ 2 - 5 * q ^ 2) / (p ^ 2 - 1) = 2\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3736"
+    },
+    "r3756": {
+      "prefix": "open Finset\n\ndef C : ℕ → ℕ\n| k => ∑ p ∈ k.primeFactors, p\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3657"
+    },
+    "r3758": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_277"
+    },
+    "r3774": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "u-math_234"
+    },
+    "r3817": {
+      "prefix": "def f : ℕ → ℕ\n| 0 => 19\n| 1 => 95\n| n + 2 => Nat.lcm (f (n + 1)) (f n) + f n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3645"
+    },
+    "r3829": {
+      "prefix": "def f (n p : ℕ) : Prop :=\n  n > 0 ∧ p.Prime ∧ ∑ k in Finset.Icc 1 n, k = 3 * ∑ k in Finset.Icc 1 p, k ^ 2\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3754"
+    },
+    "r3841": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3650"
+    },
+    "r3843": {
+      "prefix": "open Nat\n\ndef OMNI (p q : ℕ) := p.Prime ∧ q.Prime ∧ (3 * p ^ (q - 1) + 1) ∣ (11 ^ p + 17 ^ p)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3553"
+    },
+    "r3848": {
+      "prefix": "def num_divisors (n : ℕ) : ℕ := (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_435"
+    },
+    "r3862": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_131"
+    },
+    "r3909": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_958"
+    },
+    "r3914": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_942"
+    },
+    "r3918": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_936"
+    },
+    "r3952": {
+      "prefix": "def linear_function (f : ℝ → ℝ) : Prop :=\n  ∃ a b, ∀ x, f x = a * x + b\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_836"
+    },
+    "r3995": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) := 5^n - 3^n\n\ndef base (n : ℕ) := 2^n + 65\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9116"
+    },
+    "r3997": {
+      "prefix": "def bDiscerning (n : ℕ) (b : ℕ) := ∃ s : Finset ℕ,\n    s.card = n ∧\n    ∀ x ∈ s, x < b ∧\n    ∀ U V : Finset ℕ, U ⊆ s ∧ V ⊆ s ∧ U ≠ V →\n      ∑ u ∈ U, u ≠ ∑ v ∈ V, v\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_117"
+    },
+    "r3998": {
+      "prefix": "open Real\n\nnoncomputable def E (a b c : ℝ) (n : ℕ) : ℝ :=\n  (a^(-n : ℤ) + b) / (1 - a) + (b^(-n : ℤ) + c) / (1 - b) +\n  (c^(-n : ℤ) + a) / (1 - c)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_291"
+    },
+    "r4024": {
+      "prefix": "open Real\n\ndef base_area : ℝ := 400\ndef depth : ℝ := 8\n\ndef volume : ℝ := base_area * depth\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2738"
+    },
+    "r4026": {
+      "prefix": "open Nat BigOperators\n\ndef f (n : ℕ) : ℕ := ∑ i ∈ Finset.Icc 1 n, i ^ n.totient\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_302"
+    },
+    "r4028": {
+      "prefix": "open List\n\ndef sol := (Ico 100000 1000000).filter\n  fun n => if n % 27 = 0 then ((Nat.digits 10 n).all (fun d => d = 3 ∨ d = 6 ∨ d = 9)) else False\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2475"
+    },
+    "r4034": {
+      "prefix": "def ref (x y z : ℤ) : ℤ := x ^ 2 + y ^ 2 + z ^ 2\n\ndef eq (x y z : ℤ) : ℤ := (x + y + z) ^ 5 - 80 * x * y * z * ref x y z\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_304"
+    },
+    "r4044": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2245"
+    },
+    "r4046": {
+      "prefix": "open Finset\n\ndef f (n : ℕ) := (Nat.digits 10 n).prod\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2528"
+    },
+    "r4047": {
+      "prefix": "open Real Filter Function\nopen scoped Topology\n",
+      "source": "formalmath",
+      "name": "hardmath_1044"
+    },
+    "r4055": {
+      "prefix": "open Nat\n\ndef is_prime (n : ℕ) := Nat.Prime n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2238"
+    },
+    "r4068": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2275"
+    },
+    "r4101": {
+      "prefix": "def ref (p q : ℕ) : Prop := p.Prime ∧ q.Prime ∧ (3 * p ^ (q - 1) + 1) ∣ (11 ^ p + 17 ^ p)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_358"
+    },
+    "r4105": {
+      "prefix": "def is_norwegian (n : ℕ) : Prop :=\n  ∃ s : Finset ℕ, s.card = 3 ∧ ∑ d ∈ s, d = 2022 ∧ s ⊆ n.divisors\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9141"
+    },
+    "r4116": {
+      "prefix": "open Real Filter Function\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "hardmath_825"
+    },
+    "r4133": {
+      "prefix": "open Nat\n\ndef property (p : ℕ) : Prop :=\n  ∃! a : Finset.Icc 1 p, p ∣ a^3 - 3 * a + 1\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2329"
+    },
+    "r4140": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2489"
+    },
+    "r4145": {
+      "prefix": "def IsGood (x : ℤ) := ∀ m : ℤ, ∃ f : ℤ → ℤ, f (f x + 2 * x + 20) = 15 ∧ f x = m\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2108"
+    },
+    "r4168": {
+      "prefix": "open Real Filter Function\nopen scoped Topology\n",
+      "source": "formalmath",
+      "name": "hardmath_49"
+    },
+    "r4176": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_19"
+    },
+    "r4184": {
+      "prefix": "open Filter Real Function\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_17"
+    },
+    "r4188": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_16"
+    },
+    "r4201": {
+      "prefix": "open Real Complex Polynomial\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1826"
+    },
+    "r4203": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_12"
+    },
+    "r4204": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1824"
+    },
+    "r4209": {
+      "prefix": "def setOfInterests : Finset ℕ := {2, 3, 4, 6}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2745"
+    },
+    "r4223": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_3"
+    },
+    "r4226": {
+      "prefix": "open Nat\n\ndef rnonz (n : ℕ) := if n = 0 then 0 else if n % 10 = 0 then rnonz (n / 10) else n % 10\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2322"
+    },
+    "r4227": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "DEMIMathAnalysis_2"
+    },
+    "r4238": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1743"
+    },
+    "r4245": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "u-math_1085"
+    },
+    "r4256": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_1080"
+    },
+    "r4257": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "omni_theorem_1729"
+    },
+    "r4283": {
+      "prefix": "open Nat\n\ndef aime_all (n : ℕ) : Prop :=\n  IsLeast {x | 0 < x ∧ ∀ a b : ℕ, a * b = 10 ^ x → a > 0 → b > 0 → 0 ∈ Nat.digits 10 a ∨ 0 ∈ Nat.digits 10 b} n\n",
+      "source": "formalmath",
+      "name": "aime_all_2000_I_1"
+    },
+    "r4284": {
+      "prefix": "open Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "aime_all_2001_II_14"
+    },
+    "r4289": {
+      "prefix": "open Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "aime_all_1999_9"
+    },
+    "r4297": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1567"
+    },
+    "r4325": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "aime_all_2002_II_9"
+    },
+    "r4328": {
+      "prefix": "def IsComposite (n : ℕ) := n ≠ 1 ∧ ¬n.Prime\n",
+      "source": "formalmath",
+      "name": "aime_all_1995_10"
+    },
+    "r4336": {
+      "prefix": "open Finset\n\ndef T : Set ℕ := {x | ∃ k : ℕ, x = 9 ^ k ∧ 0 ≤ k ∧ k ≤ 4000}\n",
+      "source": "formalmath",
+      "name": "aime_all_1990_13"
+    },
+    "r4347": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1534"
+    },
+    "r4358": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "aime_all_1996_10"
+    },
+    "r4365": {
+      "prefix": "open Nat\n\ndef S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1519"
+    },
+    "r4386": {
+      "prefix": "def d (n : ℕ) : ℕ := Nat.gcd (100 + n ^ 2) (100 + (n + 1) ^ 2)\n",
+      "source": "formalmath",
+      "name": "aime_all_1985_13"
+    },
+    "r4387": {
+      "prefix": "def x (a b : ℝ) (n : ℕ) : ℝ := match n with\n  | 0 => a\n  | 1 => b\n  | n + 2 => x a b (n + 1) + x a b n\n\ndef double_value (a b c : ℝ) : Prop :=\n  ∃ k m : ℕ, 0 < k ∧ 0 < m ∧ k ≠ m ∧ x a b k = c ∧ x a b m = c\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1500"
+    },
+    "r4393": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1491"
+    },
+    "r4398": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "aime_all_1986_2"
+    },
+    "r4399": {
+      "prefix": "open Finset Real Nat\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1485"
+    },
+    "r4457": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1431"
+    },
+    "r4483": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1417"
+    },
+    "r4490": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4270"
+    },
+    "r4501": {
+      "prefix": "open Nat\n\ndef sol := {p : ℕ | p.Prime} ∪ {1}\n",
+      "source": "formalmath",
+      "name": "omni_theorem_4263"
+    },
+    "r4506": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1402"
+    },
+    "r4521": {
+      "prefix": "def isMild (n : ℕ) := ∀ d ∈ Nat.digits 3 n, d ≠ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7297"
+    },
+    "r4525": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7301"
+    },
+    "r4530": {
+      "prefix": "def Solution : Set ℕ := {n : ℕ | 0 < n ∧ (Nat.totient n) = 2002^2 - 1}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7310"
+    },
+    "r4535": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4657"
+    },
+    "r4542": {
+      "prefix": "def a : ℕ → ℕ\n| 0 => 1\n| n + 1 => 2 ^ a n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7318"
+    },
+    "r4543": {
+      "prefix": "open Real\n\nnoncomputable def ref (x y z : ℝ) : ℝ :=\n  min (min (x * y) (y * z)) (z * x)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4638"
+    },
+    "r4544": {
+      "prefix": "def solution : ℕ := 108\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7324"
+    },
+    "r4555": {
+      "prefix": "def f (x : ℝ) : ℝ := x ^ 2 + 6 * x + 7\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4615"
+    },
+    "r4558": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7350"
+    },
+    "r4560": {
+      "prefix": "open Nat\n\ndef g (n : ℕ) := ∃ k, n = ∑ i ∈ Finset.range k, (i + 1)\n\ndef p_k (n : ℕ) := ∃ p k, Nat.Prime p ∧ n = p ^ k\n\ndef p_1 (n : ℕ) := ∃ p, Nat.Prime p ∧ n = p + 1\n\ndef p_q (n : ℕ) := ∃ p q, p ≠ q ∧ Nat.Prime p ∧ Nat.Prime q ∧ n = p * q\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4602"
+    },
+    "r4568": {
+      "prefix": "def P (n : ℕ) := Nat.Prime n ∧ ∀ d ∈ Nat.digits 10 n, Nat.Prime d\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4581"
+    },
+    "r4569": {
+      "prefix": "open Real\n\nnoncomputable def f (x : ℝ) : ℝ := if x < 1 then 0 else 2 * x - 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7404"
+    },
+    "r4597": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4495"
+    },
+    "r4598": {
+      "prefix": "open Polynomial\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7465"
+    },
+    "r4615": {
+      "prefix": "open Nat\n\ndef sumOfOnes (n : ℕ) := (digits 2 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7501"
+    },
+    "r4618": {
+      "prefix": "def property (n : ℕ) : Prop :=\n  ∃! s : Finset ℕ,\n    s.card = 8 ∧\n    ∑ i ∈ s, i = n ∧\n    ∀ i ∈ s, i > 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7526"
+    },
+    "r4655": {
+      "prefix": "def zesty (n : ℕ) : Prop :=\n  ∃ x y, x > 1 ∧ y > 1 ∧ x * y = n ∧ (Nat.digits 10 x).sum * (Nat.digits 10 y).sum =\n    (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7656"
+    },
+    "r4715": {
+      "prefix": "open BigOperators\n\ndef σ (n : ℕ) : ℕ := ∑ d in n.divisors, d\n\ndef is_superabundant (m : ℕ) : Prop :=\n  ∀ k ∈ Finset.Icc 1 (m - 1), (σ m : ℚ) / m > (σ k : ℚ) / k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9644"
+    },
+    "r4719": {
+      "prefix": "def frg3 (a b c : ℕ) := (a, b) = 1 ∧ (b, c) = 1 ∧ (c, a) = 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9642"
+    },
+    "r4720": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1304"
+    },
+    "r4731": {
+      "prefix": "open Real\n\nnoncomputable def M : Set ℝ := {x | ∃ m n : ℤ, m > 0 ∧ n > 0 ∧ x = (m + n) / sqrt (m ^ 2 + n ^ 2)}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9623"
+    },
+    "r4737": {
+      "prefix": "open Nat\n\ndef ref (a : ℕ) := ∃ n > 0, ∃ s > 0, ∃ m : Fin n → ℕ,\n  ∃ k : Fin s → ℕ,\n  (∀ i, 0 < m i) ∧\n  (∀ j, 0 < k j) ∧\n  (∏ i, (a ^ m i - 1)) = (∏ j, (a ^ k j + 1))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2740"
+    },
+    "r4748": {
+      "prefix": "def is_practical (n : ℕ) : Prop :=\n  ∀ m ≤ n, ∃ s : Finset ℕ, m = ∑ d ∈ s, d ∧ s ⊆ Nat.divisors n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1233"
+    },
+    "r4751": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1213"
+    },
+    "r4757": {
+      "prefix": "def radical (n : ℕ) : ℕ := ∏ p ∈ n.primeFactors, p\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1204"
+    },
+    "r4760": {
+      "prefix": "def S : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n\ndef is_joli (n : ℕ) := S n = S (n ^ 2)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2755"
+    },
+    "r4766": {
+      "prefix": "open Real\n\nnoncomputable def f (a b c d : ℝ) : ℝ := a * b * (a - b) + b * c * (b - c) + c * d * (c - d) + d * a * (d - a)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1164"
+    },
+    "r4768": {
+      "prefix": "open Nat\n\ndef property (N : ℕ) := ∃ x : Fin N → ℤ, ∀ i j : Fin N, i ≠ j → ¬(1111 ∣ x i ^ 2 - x i * x j)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1129"
+    },
+    "r4772": {
+      "prefix": "def refBase (n : ℕ) : Prop :=\n  ∀ k l, 0 < k → 0 < l → k < n → l < n →\n  (k ∣ n → l ∣ n → (2 * k - l ∣ n ∨ 2 * l - k ∣ n))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1120"
+    },
+    "r4776": {
+      "prefix": "def property_a (g : ℕ) : Prop :=\n  ∀ p : ℕ, Odd p → Prime p → ∃ n : ℕ, 0 < n ∧ p ∣ g ^ n - n ∧ p ∣ g ^ (n + 1) - (n + 1)\n\ndef property_b (g : ℕ) : Prop :=\n  ∀ p : ℕ, Odd p → Prime p → ∃ n : ℕ, 0 < n ∧ p ∣ g ^ n - n ^ 2 ∧ p ∣ g ^ (n + 1) - (n + 1) ^ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1117"
+    },
+    "r4779": {
+      "prefix": "open Nat\n\ndef property (m n : ℕ) : Prop := m > 0 ∧ n > 0 ∧ m ! + n ! = m ^ n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2762"
+    },
+    "r4780": {
+      "prefix": "open Nat\n\ndef ref (a b p n : ℕ) : Prop :=\n  0 < a ∧ 0 < b ∧ 0 < p ∧ 0 < n ∧ Nat.Prime p ∧ a^3 + b^3 = p^n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1102"
+    },
+    "r4784": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1092"
+    },
+    "r4798": {
+      "prefix": "open Finset\n\ndef P (k : ℕ) (x : ℝ) := ∑ i ∈ range k, x ^ i\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1063"
+    },
+    "r4810": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1045"
+    },
+    "r4811": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2781"
+    },
+    "r4819": {
+      "prefix": "def is_chypriote (a b : ℕ) : Prop := a ≥ b ∧ b ≥ 2 ∧ Nat.Coprime a b ∧ (a + b) ∣ (a ^ b + b ^ a)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2785"
+    },
+    "r4826": {
+      "prefix": "def d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_1022"
+    },
+    "r4835": {
+      "prefix": "def is_olympic (k : ℤ) := ∃ a b c d : ℤ, IsCoprime a k ∧ IsCoprime b k ∧ IsCoprime c k ∧ IsCoprime d k ∧ k ∣ a^4 + b^4 + c^4 + d^4\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2798"
+    },
+    "r4853": {
+      "prefix": "def isGood (t : ℕ) := ∃ a : ℕ → ℕ, (∀ n, 0 < a n) ∧ a 0 = 15 ∧ a 1 = t ∧ ∀ n, a (n - 1) * a (n + 1) = (a n - 1) * (a n + 1)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_535"
+    },
+    "r4868": {
+      "prefix": "def isSparkly (n : ℕ) := n.minFac = n.divisors.card\n",
+      "source": "formalmath",
+      "name": "omni_theorem_491"
+    },
+    "r4870": {
+      "prefix": "open Finset\n\ndef r (a : ℕ) (N : ℕ) := a % N\n",
+      "source": "formalmath",
+      "name": "omni_theorem_459"
+    },
+    "r4873": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_446"
+    },
+    "r4886": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_481"
+    },
+    "r4898": {
+      "prefix": "def A (n : ℕ) : ℕ := 2^(3*n) + 3^(6*n + 2) + 5^(6*n + 2)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_338"
+    },
+    "r4899": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_471"
+    },
+    "r4904": {
+      "prefix": "open Real\n\ndef isAcute (a b c : ℝ) := a + b > c ∧ a + c > b ∧ b + c > a\n",
+      "source": "formalmath",
+      "name": "omni_theorem_328"
+    },
+    "r4910": {
+      "prefix": "open Nat\n\ndef omni (p : ℕ × ℕ) : Prop :=\n  p.1 > 0 ∧ p.2 > 0 ∧ p.1 ≤ 10 ^ 4 ∧ p.2 ≤ 10 ^ 4 ∧\n  ∀ N : ℕ, ∃ n : ℕ, n > N ∧ Nat.gcd (p.1 * (n !) - 1) (p.1 * (n + 1)! + p.2) > 1\n",
+      "source": "formalmath",
+      "name": "omni_theorem_321"
+    },
+    "r4924": {
+      "prefix": "open Nat\n\ndef is_solution (p : ℕ) (q : ℕ) := p.Prime ∧ q.Prime ∧ IsSquare (p - q) ∧ IsSquare (p * q - q)\n",
+      "source": "formalmath",
+      "name": "omni_theorem_423"
+    },
+    "r4945": {
+      "prefix": "open Nat\n\ndef is_composite (n : ℕ) := n ≠ 1 ∧ ¬n.Prime\n",
+      "source": "formalmath",
+      "name": "omni_theorem_132"
+    },
+    "r4946": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_126"
+    },
+    "r4962": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "u-math_41"
+    },
+    "r4967": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "u-math_59"
+    },
+    "r4986": {
+      "prefix": "open Real\n\ndef isBeautiful (b : ℕ) (n : ℕ) := (Nat.digits b n).length = 2 ∧ ∑ i ∈ Finset.range (Nat.digits b n).length, (Nat.digits b n)[i]! = sqrt n\n",
+      "source": "formalmath",
+      "name": "aime_all_2024_II_14"
+    },
+    "r5002": {
+      "prefix": "open Nat\n\ndef is_palindrome (n : ℕ) : Prop :=\n  let s := Nat.digits 10 n\n  List.Palindrome s ∧\n  let s := Nat.digits 8 n\n  List.Palindrome s\n",
+      "source": "formalmath",
+      "name": "aime_all_2023_II_2"
+    },
+    "r5019": {
+      "prefix": "def f (n : ℕ) : ℕ := (Nat.digits 4 n).sum\n\ndef g (n : ℕ) : ℕ := (Nat.digits 8 (f n)).sum\n",
+      "source": "formalmath",
+      "name": "aime_all_2020_II_5"
+    },
+    "r5033": {
+      "prefix": "def is_k_pretty (n : ℕ) (k : ℕ) := n.divisors.card = k ∧ k ∣ n\n",
+      "source": "formalmath",
+      "name": "aime_all_2019_II_9"
+    },
+    "r5045": {
+      "prefix": "def τ : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "aime_all_2019_I_9"
+    },
+    "r5053": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "aime_all_2019_I_1"
+    },
+    "r5057": {
+      "prefix": "open Real\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "aime_all_2018_II_12"
+    },
+    "r5071": {
+      "prefix": "open Real Complex\n",
+      "source": "formalmath",
+      "name": "aime_all_2016_I_7"
+    },
+    "r5076": {
+      "prefix": "def is_extra_distinct (n : ℕ) : Prop :=\n  n % 2 ≠ n % 3 ∧ n % 2 ≠ n % 4 ∧ n % 2 ≠ n % 5 ∧ n % 2 ≠ n % 6 ∧\n  n % 3 ≠ n % 4 ∧ n % 3 ≠ n % 5 ∧ n % 3 ≠ n % 6 ∧\n  n % 4 ≠ n % 5 ∧ n % 4 ≠ n % 6 ∧\n  n % 5 ≠ n % 6\n",
+      "source": "formalmath",
+      "name": "aime_all_2023_I_7"
+    },
+    "r5085": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) : ℕ := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "aime_all_2015_II_3"
+    },
+    "r5093": {
+      "prefix": "def s : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "aime_all_2015_I_8"
+    },
+    "r5128": {
+      "prefix": "open Nat\n\ndef f (n : ℕ) := (Nat.digits 10 n).prod\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_11002"
+    },
+    "r5134": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) : List ℕ := (Nat.digits 10 n)\n\ndef condition1 (n : ℕ) : Prop :=\n  ∀ d ∈ ref n, d ≥ 2\n\ndef condition2 (n : ℕ) : Prop :=\n  ∀ a ∈ ref n, ∀ b ∈ ref n, ∀ c ∈ ref n, ∀ d ∈ ref n,\n    (a * b * c * d) ∣ n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10512"
+    },
+    "r5137": {
+      "prefix": "open Nat\n\ndef mid (n : ℕ) := n.digits 10\n\ndef is_oly_mid (n : ℕ) := ∀ d ∈ mid n, d = 1 ∨ d = 3 ∨ d = 7 ∨ d = 9\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10503"
+    },
+    "r5140": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) := (Nat.digits 10 n).sum ^ 3\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10500"
+    },
+    "r5166": {
+      "prefix": "def T : ℕ → ℕ\n| n => (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10954"
+    },
+    "r5170": {
+      "prefix": "def a : ℕ → ℕ := fun n ↦ (∑ i in Finset.Icc 1 n, i) % 10\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10463"
+    },
+    "r5193": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) : Prop :=\n  ∀ p > 7, p.Prime → n ∣ p^6 - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10920"
+    },
+    "r5197": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10907"
+    },
+    "r5201": {
+      "prefix": "open Set\nopen Int\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3369"
+    },
+    "r5208": {
+      "prefix": "def ref (m n : ℕ) := 125 * 2 ^ n - 3 ^ m = 271\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10901"
+    },
+    "r5220": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10889"
+    },
+    "r5224": {
+      "prefix": "open Nat\n\ndef property (n : ℕ) : Prop := ∀ k : ℕ, 0 < k → k ≤ n / 2 → ∃ d1 d2 : ℕ, d1 ∣ n ∧ d2 ∣ n ∧ d1 - d2 = k\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10396"
+    },
+    "r5231": {
+      "prefix": "open Finset\n\ndef is_perfect (n : ℕ) := ∑ d ∈ n.divisors.erase n, d = n\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3615"
+    },
+    "r5253": {
+      "prefix": "open Real Set\n\nnoncomputable def base (n : ℕ) := (1 : ℝ) / n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10852"
+    },
+    "r5259": {
+      "prefix": "open Nat Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10338"
+    },
+    "r5262": {
+      "prefix": "open Real\n\nnoncomputable def A (n : ℕ) : ℝ :=\n  ∑ i ∈ Finset.range n, sqrt (n ^ 2 + 2 * i + 1)\n\nnoncomputable def B (n : ℕ) : ℝ :=\n  ∑ i ∈ Finset.range n, sqrt (n ^ 2 + 2 * i + 2)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10334"
+    },
+    "r5265": {
+      "prefix": "def ref (p : ℕ) (q : ℕ) : Prop := p.Prime ∧ q.Prime ∧ 2 * p^3 - q^2 = 2 * (p + q)^2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10847"
+    },
+    "r5270": {
+      "prefix": "def mid_prime (p : ℕ) := p.Prime ∧ ∃ x y : ℤ, 0 < x ∧ 0 < y ∧ x * (y ^ 2 - p) + y * (x ^ 2 - p) = 5 * p\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10845"
+    },
+    "r5276": {
+      "prefix": "open Nat BigOperators\n\ndef f (p : ℕ) : Prop := ∀ x y : ℕ, 0 < x → 0 < y → p ∣ (x + y) ^ 19 - x ^ 19 - y ^ 19\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10839"
+    },
+    "r5286": {
+      "prefix": "def is_faithful (n : ℕ) := ∃ a b c, a < b ∧ b < c ∧ a ∣ b ∧ b ∣ c ∧ n = a + b + c\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10287"
+    },
+    "r5296": {
+      "prefix": "open Nat\n\ndef REF_BASE (p q r : ℕ) := ((p ^ 2 + 2 * q) % (q + r) = 0 ∧ (q ^ 2 + 9 * r) % (r + p) = 0 ∧ (r ^ 2 + 3 * p) % (p + q) = 0)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10819"
+    },
+    "r5300": {
+      "prefix": "open Nat BigOperators\n\ndef ref (n : ℕ) : Prop :=\n  ¬(n^2 ∣ Nat.factorial (n - 2))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10279"
+    },
+    "r5343": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3179"
+    },
+    "r5396": {
+      "prefix": "open Nat\n\ndef imo6 (p : ℕ) : Prop :=\n  ∃ q : ℕ, Nat.Prime q ∧ ∀ n : ℕ, ¬(q ∣ n^p - p)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10173"
+    },
+    "r5410": {
+      "prefix": "open Nat\n\ndef olymid (p : ℕ) : Prop :=\n  IsLeast {x | x.Prime ∧ x > 3 ∧ ¬∃ n : ℕ, (2^n + 3^n) % x = 0} p\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10703"
+    },
+    "r5421": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10683"
+    },
+    "r5459": {
+      "prefix": "def isIdeal (p q : ℕ) (S : Set ℕ) : Prop :=\n  0 ∈ S ∧ ∀ n ∈ S, n + p ∈ S ∧ n + q ∈ S\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10097"
+    },
+    "r5460": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10658"
+    },
+    "r5467": {
+      "prefix": "def d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10080"
+    },
+    "r5470": {
+      "prefix": "open Nat\n\ndef olymid (n : ℕ) : Prop :=\n  ∀ a b, a.Coprime n → b.Coprime n → a ≡ b [MOD n] ↔ a * b ≡ 1 [MOD n]\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10079"
+    },
+    "r5481": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10069"
+    },
+    "r5495": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10060"
+    },
+    "r5506": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10623"
+    },
+    "r5525": {
+      "prefix": "def τ : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10029"
+    },
+    "r5528": {
+      "prefix": "def base_10028 : Set ℕ := {n : ℕ | n > 0 ∧ ∃ m : ℤ, (2 ^ n - 1) ∣ m ^ 2 + 9}\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10028"
+    },
+    "r5532": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "omni_theorem_3220"
+    },
+    "r5542": {
+      "prefix": "def isGood (S : Finset ℕ) : Prop :=\n  S ⊆ Finset.Icc 1 63 ∧ ∀ x ∈ S, ¬(x ∣ ∑ y ∈ S \\ {x}, y)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10590"
+    },
+    "r5578": {
+      "prefix": "def ref (p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧ (1 + (p ^ q - q ^ p) / (p + q)).Prime\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_10556"
+    },
+    "r5592": {
+      "prefix": "def isHappyPair (m n : ℕ) := m > 0 ∧ n > 0 ∧ ∃ k, Nat.gcd m n = k ^ 2\n",
+      "source": "formalmath",
+      "name": "omni_theorem_2993"
+    },
+    "r5597": {
+      "prefix": "def is_beau (S : Set ℤ) : Prop :=\n  ∀ a b : ℕ, 0 < a → 0 < b → (2 ^ a - 2 ^ b) ∈ S\n\ndef is_fort (S : Set ℤ) : Prop :=\n  ∀ P : Polynomial ℤ, P.degree > 0 → (∀ coeff ∈ P.coeffs, coeff ∈ S) →\n    ∀ r ∈ P.roots, r ∈ S\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2809"
+    },
+    "r5639": {
+      "prefix": "def is_interesting (n : ℕ) := ∃ p q, p.Prime ∧ q.Prime ∧ p * q = n\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_955"
+    },
+    "r5645": {
+      "prefix": "open Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_944"
+    },
+    "r5668": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1363"
+    },
+    "r5684": {
+      "prefix": "def f (n : ℕ) := 2 ^ (2 ^ n) + 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_908"
+    },
+    "r5685": {
+      "prefix": "open Nat BigOperators\n\ndef ref (a b c : ℕ) := a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ 2021^a + 4 = 3^b * 5^c\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2883"
+    },
+    "r5687": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_907"
+    },
+    "r5688": {
+      "prefix": "open Real Polynomial\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9442"
+    },
+    "r5694": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9441"
+    },
+    "r5697": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2891"
+    },
+    "r5705": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_888"
+    },
+    "r5712": {
+      "prefix": "open Nat\n\ndef noZeroDigits (n : ℕ) := ∀ d ∈ Nat.digits 10 n, d ≠ 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9431"
+    },
+    "r5717": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits 10 n).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_868"
+    },
+    "r5723": {
+      "prefix": "def S : ℕ → ℕ\n| m => (Nat.digits 10 m).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_866"
+    },
+    "r5744": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1326"
+    },
+    "r5745": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_822"
+    },
+    "r5748": {
+      "prefix": "def isFan (n : ℕ) (k : ℕ) : Prop :=\n  (k ∈ Finset.range n) ∧\n  ∃ x y z, x^2 + y^2 + z^2 ≡ 0 [MOD n] ∧ x * y * z ≡ k [MOD n]\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_820"
+    },
+    "r5761": {
+      "prefix": "def run (k n : ℕ) : Prop :=\n  k ≠ 0 ∧ n ≠ 0 ∧ ∑ i in Finset.Icc 1 k, Nat.factorial i = ∑ i in Finset.Icc 1 n, i\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2949"
+    },
+    "r5762": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1316"
+    },
+    "r5777": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1309"
+    },
+    "r5782": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9389"
+    },
+    "r5794": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9383"
+    },
+    "r5798": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "theorem_proving_zh_blue_1297"
+    },
+    "r5809": {
+      "prefix": "def d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3001"
+    },
+    "r5820": {
+      "prefix": "def ref (p q : ℕ) := p.Prime ∧ q.Prime ∧ p^3 - q^5 = (p + q)^2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_730"
+    },
+    "r5832": {
+      "prefix": "open Finset Real Polynomial\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_705"
+    },
+    "r5836": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9344"
+    },
+    "r5841": {
+      "prefix": "def olymid (m n : ℕ) := Nat.gcd (2^m - 2^n) (2^(m^2 + m * n + n^2) - 1)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_701"
+    },
+    "r5858": {
+      "prefix": "def is_flippant (n : ℕ) : Prop :=\n  ¬(n % 10 = 0) ∧ 7 ∣ n ∧ 7 ∣ Nat.ofDigits 10 (List.reverse (Nat.digits 10 n))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_7787"
+    },
+    "r5864": {
+      "prefix": "open Real\n\nnoncomputable def a : ℕ → ℝ\n| 0 => 6 / 7\n| n + 1 => if a n < 1 / 2 then 2 * a n else 2 * a n - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3468"
+    },
+    "r5881": {
+      "prefix": "def is_a_good (a : ℕ) (b : ℕ) : Prop :=\n  ∀ n, 0 < n → a * n ≥ b → (Nat.choose (a * n) b - 1) % (a * n + 1) = 0\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8819"
+    },
+    "r5883": {
+      "prefix": "def _s : ℕ → ℕ\n| n => (Nat.digits 2 n).sum\n\ndef isQualifyingDivisors (n : ℕ) := ∀ m ∈ Nat.divisors n, (_s m) ≤ 2\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4317"
+    },
+    "r5888": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8823"
+    },
+    "r5890": {
+      "prefix": "def sumOfPrimesDivisors (n : ℕ) : ℕ := ∑ p in n.primeFactors, p\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4315"
+    },
+    "r5913": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4293"
+    },
+    "r5925": {
+      "prefix": "def is_niffy (n : ℕ) : Prop :=\n  n > 0 ∧ 210 ∣ n + 1 ∧ (Nat.digits 10 n).sum = 2 * (Nat.digits 10 n).length ∧\n  (Nat.digits 10 n).length ≤ 12 ∧ ∀ i, Even ((Nat.digits 10 n)[i]!) ↔ Odd ((Nat.digits 10 n)[i + 1]!)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4260"
+    },
+    "r5956": {
+      "prefix": "def sol := (Finset.Ico 1 100).filter\n  fun x => Nat.Prime (3^x + 5^x + 7^x + 11^x + 13^x + 17^x + 19^x)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4198"
+    },
+    "r5961": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3364"
+    },
+    "r5962": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8943"
+    },
+    "r5967": {
+      "prefix": "def refine (s : Finset ℤ) : Prop :=\n  s.card = 2007 ∧ ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, ∀ d ∈ s, ∀ e ∈ s,\n    ¬(47 ∣ a - b + c - d + e)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8041"
+    },
+    "r5979": {
+      "prefix": "def p : ℕ → ℕ\n| n => ∏ m ∈ Nat.divisors n, m\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4178"
+    },
+    "r5995": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8983"
+    },
+    "r6013": {
+      "prefix": "open List\n\ndef base_11 (n : ℕ) := Nat.digits 11 n\n\ndef rightmost (l : List ℕ) := l.reverse.headI\n\ndef leftmost (l : List ℕ) := l.headI\n\ndef condition (x : ℕ) : Prop :=\n  5 ∣ x ∧ 121 < x ∧ x < 1331 ∧ rightmost (base_11 x) > leftmost (base_11 x)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_4159"
+    },
+    "r6015": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8989"
+    },
+    "r6020": {
+      "prefix": "open Nat\n\ndef is_balanced (n : ℕ) := n = 1 ∨ Even (Nat.primeFactors n).card\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8142"
+    },
+    "r6047": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8155"
+    },
+    "r6048": {
+      "prefix": "def isCarmichael (n : ℕ) := Odd n ∧ ¬Prime n ∧ ∀ a, Nat.Coprime a n → 1 < a → a < n → n ∣ a ^ (n - 1) - 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3245"
+    },
+    "r6055": {
+      "prefix": "",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3248"
+    },
+    "r6072": {
+      "prefix": "open Finset Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9078"
+    },
+    "r6075": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8200"
+    },
+    "r6081": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3985"
+    },
+    "r6090": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2362"
+    },
+    "r6103": {
+      "prefix": "def is_admissible (A : Set ℤ) : Prop :=\n  ∀ x ∈ A, ∀ y ∈ A, ∀ k : ℤ, x^2 + k * x * y + y^2 ∈ A\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8288"
+    },
+    "r6107": {
+      "prefix": "def sigma (n : ℕ) := ∑ d in Nat.divisors n, d\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3259"
+    },
+    "r6120": {
+      "prefix": "open Nat\n\ndef u : ℕ → ℕ\n| n => ∑ i ∈ Finset.Icc 1 n, i !\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2332"
+    },
+    "r6123": {
+      "prefix": "open Nat\n\ndef sumOfDigits (n : ℕ) := (Nat.digits n 10).sum\n\ndef sumOfDigits' (n : ℕ) := (Nat.digits n 17).sum\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3929"
+    },
+    "r6126": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9037"
+    },
+    "r6127": {
+      "prefix": "def olymid (a b c : ℕ) : Prop := 1517^a + 15^b = 1532^c\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2325"
+    },
+    "r6135": {
+      "prefix": "open Nat\n\ndef ref (n : ℕ) := 2^(2^n) + 2^n + 1\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2321"
+    },
+    "r6136": {
+      "prefix": "open Finset\nopen Int\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_8342"
+    },
+    "r6139": {
+      "prefix": "def ref (x y n : ℤ) : Prop :=\n  n^2 = 17 * x^4 - 32 * x^2 * y^2 + 41 * y^4\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_2320"
+    },
+    "r6150": {
+      "prefix": "open Real\n\nnoncomputable def f (n : ℕ) := 2 / (sqrt n + sqrt (n + 2)) + 1 / (sqrt (n + 1) + sqrt (n + 2))\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_3893"
+    },
+    "r6156": {
+      "prefix": "open Nat\n\ndef mid (n : ℕ) : Prop :=\n  ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ ∀ p : ℕ, p.Prime → ¬(p^3 ∣ a^2 + b + 3) ∧ ((a * b + 3 * b + 8) / (a^2 + b + 3) = n)\n",
+      "source": "formalmath",
+      "name": "olymid-ref-base_9028"
+    },
+    "r6193": {
+      "prefix": "def S : Finset ℕ := Finset.Icc 1 150\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_95"
+    },
+    "r6199": {
+      "prefix": "def S : Finset ℕ := Finset.Icc 1 50\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_86"
+    },
+    "r6200": {
+      "prefix": "def property (s : Finset ℕ) : Prop :=\n  s.min = 1 ∧\n  s.max = 100 ∧\n  ∀ n ∈ s, n ≠ 1 → ∃ a b, a ∈ s ∧ b ∈ s ∧ n = a + b\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_66"
+    },
+    "r6201": {
+      "prefix": "def A : Set ℤ := {x | 1 ≤ x ∧ x ≤ 2000 ∧ ∃ k : ℤ, x = 4 * k + 1}\ndef B : Set ℤ := {x | 1 ≤ x ∧ x ≤ 3000 ∧ ∃ k : ℤ, x = 3 * k - 1}\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_10"
+    },
+    "r6208": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_75"
+    },
+    "r6213": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_87"
+    },
+    "r6216": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_28"
+    },
+    "r6218": {
+      "prefix": "def is_perfect (n : ℕ) := ∑ d in n.divisors, d = 2 * n\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_102"
+    },
+    "r6244": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_155"
+    },
+    "r6251": {
+      "prefix": "def is_prime (n : ℕ) := Nat.Prime n\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_216"
+    },
+    "r6259": {
+      "prefix": "def isLucky (a : ℕ) := (Nat.digits 10 a).sum = 7\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_190"
+    },
+    "r6271": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_353"
+    },
+    "r6277": {
+      "prefix": "open Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_355"
+    },
+    "r6299": {
+      "prefix": "def X : Finset ℕ := Finset.Icc 1 1995\n\ndef A (S : Finset ℕ) : Prop :=\n  S ⊆ X ∧ ∀ x ∈ S, ∀ y ∈ S, x < y → y ≠ 15 * x\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_352"
+    },
+    "r6304": {
+      "prefix": "def d : ℕ → ℕ\n| n => (Nat.divisors n).card\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_402"
+    },
+    "r6308": {
+      "prefix": "open Finset\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_448"
+    },
+    "r6311": {
+      "prefix": "def X : Finset ℕ := Finset.Icc 1 100\n\ndef isGood (A : Finset ℕ) : Prop :=\n  A ⊆ X ∧ ∀ x ∈ A, ∀ y ∈ A, x < y → y ≠ 3 * x\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_318"
+    },
+    "r6325": {
+      "prefix": "open Real Set\nopen scoped Real\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_491"
+    },
+    "r6341": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_502"
+    },
+    "r6370": {
+      "prefix": "def f (n : ℕ) := (Nat.digits 10 (n ^ 2 + 1)).sum\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_593"
+    },
+    "r6397": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_573"
+    },
+    "r6410": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_644"
+    },
+    "r6426": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_692"
+    },
+    "r6452": {
+      "prefix": "open Real\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_733"
+    },
+    "r6457": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_747"
+    },
+    "r6474": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_745"
+    },
+    "r6475": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_752"
+    },
+    "r6476": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_777"
+    },
+    "r6486": {
+      "prefix": "open Real Set\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_767"
+    },
+    "r6492": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_786"
+    },
+    "r6494": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_800"
+    },
+    "r6499": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_785"
+    },
+    "r6513": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_823"
+    },
+    "r6540": {
+      "prefix": "open Real\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_894"
+    },
+    "r6556": {
+      "prefix": "open Real Set\nopen scoped BigOperators\n",
+      "source": "formalmath",
+      "name": "quantitative_reasoning_zh_blue_921"
+    },
+    "r6575": {
+      "prefix": "variable (n : ℕ)\n\n \nnoncomputable def polynomial (n : ℕ) : ℕ :=\n  n^8 - n^4 + 1\n\n \ndef is24kPlus1 (p : ℕ) : Prop :=\n  ∃ k : ℕ, p = 24 * k + 1\n",
+      "source": "proverbench",
+      "name": "number_theory__p1"
+    },
+    "r6577": {
+      "prefix": "open Int Nat\n\n \ndef congruence1 (n : ℕ) : Prop := n % 3 = 2\n\n \ndef congruence2 (n : ℕ) : Prop := n % 5 = 3\n\n \ndef congruence3 (n : ℕ) : Prop := n % 7 = 1\n",
+      "source": "proverbench",
+      "name": "number_theory__p3_1"
+    },
+    "r6580": {
+      "prefix": "variable {p : ℤ} (hp : Prime p)\n",
+      "source": "proverbench",
+      "name": "number_theory__p4"
+    },
+    "r6581": {
+      "prefix": "variable {n : ℤ} (hn : n ≥ 3 ∧ n % 2 = 1)\n",
+      "source": "proverbench",
+      "name": "number_theory__p5"
+    },
+    "r6582": {
+      "prefix": "variable (d : ℤ)\n",
+      "source": "proverbench",
+      "name": "number_theory__p6"
+    },
+    "r6583": {
+      "prefix": "variable {p : ℤ} (hp :Prime p) (hpForm : p % 4 = 3)\n",
+      "source": "proverbench",
+      "name": "number_theory__p7"
+    },
+    "r6585": {
+      "prefix": "variable {n : ℕ}\n",
+      "source": "proverbench",
+      "name": "number_theory__p9"
+    },
+    "r6588": {
+      "prefix": "variable (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n",
+      "source": "proverbench",
+      "name": "number_theory__p12"
+    },
+    "r6603": {
+      "prefix": "def quadraticFormPoints (n : ℕ) := {(x, y) : ℤ × ℤ | x^2 + x*y + y^2 ≤ n}\n\n \ndef countPoints (n : ℕ) : ℕ :=\n Finset.card (Finset.filter (fun p : ℤ × ℤ =>\n   p.1^2 + p.1*p.2 + p.2^2 ≤ n)\n   (Finset.product (Finset.Ico (-n) (n+1)) (Finset.Ico (-n) (n+1))))\n",
+      "source": "proverbench",
+      "name": "number_theory__p21"
+    },
+    "r6604": {
+      "prefix": "open Real Rat Int\n",
+      "source": "proverbench",
+      "name": "number_theory__p22"
+    },
+    "r6605": {
+      "prefix": "variable (n : ℕ)\n",
+      "source": "proverbench",
+      "name": "number_theory__p23"
+    },
+    "r6610": {
+      "prefix": "open Finset\n",
+      "source": "proverbench",
+      "name": "number_theory__p28"
+    },
+    "r6611": {
+      "prefix": "variable (d : ℤ) (x y : ℚ)\n",
+      "source": "proverbench",
+      "name": "number_theory__p29"
+    },
+    "r6612": {
+      "prefix": "variable {p : ℕ} {k : ℕ} (hp : p = 4 * k - 1) (hp_prime : Nat.Prime p)\nvariable {a : ℤ} (ha : ∃ x : ℤ, x^2 ≡ a [ZMOD p])\n",
+      "source": "proverbench",
+      "name": "number_theory__p30"
+    },
+    "r6614": {
+      "prefix": "variable {p : ℕ} (hp : Nat.Prime p)\n",
+      "source": "proverbench",
+      "name": "number_theory__p32"
+    },
+    "r6634": {
+      "prefix": "open Classical\n\nvariable (r : ℝ)\n\nnoncomputable def given_equation (r : ℝ) := (2 : ℝ) = (-12 : ℝ) + (2 * (r : ℝ))\n",
+      "source": "proverbench",
+      "name": "elementary_algebra__p16_1"
+    },
+    "r6647": {
+      "prefix": "open Matrix\n\n \ndef A : Matrix (Fin 2) (Fin 2) ℝ := ![![0, 1], ![5, 3]]\n\n \nnoncomputable def A_inv : Matrix (Fin 2) (Fin 2) ℝ :=\n  ![![(-3/5 : ℝ), (1/5 : ℝ)], ![1, 0]]\n",
+      "source": "proverbench",
+      "name": "linear_algebra__p2_1"
+    },
+    "r6670": {
+      "prefix": "variable {n : Type} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}\n\nvariable {u : n → ℂ} (hu : u ≠ 0) (hAB : A * B = B * A)\n\nopen Matrix\n\n \ndef IsEigenvector (M : Matrix n n ℂ) (v : n → ℂ) (eigenvalue : ℂ) := M.mulVec v = eigenvalue • v\n",
+      "source": "proverbench",
+      "name": "linear_algebra__p12"
+    },
+    "r6685": {
+      "prefix": "open Matrix\n\nvariable {m n p : ℕ}\nvariable (A : Matrix (Fin m) (Fin n) ℝ)\nvariable (B : Matrix (Fin n) (Fin p) ℝ)\n",
+      "source": "proverbench",
+      "name": "linear_algebra__p20_1"
+    },
+    "r6690": {
+      "prefix": "variable {L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)} {K : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ)}\n\ndef matrixL : Matrix (Fin 2) (Fin 3) ℝ := ![![3, -2, 6], ![-5, -3, 2]]\ndef matrixK : Matrix (Fin 4) (Fin 2) ℝ := ![![9, -2], ![4, -3], ![-5, 3], ![-9, 7]]\ndef matrixM : Matrix (Fin 4) (Fin 3) ℝ := ![![37, -12, 50], ![27, 1, 18], ![-30, 1, -24], ![-62, -3, -40]]\n",
+      "source": "proverbench",
+      "name": "linear_algebra__p22"
+    },
+    "r6703": {
+      "prefix": "variable {P : Polynomial ℝ }\n",
+      "source": "proverbench",
+      "name": "abstract_algebra__p7"
+    },
+    "r6704": {
+      "prefix": "open Function\n\nvariable (φ : ℝ → ℝ)\n\n \ndef OddFunction (φ : ℝ → ℝ) := ∀ x, φ (-x) = -φ (x)\n\n \ndef EvenFunction (f : ℝ → ℝ) := ∀ x, f (-x) = f (x)\n",
+      "source": "proverbench",
+      "name": "abstract_algebra__p8"
+    },
+    "r6717": {
+      "prefix": "variable {P : Polynomial ℝ} (hP : ∀ x : ℝ, x ≥ 0 → P.eval x ≥ 0)\n",
+      "source": "proverbench",
+      "name": "abstract_algebra__p19"
+    },
+    "r6728": {
+      "prefix": "variable {f : ℕ → ℕ} (hf_inj : Function.Injective f)\n",
+      "source": "proverbench",
+      "name": "abstract_algebra__p29"
+    },
+    "r6737": {
+      "prefix": "noncomputable def f (x : ℝ) : ℝ := x^4 / 4 - x^3 / 3 - 2 * x^2 + 4 * x + 5\n",
+      "source": "proverbench",
+      "name": "calculus__p3"
+    },
+    "r6741": {
+      "prefix": "open Real\n\n \nnoncomputable def F (x : ℝ) : ℝ := cos x ^ 2 - sin x ^ 2\n\nnoncomputable def G (x : ℝ) : ℝ := 2 * cos x ^ 2\n\nnoncomputable def H (x : ℝ) : ℝ := 2 * sin x ^ 2\n\nnoncomputable def K (x : ℝ) : ℝ := cos (2 * x)\n\n \nnoncomputable def φ (x : ℝ) : ℝ := -4 * sin x * cos x\n",
+      "source": "proverbench",
+      "name": "calculus__p7"
+    },
+    "r6754": {
+      "prefix": "open Filter Topology Real\n",
+      "source": "proverbench",
+      "name": "calculus__p16"
+    },
+    "r6757": {
+      "prefix": "open Real\n\nvariable (x : ℝ)\n",
+      "source": "proverbench",
+      "name": "calculus__p19"
+    },
+    "r6771": {
+      "prefix": "open Real\n\nvariable {a : ℝ} (ha : 0 < a)\n",
+      "source": "proverbench",
+      "name": "calculus__p31"
+    },
+    "r6775": {
+      "prefix": "open Real\n\nvariable (x : ℝ)\n\n \nnoncomputable def f (x : ℝ) : ℝ := x^3 - 9*x^2 + 24*x\n\n \nnoncomputable def f_deriv (x : ℝ) : ℝ := 3*x^2 - 18*x + 24\n\n \nnoncomputable def f_second_deriv (x : ℝ) : ℝ := 6*x - 18\n",
+      "source": "proverbench",
+      "name": "calculus__p35_1"
+    },
+    "r6788": {
+      "prefix": "open Real\n\nnoncomputable def heightFunction (t : ℝ) : ℝ := 40 * t - 16 * t^2\n",
+      "source": "proverbench",
+      "name": "calculus__p43_1"
+    },
+    "r6833": {
+      "prefix": "open Real NNReal\n\n \nnoncomputable def comparison_series (n : ℕ+) : ℝ≥0 := 1 / (2 * n)\n\n \nnoncomputable def general_term (n : ℕ+) : ℝ≥0 := (n : ℝ≥0) / ((n : ℝ≥0)^2 + 1)\n",
+      "source": "proverbench",
+      "name": "real_analysis__p6_1"
+    },
+    "r6855": {
+      "prefix": "open Polynomial\nopen Complex\n\nvariable (f : Polynomial ℂ) (hf : f = (C 1 - C 2 * X + C 1 * X^2 - C 2 * X^3 + C 1 * X^4 - C 2 * X^5 + C 1 * X^6))\n",
+      "source": "proverbench",
+      "name": "complex_analysis__p1"
+    },
+    "r6856": {
+      "prefix": "open Complex Real\n",
+      "source": "proverbench",
+      "name": "complex_analysis__p2_1"
+    },
+    "r6903": {
+      "prefix": "open Topology Filter Polynomial\n",
+      "source": "putnambench",
+      "name": "putnam_1963_b5"
+    },
+    "r6909": {
+      "prefix": "open Set Function Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1964_a5"
+    },
+    "r6915": {
+      "prefix": "open Set Function Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1964_b5"
+    },
+    "r6919": {
+      "prefix": "open EuclideanGeometry Topology Filter Complex\n",
+      "source": "putnambench",
+      "name": "putnam_1965_a3"
+    },
+    "r6937": {
+      "prefix": "open Topology Filter\n",
+      "source": "putnambench",
+      "name": "putnam_1966_b3"
+    },
+    "r6978": {
+      "prefix": "open Metric Set EuclideanGeometry Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1970_a4"
+    },
+    "r6985": {
+      "prefix": "open Set\n",
+      "source": "putnambench",
+      "name": "putnam_1971_a1"
+    },
+    "r7020": {
+      "prefix": "open Set Nat Polynomial Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1974_b2"
+    },
+    "r7085": {
+      "prefix": "open Set\n",
+      "source": "putnambench",
+      "name": "putnam_1980_b6"
+    },
+    "r7162": {
+      "prefix": "open Set Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1988_b4"
+    },
+    "r7191": {
+      "prefix": "open Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1991_b4"
+    },
+    "r7216": {
+      "prefix": "open Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1994_a1"
+    },
+    "r7224": {
+      "prefix": "open Filter Topology\n",
+      "source": "putnambench",
+      "name": "putnam_1994_b4"
+    },
+    "r7240": {
+      "prefix": "open Function\n",
+      "source": "putnambench",
+      "name": "putnam_1996_a5"
+    },
+    "r7255": {
+      "prefix": "def tetration : ℕ → ℕ → ℕ\n  | _, 0 => 1\n  | b, (m + 1) => b^(tetration b m)\n",
+      "source": "putnambench",
+      "name": "putnam_1997_b5"
+    },
+    "r7259": {
+      "prefix": "open Set Function Metric\n",
+      "source": "putnambench",
+      "name": "putnam_1998_a5"
+    },
+    "r7260": {
+      "prefix": "open Set Function Metric\nopen scoped InnerProductSpace\n",
+      "source": "putnambench",
+      "name": "putnam_1998_a6"
+    },
+    "r7276": {
+      "prefix": "open Filter Topology Metric\n",
+      "source": "putnambench",
+      "name": "putnam_1999_b6"
+    },
+    "r7299": {
+      "prefix": "open Nat Set\n",
+      "source": "putnambench",
+      "name": "putnam_2002_a5"
+    },
+    "r7303": {
+      "prefix": "open Nat Set Topology Filter Matrix MvPolynomial\n",
+      "source": "putnambench",
+      "name": "putnam_2002_b6"
+    },
+    "r7308": {
+      "prefix": "open MvPolynomial Set\n",
+      "source": "putnambench",
+      "name": "putnam_2003_a5"
+    },
+    "r7368": {
+      "prefix": "open Filter Topology Set Nat\n\ndef klimited (k n : ℕ) (s : Equiv.Perm (Fin n)) := ∀ i, |((s i) : ℤ) - i| ≤ k\n",
+      "source": "putnambench",
+      "name": "putnam_2008_b6"
+    },
+    "r7378": {
+      "prefix": "open Topology MvPolynomial Filter Set Metric\n",
+      "source": "putnambench",
+      "name": "putnam_2009_b5"
+    },
+    "r7379": {
+      "prefix": "open Topology MvPolynomial Filter Set Metric\n",
+      "source": "putnambench",
+      "name": "putnam_2009_b6"
+    },
+    "r7415": {
+      "prefix": "open Function Set\n",
+      "source": "putnambench",
+      "name": "putnam_2013_a2"
+    },
+    "r7418": {
+      "prefix": "open Function Set MeasureTheory\n",
+      "source": "putnambench",
+      "name": "putnam_2013_a5"
+    },
+    "r7425": {
+      "prefix": "open Topology Filter\n",
+      "source": "putnambench",
+      "name": "putnam_2014_a1"
+    },
+    "r7435": {
+      "prefix": "open Topology Filter Nat Set Interval\n",
+      "source": "putnambench",
+      "name": "putnam_2014_b6"
+    },
+    "r7525": {
+      "prefix": "",
+      "source": "putnambench",
+      "name": "putnam_2023_a4"
+    },
+    "r7550": {
+      "prefix": "def b : ℕ → ℤ\n| 0 => 0\n| n + 1 => 2 * (b n) ^ 2 + b n + 1\n",
+      "source": "putnambench",
+      "name": "putnam_2025_a6"
+    }
+  },
+  "excluded": {
+    "r1177": "source context contains sorry",
+    "r1401": "source contexts disagree or exact statement unavailable",
+    "r1477": "source context contains sorry",
+    "r3634": "source contexts disagree or exact statement unavailable",
+    "r3839": "source contexts disagree or exact statement unavailable",
+    "r6579": "source context contains axiom",
+    "r6596": "source context contains axiom",
+    "r6597": "source context contains axiom",
+    "r6598": "source context contains axiom",
+    "r6599": "source context contains axiom",
+    "r6623": "source context contains axiom",
+    "r6646": "source context contains axiom",
+    "r6669": "source context contains axiom",
+    "r6748": "source context contains axiom",
+    "r6763": "source context contains axiom",
+    "r6777": "source context contains axiom",
+    "r6778": "source context contains axiom",
+    "r6789": "source context contains axiom",
+    "r6790": "source context contains axiom",
+    "r6791": "source context contains axiom",
+    "r6808": "source context contains axiom",
+    "r6839": "source context contains axiom",
+    "r6850": "source context contains axiom",
+    "r6866": "source context contains axiom",
+    "r6868": "source context contains axiom",
+    "r6872": "source context contains axiom",
+    "r6874": "source context contains axiom",
+    "r6876": "source context contains axiom",
+    "r6877": "source context contains axiom"
+  }
+}

@@ -1,0 +1,14 @@
+{"arm": "base", "panel_processed": 96, "eligible": 96, "solved_so_far": 0}
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 0}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+trained: problems 49–72, move 4/16
+trained: problems 49–72, move 8/16
+trained: problems 49–72, move 12/16
+trained: problems 49–72, move 16/16
+{"arm": "trained", "panel_processed": 72, "eligible": 72, "solved_so_far": 0}
+trained: problems 73–96, move 4/16
+trained: problems 73–96, move 8/16
+trained: problems 73–96, move 12/16
+trained: problems 73–96, move 16/16
+{"arm": "trained", "panel_processed": 96, "eligible": 96, "solved_so_far": 0}
+{"panel_size": 96, "model_paths": {"base": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/student-qwen05b-7ae5576", "trained": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/live-work-2256/student/final"}, "scores": {"base": {"root_rejections": [], "action_outcomes": {"format_error": 1192, "rejected": 160, "forbidden_construct": 125}, "eligible": 96, "pass_at_1": 0.0, "pass_at_4": 0.0, "solved_at_1": [], "solved_at_4": []}, "trained": {"root_rejections": [], "action_outcomes": {"rejected": 5283, "changed": 330, "format_error": 210, "no_progress": 6, "cycle": 2}, "eligible": 96, "pass_at_1": 0.0, "pass_at_4": 0.0, "solved_at_1": [], "solved_at_4": []}}, "both_solved_at_4": [], "seconds": 434.14389861002564, "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit", "production_checker_loaded": false}

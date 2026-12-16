@@ -1,0 +1,95 @@
+{
+  "panel_size": 96,
+  "model_paths": {
+    "base": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/student-qwen05b-7ae5576",
+    "trained": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final"
+  },
+  "scores": {
+    "base": {
+      "root_rejections": [],
+      "action_outcomes": {
+        "format_error": 1192,
+        "rejected": 160,
+        "forbidden_construct": 125
+      },
+      "eligible": 96,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "solved_at_1": [],
+      "solved_at_4": []
+    },
+    "trained": {
+      "root_rejections": [],
+      "action_outcomes": {
+        "rejected": 1942,
+        "changed": 1510,
+        "format_error": 542,
+        "accepted": 65,
+        "no_progress": 4,
+        "cycle": 1
+      },
+      "eligible": 96,
+      "pass_at_1": 0.20833333333333334,
+      "pass_at_4": 0.3229166666666667,
+      "solved_at_1": [
+        "c16450",
+        "c17877",
+        "c20226",
+        "c20797",
+        "c20816",
+        "c23157",
+        "c24407",
+        "c24444",
+        "c24698",
+        "c26035",
+        "c30775",
+        "c32160",
+        "c35194",
+        "c35831",
+        "c36770",
+        "c37657",
+        "c37766",
+        "c38580",
+        "c6123",
+        "c9587"
+      ],
+      "solved_at_4": [
+        "c15077",
+        "c16450",
+        "c17877",
+        "c1969",
+        "c20226",
+        "c20797",
+        "c20816",
+        "c23157",
+        "c24225",
+        "c24407",
+        "c24444",
+        "c24698",
+        "c26026",
+        "c26035",
+        "c26585",
+        "c30518",
+        "c30775",
+        "c32160",
+        "c33936",
+        "c34510",
+        "c35194",
+        "c3537",
+        "c35831",
+        "c36770",
+        "c37657",
+        "c37766",
+        "c38580",
+        "c5590",
+        "c6123",
+        "c6648",
+        "c9587"
+      ]
+    }
+  },
+  "both_solved_at_4": [],
+  "seconds": 1002.7358227241784,
+  "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit",
+  "production_checker_loaded": false
+}

@@ -1,0 +1,495 @@
+{
+  "source_sha256": "44a67e71a698dcc57a5490eda351e31453e478c1b439b7ed3d76241bb4e40c17",
+  "seed": 20261201,
+  "rows": [
+    {
+      "problem_id": "c3321",
+      "source": "goedel_v2_sft",
+      "statement": "(S : Finset ℕ) (h₀ : ∀ (n : ℕ), n ∈ S ↔ 1 ≤ n ∧ n ≤ 9999 ∧ n % 10000 = 1447 % 10000 ∨ n % 10000 = 1200 % 10000 ∨ n % 10000 = 1231 % 10000) : S.card = 360"
+    },
+    {
+      "problem_id": "c18177",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (N : ℕ) (c : ℤ) (b : ℤ) (hp : Nat.Prime p) (hN : N > 0) (hN_not_div : ¬(p : ℤ) ∣ (N : ℤ)) (h_eq : c^2 * (N : ℤ) = (p : ℤ)^2 * b) : (p : ℤ) ∣ c"
+    },
+    {
+      "problem_id": "c27320",
+      "source": "goedel_v2_sft",
+      "statement": "(q m : ℕ) (h₀ : q = ∏ p in Finset.filter (Nat.Prime) (Finset.Icc 2 53), p) (h₁ : m ∈ Finset.Icc 2 51) : ¬ (q + m) % 53 = 0"
+    },
+    {
+      "problem_id": "c29644",
+      "source": "goedel_v2_sft",
+      "statement": ": (∃ (A : Fin 3 → ℕ+), (∀ k : Fin 3, ¬(5 ∣ (A k : ℕ))) ∧ (∀ k : Fin 3, ¬(5 ∣ ((A k : ℕ)^(k.val + 1) - 3))) ∧ (∃ S : Finset (Fin 3), (∏ i in S, (A i : ℕ)) ≡ 3 [MOD 5])) ∧ (∀ p : ℕ, Nat.Prime p → Odd p → p < 5 → ¬∃ (A : Fin (p - 2) → ℕ+), (∀ k : Fin (p - 2), ¬(p ∣ (A k : ℕ))) ∧ (∀ k : Fin (p - 2), ¬(p ∣ ((A k : ℕ)^(k.val + 1) - 3))) ∧ (∃ S : Finset (Fin (p - 2)), (∏ i in S, (A i : ℕ)) ≡ 3 [MOD p]))"
+    },
+    {
+      "problem_id": "c3537",
+      "source": "lw_goedel",
+      "statement": "(S : Finset ℤ) (hS : S.card = 18) : ∃ a b, a ∈ S ∧ b ∈ S ∧ a - b ≡ 0 [ZMOD 17]"
+    },
+    {
+      "problem_id": "c13472",
+      "source": "stp",
+      "statement": "(n : ℕ) (hn : n ≠ 0) (h : Nat.Prime n) (G : Type*) [Group G] [Fintype G] [Fact (Nat.card G = n)] (a : G) : a ^ 2 = 1 ↔ a = a⁻¹ ∧ a ^ n = 1"
+    },
+    {
+      "problem_id": "c21849",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (k : ℕ) (hk : k > 0) (a : Fin k → ℤ) (h_exactly_one : ∃! i : Fin k, ¬ (p : ℤ) ∣ a i) : ¬ (p : ℤ) ∣ (Finset.sum Finset.univ a)"
+    },
+    {
+      "problem_id": "c13617",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (hn : n ≠ 0) (hn' : ¬ Nat.Prime n) : ((∑ k in Finset.Ico 1 (n + 1), (k : ℤ)) / n) ≤ n"
+    },
+    {
+      "problem_id": "c33246",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ a b c d : ℕ, a^3 + b^3 + c^3 + d^3 = 2001 → Nat.gcd (Nat.gcd (Nat.gcd a b) c) d = 1"
+    },
+    {
+      "problem_id": "c2093",
+      "source": "stp",
+      "statement": "(G : Type*) [Group G] [Fintype G] (h₁ : Fintype.card G ∣ 2) (h₂ : ∃ y : G, orderOf y = 2) : ∀ a : G, a * a = 1 ↔ ∀ g : G, g = g⁻¹ ∧ ∀ x y : G, x * y = y * x"
+    },
+    {
+      "problem_id": "c24174",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (m : ℕ) (hp_prime : Nat.Prime p) (hp_odd : Odd p) (hm : m ≡ 1 [MOD (p - 1)]) : 2^m ≡ 2 [MOD p]"
+    },
+    {
+      "problem_id": "c15649",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₀ : 2 < n) (h₁ : ¬ Nat.Prime n) : ∃ k : ℕ, k ∣ n ∧ k ≠ 1 ∧ k ≠ n"
+    },
+    {
+      "problem_id": "c11438",
+      "source": "stp",
+      "statement": "(n : ℕ) (hn : 0 < n) (h : Nat.Prime n) (a : ℕ → ℕ) (h₀ : ∀ k : ℕ, k < n ∨ k = n → a k = Nat.div (k^2) n) : ∑ k in Finset.filter (fun k => k ∣ n) (Finset.Ico 0 (n + 1)), a k ≤ 2^n * (n + 1)"
+    },
+    {
+      "problem_id": "c38580",
+      "source": "stp",
+      "statement": "{n : ℕ} (h₀ : 2 < n) : (5^n) % 7 < n * 2^n"
+    },
+    {
+      "problem_id": "c36024",
+      "source": "goedel_v2_sft",
+      "statement": ": ∃ n : ℕ, n > 0 ∧ 2^n + n ≡ 0 [MOD 25]"
+    },
+    {
+      "problem_id": "c20819",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (hp1 : p ≠ 2) (h2 : (p : ℤ) ^ 2 ∣ 4 ^ p) : p ^ 2 ^ (p - 2) ≠ 4 ^ (p - 2)"
+    },
+    {
+      "problem_id": "c23785",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (h₀ : Nat.Prime p) (h₁ : (7 : ℕ) ≤ p) (h₂ : p ≥ (7 : ℕ)) (h₃ : p - (1 : ℕ) ≥ (2 : ℕ)) (h₄ : p - (2 : ℕ) ≥ (1 : ℕ)) (h₅ : ∀ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), (↑k : ZMod p)⁻¹ * ((↑k : ZMod p) + (1 : ZMod p))⁻¹ = (↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹) (h₆ : ∑ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), (↑k : ZMod p)⁻¹ * ((↑k : ZMod p) + (1 : ZMod p))⁻¹ = ∑ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), ((↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹)) (h₇₁ : p ≥ (7 : ℕ)) (h₇₂ : p - (1 : ℕ) ≥ (2 : ℕ)) (h₇₃ : p - (2 : ℕ) ≥ (1 : ℕ)) (h₇₄ : ∀ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), (↑k : ZMod p)⁻¹ * ((↑k : ZMod p) + (1 : ZMod p))⁻¹ = (↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹) (h₇₅ : ∑ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), (↑k : ZMod p)⁻¹ * ((↑k : ZMod p) + (1 : ZMod p))⁻¹ = ∑ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), ((↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹)) (h₇₇ : ∀ n ≤ p - (2 : ℕ), ∑ k ∈ Finset.Icc (1 : ℕ) n, ((↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹) = (1 : ZMod p) - (↑(n + (1 : ℕ)) : ZMod p)⁻¹) (h₇₈ : ∑ k ∈ Finset.Icc (1 : ℕ) (p - (2 : ℕ)), ((↑k : ZMod p)⁻¹ - ((↑k : ZMod p) + (1 : ZMod p))⁻¹) = (1 : ZMod p) - (↑(p - (2 : ℕ) + (1 : ℕ)) : ZMod p)⁻¹) : (↑(p - (2 : ℕ) + (1 : ℕ)) : ZMod p) = (↑p : ZMod p) - (1 : ZMod p)"
+    },
+    {
+      "problem_id": "c25320",
+      "source": "stp",
+      "statement": "(p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Fintype G] (hG : Nat.card G = p) : IsCyclic G ↔ p ∣ Nat.card G ∧ ∃ x : G, Nat.card (Subgroup.zpowers x) = p"
+    },
+    {
+      "problem_id": "c30518",
+      "source": "goedel_v2_sft",
+      "statement": ": ¬ ( ∀ (N : ℕ) (k : ℕ) (a : Fin k → ℤ) (hN : 0 < N) (hcoprime : ∀ i, Int.gcd (a i) (N : ℤ) = 1), ∃ (j : Fin k) (b : ℤ), Int.gcd b (N : ℤ) = 1 ∧ ∀ i : Fin k, b ≡ a i [ZMOD (N / Int.natAbs (Int.gcd (N : ℤ) (a i - a j)))] )"
+    },
+    {
+      "problem_id": "c22826",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) {a : ℕ} (h₀ : a ≡ 0 [MOD p] ) : a ^ (p^ (p + 1)) % p = 0 ∧ (p^ (p + 1) ∣ a ^ (p^ (p + 1)))"
+    },
+    {
+      "problem_id": "c9587",
+      "source": "goedel_v2_sft",
+      "statement": "(m : ℕ) (a : ℤ) (k : ℕ) (hm : 0 < m) (ha : Int.gcd a m = 1) (hk : (k : ℕ) = orderOf (a : ZMod m)) (d : ℕ) (hd : 0 < d) (h : (a : ZMod m) ^ d = 1) : k ∣ d"
+    },
+    {
+      "problem_id": "c23157",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : p.Prime) (hp1 : p ≠ 2) {a : ℕ} (ha : a ^ p = 2) : a ≡ 0 [ZMOD p] ↔ a = p"
+    },
+    {
+      "problem_id": "c15450",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₀ : 1 < n) : (∀ a : ℕ, a ≤ n → Nat.gcd a n = 1 → (3 ^ a) % 8 < 8) → (3 ^ n) % 8 ≠ 0"
+    },
+    {
+      "problem_id": "c18684",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) ( a : ℕ) ( h₁ : p ∣ a ^ p) : p ∣ a ∧ a ≠ 0 ∧ ( 2 < p) → (a ^ p) % p = 0 ∧ (a ^ p) % (p ^ 2) ≤ a ^ 2"
+    },
+    {
+      "problem_id": "c35831",
+      "source": "stp",
+      "statement": ": ∃ b, (b * 10 + 1) ∣ (b^2 + 2)"
+    },
+    {
+      "problem_id": "c24407",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) [Fact (Nat.Prime p)] (P : ℕ) (h₁ : p ∣ P^2) : p * (P / p) ≤ P * p"
+    },
+    {
+      "problem_id": "c16450",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₁ : n ∣ 2) (h₂ : 1 < n) : ∑ k in Finset.range n, k ≤ (n^2 - 1) / 2"
+    },
+    {
+      "problem_id": "c5830",
+      "source": "goedel_v2_sft",
+      "statement": "(a b : ℤ) (h : a ≡ b [ZMOD 3]) : (a^2 + b^2 ≡ 2 * a^2 [ZMOD 3]) ∧ (3 ∣ (a^2 + b^2) ↔ a ≡ 0 [ZMOD 3])"
+    },
+    {
+      "problem_id": "c5633",
+      "source": "stp",
+      "statement": "(a b : ℕ) (h₁ : b ≠ 0) : b ∣ a^2 ↔ b ∣ a^2 ∨ b ∣ a"
+    },
+    {
+      "problem_id": "c18022",
+      "source": "goedel_v2_sft",
+      "statement": "(n p m r : ℕ) (hp : Nat.Prime p) (hn : 0 < n) (h : n = m * p + r) (hr : r < p) : n / p = m ∧ n % p = r"
+    },
+    {
+      "problem_id": "c37110",
+      "source": "stp",
+      "statement": "{G : Type*} [Group G] [Fintype G] (hG : Even (Nat.card G)) : (∃x : G, Nat.Prime (orderOf x)) ↔ ∃ (p : ℕ), Nat.Prime p ∧ p ∣ Nat.card G"
+    },
+    {
+      "problem_id": "c176",
+      "source": "goedel_v2_sft",
+      "statement": "(A : Finset ℕ) (h₀ : ∀ (a : ℕ), a ∈ A ↔ 5 < a ∧ a % 10 = 5) : A.card = 16"
+    },
+    {
+      "problem_id": "c24698",
+      "source": "stp",
+      "statement": "(p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2 ) (a : ℕ) (h₁ : a ≠ 0 ∧ a^p = p) : a ^ (p ^ 2) ≠ 3 * (p - 2)"
+    },
+    {
+      "problem_id": "c22384",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) : (∑ k in Finset.range (p - 1), (1 : ℚ) / k) ≤ 2 * (p - 1)"
+    },
+    {
+      "problem_id": "c18955",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (a : ℕ) (ha : a > 1 ∧ a ^ p - 1 ∣ p) : (a ^ p)^ (p - 1) % p ≤ a^ (p - 1)"
+    },
+    {
+      "problem_id": "c9702",
+      "source": "goedel_v2_sft",
+      "statement": "(m : ℕ) (hm : 0 < m) : ∀ x : ℕ, 0 < x → (Nat.Coprime x m ↔ ∀ p : ℕ, Nat.Prime p → p ∣ m → ¬(p ∣ x))"
+    },
+    {
+      "problem_id": "c6648",
+      "source": "goedel_v2_sft",
+      "statement": "(a b c : ℤ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h1 : b ∣ 2 * a - 1) (h2 : c ∣ 2 * b - 1) (h3 : a ∣ 2 * c - 1) : (2 * a ≡ 1 [ZMOD b]) ∧ (2 * b ≡ 1 [ZMOD c]) ∧ (2 * c ≡ 1 [ZMOD a])"
+    },
+    {
+      "problem_id": "c13757",
+      "source": "stp",
+      "statement": "(n : ℕ) (hn : n ≠ 0) : (10 : ℕ) ^ n % 9 ≤ n * 6 ^ n"
+    },
+    {
+      "problem_id": "c36770",
+      "source": "stp",
+      "statement": "{G : Type*} [Group G] [Fact (Nat.card G ∣ 2)] (a : G) : a * a = 1↔ ∀ b : G, b = b⁻¹ ∧ ∀ b c : G, b * c * b * c = 1"
+    },
+    {
+      "problem_id": "c26035",
+      "source": "stp",
+      "statement": "(p n : ℕ) (hp : Nat.Prime p) (hn : 1 < n) : p ^ 1 / p ≤ p ^ n"
+    },
+    {
+      "problem_id": "c7077",
+      "source": "goedel_v2_sft",
+      "statement": "(a b k n : ℕ) (ha : a = b * k) (h_pos : 0 < a ∧ 0 < b ∧ 0 < k ∧ 0 < n) (h_div : (b^n + n : ℤ) ∣ (a^n + n : ℤ)) : (b^n + n : ℤ) ∣ (n : ℤ) * (1 - (k^n : ℤ))"
+    },
+    {
+      "problem_id": "c20226",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (h2 : ∃ m : ℕ, m > 2 ∧ p = 2 * m) : p ^ p ≠ 23"
+    },
+    {
+      "problem_id": "c10883",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (a : ℕ → ℕ) (h₀ : 1 < n ∧ ∀ k, a k = n - k) : Finset.card (Finset.filter (fun x => x % (n + 1) = n) (Finset.Icc n (n + 1)) ) ≤ n^3 / (n + 1)"
+    },
+    {
+      "problem_id": "c28697",
+      "source": "goedel_v2_sft",
+      "statement": "(x y z : ℕ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (h_eq : 3^x + 4^y = 5^z) : (Even y → x ≡ 2 [MOD 4]) ∧ (Odd y → x ≡ 0 [MOD 4])"
+    },
+    {
+      "problem_id": "c24225",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (n : ℕ) (hp : Nat.Prime p) (hn : 1 < n) : (p : ℤ) ^ n / p ^ (n-1) ≤ p ^ (n * 2)"
+    },
+    {
+      "problem_id": "c31705",
+      "source": "goedel_v2_sft",
+      "statement": ": ¬ ∃ n : ℕ, n > 0 ∧ Even n ∧ 2^n ∣ (3^n + 1)"
+    },
+    {
+      "problem_id": "c34510",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ p : ℕ, Nat.Prime p → (p ^ (p ^ 2 + 1) - p) ≠ 2 * p"
+    },
+    {
+      "problem_id": "c15077",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₀ : 1 < n) (h₁ : n ^ 3 ∣ 246) : n ≤ 3 ^ (2 * (2 * n + 1) + 1)"
+    },
+    {
+      "problem_id": "c34944",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ x : ℤ, x > 1 → ∃ y : ℤ, y > x ∧ (x^3 + y) ∣ (x + y^3)"
+    },
+    {
+      "problem_id": "c16391",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₁ : 1 < n) : 9 ∣ 10 ^ n - 1 ↔ ∃ a : ℕ, 10^n ≡ a [MOD 9] ∧ a < 9"
+    },
+    {
+      "problem_id": "c35775",
+      "source": "goedel_v2_sft",
+      "statement": ": ∃ S : ℕ, S > 0 ∧ Even S ∧ (∀ p : ℕ, Nat.Prime p → ¬Nat.Prime (p^2 + S)) ∧ (∀ m : ℕ, m > 0 → Even m → (∀ p : ℕ, Nat.Prime p → ¬Nat.Prime (p^2 + m)) → S ≤ m) ∧ S = 26"
+    },
+    {
+      "problem_id": "c26947",
+      "source": "goedel_v2_sft",
+      "statement": "(p q : ℕ) (n : ℤ) (hp : Nat.Prime p) (hq : Nat.Prime q) (h : (p * (p + 3) + q * (q + 3) : ℤ) = n * (n + 3)) : p = 3 ∨ q = 3"
+    },
+    {
+      "problem_id": "c34191",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ n : ℕ, n ≥ 10 → 100 ∣ n.factorial"
+    },
+    {
+      "problem_id": "c24471",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) (h₀ : 1 < a ∧ a < p) : (a : ZMod p) ≠ 0 ↔ ∃ k : ℕ, a ≡ 0 [ZMOD k] ∧ k < p"
+    },
+    {
+      "problem_id": "c16679",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (p : ℕ) (k : ℕ) (hn : n = p^k) (hp : Nat.Prime p) (hk : k ≥ 1) : Nat.totient n = p^k - p^(k-1)"
+    },
+    {
+      "problem_id": "c18050",
+      "source": "lw_goedel",
+      "statement": "(n:ℕ) : 6 ∣ n^5 - n"
+    },
+    {
+      "problem_id": "c1771",
+      "source": "stp",
+      "statement": "(G : Type*) [Group G] [Fintype G] (h₀ : Fintype.card G ∣ 2) : ∀ (a : G), a * a = 1 ∧ ∀ (a : G), a ≠ 1 ↔ orderOf a = 2"
+    },
+    {
+      "problem_id": "c20797",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (hp1 : p ≠ 2) (h : 4 < p ) : p ∣ (2 : ℕ) ^ (p ^ 2) → p ∣ 16 ^ p"
+    },
+    {
+      "problem_id": "c19210",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (b a : ℕ) (h₁ : p ∣ a) (h₂ : a ≡ b [MOD p] ) : (p : ℤ) ∣ b ^ p - a ^ p ∨ p = 1"
+    },
+    {
+      "problem_id": "c34068",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ n : ℕ, n > 1 → Odd n → ∃ p : ℕ, Nat.Prime p ∧ Odd p ∧ p ∣ n"
+    },
+    {
+      "problem_id": "c29557",
+      "source": "goedel_v2_sft",
+      "statement": ": (∀ p a : ℕ, Nat.Prime p → ¬(p ∣ a) → a^(p-1) ≡ 1 [MOD p]) ∧ (3^1991 ≡ 3^23 [MOD 83])"
+    },
+    {
+      "problem_id": "c27875",
+      "source": "stp",
+      "statement": "(x : ℕ) (h₁ : x > 0) (h₂ : x ^ 3 ≡ 1 [ZMOD 9]) : x ≡ 1 [ZMOD 3] ∨ x = 2"
+    },
+    {
+      "problem_id": "c6992",
+      "source": "goedel_v2_sft",
+      "statement": "(a b c n : ℤ) (k : ℕ) (h₁ : a ≡ b [ZMOD k]) (h₂ : b ≡ c [ZMOD k]) : a ≡ c [ZMOD k] ↔ ∃ (w : ℤ), b - a + w * k = c - a"
+    },
+    {
+      "problem_id": "c37657",
+      "source": "stp",
+      "statement": "{G : Type*} [Group G] [Fintype G] (h₁ : Nat.card G ∣ 2) (a : G) : a^3 / a^2 = a^2 / a^3"
+    },
+    {
+      "problem_id": "c17877",
+      "source": "stp",
+      "statement": "(n m : ℕ) (h₀ : 0 < n ∧ 0 < m) (h₁ : Nat.Prime n) (h₂ : Nat.Prime m) (h₃ : n^5 * m % n = 0) : n * m^3 % m ≤ n^4"
+    },
+    {
+      "problem_id": "c14413",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₀ : 0 < n) (h₁ : 2 ≤ n) : (Finset.filter (fun x => x ∣ n) (Finset.Icc 1 n)).card ≥ 1 ∧ (Finset.filter (fun x => x ∣ n) (Finset.Icc 1 n)).card ≤ n"
+    },
+    {
+      "problem_id": "c26585",
+      "source": "goedel_v2_sft",
+      "statement": "(p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hne : p ≠ q) : ∀ k : ℕ, 0 < k → ¬(p ∣ q^k)"
+    },
+    {
+      "problem_id": "c37766",
+      "source": "stp",
+      "statement": "{G : Type*} [Group G] [Fintype G] [Fact (Fintype.card G = 2)] (a : G) : a * a = 1 ↔ ∃ n : ℕ, orderOf a = n ∧ n ∣ 2"
+    },
+    {
+      "problem_id": "c8036",
+      "source": "goedel_v2_sft",
+      "statement": "(b : ℤ) (hb : 1 < b) (S : Set ℤ) (h0 : 0 ∈ S) (hS : ∀ s₁ s₂, s₁ ∈ S → s₂ ∈ S → s₁ ≡ s₂ [ZMOD b] → s₁ = s₂) (s₁ s₂ : ℤ) (hs₁ : s₁ ∈ S) (hs₂ : s₂ ∈ S) (h : s₁ * b^2 + s₂ * b = 0) : s₁ = 0 ∧ s₂ = 0"
+    },
+    {
+      "problem_id": "c16745",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (x : ℕ) (p : ℕ) (h1 : 2^n - x = p) (h2 : Nat.Prime p) (h3 : Even x) : x = 2^n - 2"
+    },
+    {
+      "problem_id": "c20816",
+      "source": "stp",
+      "statement": "(p : ℕ) (hp : Nat.Prime p) (hp1 : p ≠ 2) (h1 : p ∣ 2 ^ 30) : p = 7"
+    },
+    {
+      "problem_id": "c31316",
+      "source": "goedel_v2_sft",
+      "statement": ": ¬ ( ∀ n : ℕ, 0 < n → (∀ k : ℕ, n ≠ 10^k) → ((Nat.digits 10 (n^101)).sum > 100) ∧ (∀ x : ℕ, 0 < x → x < 101 → (Nat.digits 10 (n^x)).sum ≤ 100) )"
+    },
+    {
+      "problem_id": "c24071",
+      "source": "goedel_v2_sft",
+      "statement": "(p : ℕ) (k : ℕ) (hp : Nat.Prime p) (hk : k ≥ 1) : (Finset.sum (Finset.range (k + 1)) (fun i => p^i)) > p^k"
+    },
+    {
+      "problem_id": "c24444",
+      "source": "stp",
+      "statement": "(p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) (h : a ^ p = 2) : (a : ℤ) ^ 2 ∣ 2"
+    },
+    {
+      "problem_id": "c29177",
+      "source": "goedel_v2_sft",
+      "statement": ": (∀ (p : ℕ) (a : ℤ), Nat.Prime p → ¬(p : ℤ) ∣ a → a^(p-1) ≡ 1 [ZMOD p]) ∧ (∀ (n : ℤ), ¬(13 : ℤ) ∣ n → n^12 ≡ 1 [ZMOD 13])"
+    },
+    {
+      "problem_id": "c33936",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ n : ℕ, Nat.Prime n → Even n → n = 2"
+    },
+    {
+      "problem_id": "c38502",
+      "source": "goedel_v2_sft",
+      "statement": "{n : ℕ} (hn : n > 0) (hodd : Odd n) (xs : Fin n → ℤ) (hodd_xs : ∀ i, Odd (xs i)) (hsum : ∑ i, (xs i)^2 = n^4) : n % 8 = 1"
+    },
+    {
+      "problem_id": "c26373",
+      "source": "stp",
+      "statement": "(p n : ℕ) (h₀ : 1 < p ∧ 1 < n ∧ Nat.Prime p) (h₁ : p^n = 20) : p = 5 ↔ n = 2"
+    },
+    {
+      "problem_id": "c11769",
+      "source": "stp",
+      "statement": "(n : ℕ) (hn : 1 < n) ( h : Nat.Prime n) ( a : ℕ) ( ha : 2 < a ∧ a ≡ 0 [MOD n]) : a ^ (a + a) % (n+1) ≤ a ^ a"
+    },
+    {
+      "problem_id": "c33334",
+      "source": "goedel_v2_sft",
+      "statement": ": ∀ f : ℕ → ℕ, (∀ x y : ℕ, (f x + f y : ℤ) ∣ ((x : ℤ)^2 - (y : ℤ)^2)) → f 1 = 1 → f 2 = 2 → f 10 = 10"
+    },
+    {
+      "problem_id": "c26026",
+      "source": "stp",
+      "statement": "(p n : ℕ) (hp : Nat.Prime p) (hn : 1 < n) : p ^ (n - 1) * (1 - 1 / p) ≤ p ^ n"
+    },
+    {
+      "problem_id": "c32160",
+      "source": "goedel_v2_sft",
+      "statement": ": ¬∃ x y : ZMod 9, x^2 - 2*y^2 = 3"
+    },
+    {
+      "problem_id": "c15179",
+      "source": "stp",
+      "statement": "(n : ℕ) (h₀ : 1 < n) (h₁ : ¬Nat.Prime n) (a : ℕ) (h₂ : a^2 ^ (n - 1) = 2) : a ≡ 0 [MOD n] ↔ a ^ n = 2"
+    },
+    {
+      "problem_id": "c35194",
+      "source": "stp",
+      "statement": ": ∀ {a b : ℕ} {n : ℕ} (_ : a * 2 + b * 5 = 1), (∑ i : ℕ in Finset.range n, choose (2 * i) i) % 2 = if n % 2 = 0 then choose (2 * n) n % 2 else 0"
+    },
+    {
+      "problem_id": "c37227",
+      "source": "stp",
+      "statement": "{G : Type*} [Group G] [Fintype G] (hG : Fintype.card G ≤ 2) {p : ℕ} (hp : Nat.Prime p) (hGp : Nat.card G = p * (p + 1)) : (∀ a : G, a ≠ 1 ↔ orderOf a = 2) ↔ ∀ x : G, x * x = 1"
+    },
+    {
+      "problem_id": "c8292",
+      "source": "goedel_v2_sft",
+      "statement": "(d : ℤ) (a₁ a₂ : ℤ) (h_disjoint : ∀ n m : ℤ, a₁ + n * d ≠ a₂ + m * d) : ¬(a₁ ≡ a₂ [ZMOD d])"
+    },
+    {
+      "problem_id": "c3204",
+      "source": "goedel_v2_sft",
+      "statement": "(S : Finset ℕ) (h₀ : ∀ (n : ℕ), n ∈ S ↔ 0 < n ∧ n % 5 = 0 ∧ ∃ k, n = k^2) : S.sum (fun n ↦ n) = 3500"
+    },
+    {
+      "problem_id": "c1969",
+      "source": "stp",
+      "statement": "(G : Type*) [Group G] [Fintype G] (h₀ : Nat.card G ∣ 2) {a b : G} (h₁ : a ≠ 1) ( h₂ : b ≠ 1) (h₃ : a * b ∈ setOf (IsUnit)) : a * b * a * b = 1 ↔ (a * b) ^ (-4 : ℤ) = 1"
+    },
+    {
+      "problem_id": "c5354",
+      "source": "goedel_v2_sft",
+      "statement": "(a b : ℕ) (h₀ : 0 < a ∧ 0 < b) (h₁ : a^4 ∣ b^4 ∧ b ≠ a) : a ≡ 0 [MOD b] ↔ a = b"
+    },
+    {
+      "problem_id": "c5590",
+      "source": "stp",
+      "statement": "(a b : ℕ) (h₁ : Odd a ∧ Odd b) (h₂ : b ≠ 0) (h₃ : 4 ∣ (a^2 + b^2)) : a^2 + b^2 = 4 * (a^2 + b^2)"
+    },
+    {
+      "problem_id": "c13675",
+      "source": "stp",
+      "statement": "(n : ℕ) (hn : n ≠ 0) (hn1 : n.Prime) (a : ℤ) : a ≡ 0 [ZMOD n] ↔ ∃ (b : ℤ), a = b * n ∧ ∀ (c : ℤ), c ≡ 0 [ZMOD n] → c * b ≡ 0 [ZMOD n]"
+    },
+    {
+      "problem_id": "c1230",
+      "source": "stp",
+      "statement": "(G : Type*) [Group G] [Fintype G] (hG : Even (Nat.card G)) : 2 ∣ Nat.card G ↔ ∃ x : G, x ≠ 1 ∧ x^2 = 1 ∧ Nat.card (Subgroup.zpowers x) ≤ 2 * Nat.card G"
+    },
+    {
+      "problem_id": "c14440",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (h₀ : 0 < n) (h₁ : 72∣n^2) : 12∣n"
+    },
+    {
+      "problem_id": "c11131",
+      "source": "goedel_v2_sft",
+      "statement": "(n : ℕ) (h : Odd n) : (∑ k in Finset.range n, (if Odd (k + 1) then (k + 1)^2 else 2 * (k + 1)^2)) = n^2 * (n + 1) / 2"
+    },
+    {
+      "problem_id": "c30775",
+      "source": "goedel_v2_sft",
+      "statement": ": ¬ ( ∀ (k : ℕ) (ih : (digits (10 : ℕ) ((39 : ℕ) * (10 : ℕ) ^ k)).sum = (digits (10 : ℕ) (39 : ℕ)).sum), digits (10 : ℕ) ((39 : ℕ) * (10 : ℕ) ^ k * (10 : ℕ)) = digits (10 : ℕ) ((39 : ℕ) * (10 : ℕ) ^ k) ++ [(0 : ℕ)] )"
+    },
+    {
+      "problem_id": "c6123",
+      "source": "goedel_v2_sft",
+      "statement": "(a b : ℤ) (n : ℤ) (h₀ : 0 < n) (h₁ : a ≡ b [ZMOD n]) : ∃ k : ℤ , a + k * n = b ∨ a - k * n = b"
+    }
+  ],
+  "attempts_per_problem": 4,
+  "max_tactic_steps": 16,
+  "max_new_tokens_per_attempt": 512,
+  "sampling": {
+    "temperature": 0.6,
+    "top_k": 32,
+    "top_p": 1.0,
+    "close_after_second_fence": true
+  }
+}

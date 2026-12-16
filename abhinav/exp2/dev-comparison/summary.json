@@ -1,0 +1,41 @@
+{
+  "panel_size": 96,
+  "model_paths": {
+    "base": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/student-qwen05b-7ae5576",
+    "trained": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/live-work-2256/student/final"
+  },
+  "scores": {
+    "base": {
+      "root_rejections": [],
+      "action_outcomes": {
+        "format_error": 1192,
+        "rejected": 160,
+        "forbidden_construct": 125
+      },
+      "eligible": 96,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "solved_at_1": [],
+      "solved_at_4": []
+    },
+    "trained": {
+      "root_rejections": [],
+      "action_outcomes": {
+        "rejected": 5283,
+        "changed": 330,
+        "format_error": 210,
+        "no_progress": 6,
+        "cycle": 2
+      },
+      "eligible": 96,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "solved_at_1": [],
+      "solved_at_4": []
+    }
+  },
+  "both_solved_at_4": [],
+  "seconds": 434.14389861002564,
+  "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit",
+  "production_checker_loaded": false
+}

@@ -1,0 +1,15 @@
+Processing ./fast-support/wheels/causal_conv1d-1.6.2.post1+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl
+Processing ./fast-support/wheels/einops-0.8.1-py3-none-any.whl
+Processing ./fast-support/wheels/fla_core-0.4.2-py3-none-any.whl
+Processing ./fast-support/wheels/flash_linear_attention-0.4.2-py3-none-any.whl
+Processing ./fast-support/wheels/ninja-1.11.1.4-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+Installing collected packages: ninja, flash-linear-attention, fla-core, einops, causal-conv1d
+Successfully installed causal-conv1d-1.6.2.post1 einops-0.8.1 fla-core-0.4.2 flash-linear-attention-0.4.2 ninja-1.11.1.4
+No broken requirements found.
+Offline kernel installation and causal-conv1d ABI import passed.
+{"device": "NVIDIA B200 MIG 1g.23gb", "capability": [10, 0], "kernels": ["causal_conv1d.causal_conv1d_interface.causal_conv1d_fn", "causal_conv1d.causal_conv1d_interface.causal_conv1d_update", "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule", "fla.ops.gated_delta_rule.fused_recurrent.fused_recurrent_gated_delta_rule"]}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 119/473 [00:00<00:00, 1172.26it/s]Loading weights:  50%|█████     | 237/473 [00:00<00:00, 1117.32it/s]Loading weights:  87%|████████▋ | 410/473 [00:00<00:00, 1379.53it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1411.25it/s]
+{"update": 1, "seconds": 93.2568749114871, "loss": 1.0469195693731308, "peak_gib": 14.412286758422852}
+{"update": 2, "seconds": 1.3569018635898829, "loss": 1.4700048938393593, "peak_gib": 14.412286758422852}
+{"update": 3, "seconds": 1.1697409898042679, "loss": 0.45223752968013287, "peak_gib": 14.412286758422852}
+Fast path passed forward, backward, optimizer, and cached generation.

@@ -1,0 +1,21 @@
+{
+  "data_sha256": {
+    "train": "b8ac8463f60322d860e27055ef416f25a8d96d549caf47f3e352607cda314cca",
+    "loss_check": "90e8dcd1579d33f8db1f01981ba79166fb703e0c67770ada612e1dcd2fe7f489"
+  },
+  "row_counts": {
+    "train": {
+      "kept": 118842,
+      "dropped": 423
+    },
+    "loss_check": {
+      "kept": 1163,
+      "dropped": 3
+    }
+  },
+  "starting_model": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/qwen35-base-dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "seed": 20261201,
+  "max_length": 2048,
+  "max_answer": 256,
+  "gradient_accumulation": 8
+}

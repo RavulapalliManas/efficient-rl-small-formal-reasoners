@@ -1,0 +1,60 @@
+accelerate==1.16.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+causal-conv1d @ file:///raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/fast-support/wheels/causal_conv1d-1.6.2.post1%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl#sha256=ee5a87ebc4a8bb04408e20cc95cdb85e90742b90c0bcdfb1384a88758f2ee246
+certifi==2026.11.20
+click==8.5.1
+einops @ file:///raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/fast-support/wheels/einops-0.8.1-py3-none-any.whl#sha256=919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737
+filelock==4.2.4
+fla-core @ file:///raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/fast-support/wheels/fla_core-0.4.2-py3-none-any.whl#sha256=cba3db29380002da3cbfc0db94d6efac19aaf528900d19c05c2765e8f3cc485b
+flash-linear-attention @ file:///raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/fast-support/wheels/flash_linear_attention-0.4.2-py3-none-any.whl#sha256=c08be006ce4dbe1be81f54938ee8e6fc7968cfba397c8d06c7669e97b8c44c0d
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpx==0.29.0
+huggingface_hub==1.33.0
+idna==3.20
+Jinja2==3.1.6
+markdown-it-py==4.3.0
+MarkupSafe==3.0.3
+mdurl==0.1.2
+mpmath==1.3.0
+networkx==3.7
+ninja @ file:///raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/fast-support/wheels/ninja-1.11.1.4-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl#sha256=096487995473320de7f65d622c3f1d16c3ad174797602218ca8c967f51ec38a0
+numpy==2.5.5
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+packaging==26.4
+psutil==7.2.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+PyYAML==6.0.4
+regex==2026.12.2
+rich==15.0.0
+safetensors==0.8.0
+setuptools==78.1.0
+shellingham==1.5.4
+sympy==1.14.0
+tokenizers==0.22.2
+torch==2.8.0+cu128
+tqdm==4.70.1
+transformers==5.3.0
+triton==3.4.0
+typer==0.29.3
+typing-inspection==0.4.5
+typing_extensions==4.16.0

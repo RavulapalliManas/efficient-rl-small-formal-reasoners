@@ -1,0 +1,527 @@
+{
+  "source": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp6/rlp-2429/inputs.json",
+  "source_sha256": "f670ea79f2cff454d126ac3e10c1f06386df09478da697dcfa8d545a8755445a",
+  "checkpoint": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final",
+  "checkpoint_sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887",
+  "teacher": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "attempt_seed": 6307,
+  "attempts": 4,
+  "horizon": 5,
+  "plan": [
+    {
+      "problem_id": "c39744",
+      "shuffled_from": "c11548",
+      "passes_text_check": true,
+      "relevant": "Use the given hypothesis h₁ directly to complete the proof.",
+      "neutral": "This is the accompanying text for the current item. It.",
+      "shuffled": "Use the given inequality h₂ to directly conclude the desired inequality."
+    },
+    {
+      "problem_id": "c25860",
+      "shuffled_from": "c22372",
+      "passes_text_check": true,
+      "relevant": "Use the fact that 3^n < 4^n and 4^n = 2^(2n) to show 3^n < 2^(2n).",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is.",
+      "shuffled": "Use the fact that for any prime $ p $, $ a^p \\equiv a \\pmod{p} $ by Fermat's Little Theorem."
+    },
+    {
+      "problem_id": "c18166",
+      "shuffled_from": "c36786",
+      "passes_text_check": true,
+      "relevant": "Use the fact that 2^k mod 3 is never 0 for any natural number k.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and.",
+      "shuffled": "Use the fact that in a group of order dividing 2, every element is its own inverse."
+    },
+    {
+      "problem_id": "c9434",
+      "shuffled_from": "c12707",
+      "passes_text_check": true,
+      "relevant": "Use the fact that $ a^k - b^k $ divides $ a^{km} - b^{km} $ by applying the divisibility property of exponents.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a.",
+      "shuffled": "Use the fact that 2 / n.minFac is less than or equal to 2, and combine it with the fact that 2 is less than n^n."
+    },
+    {
+      "problem_id": "c17201",
+      "shuffled_from": "c16900",
+      "passes_text_check": true,
+      "relevant": "Use the given hypothesis h₂ directly, as it already establishes the desired inequality.",
+      "neutral": "This is the accompanying text for the current item. It has been included as.",
+      "shuffled": "Use the fact that 2 is congruent to -1 modulo 3."
+    },
+    {
+      "problem_id": "c27946",
+      "shuffled_from": "c15757",
+      "passes_text_check": true,
+      "relevant": "The greatest common divisor of any integer and 0 is the absolute value of that integer.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that powers of 3 modulo 9 cycle with period 2."
+    },
+    {
+      "problem_id": "c17822",
+      "shuffled_from": "c28820",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the cardinality of a filtered set is equal to the cardinality of its image under the filtering condition.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same.",
+      "shuffled": "Use the fact that z = 1 and x = 4z, y = 2z to directly compute y."
+    },
+    {
+      "problem_id": "c16385",
+      "shuffled_from": "c36173",
+      "passes_text_check": true,
+      "relevant": "Use the fact that 2^(2^n) is congruent to 0 modulo 4^n.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and.",
+      "shuffled": "Construct the function x recursively using the given recurrence relation and then show that x 3 is not prime."
+    },
+    {
+      "problem_id": "c22372",
+      "shuffled_from": "c25860",
+      "passes_text_check": true,
+      "relevant": "Use the fact that for any prime $ p $, $ a^p \\equiv a \\pmod{p} $ by Fermat's Little Theorem.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This.",
+      "shuffled": "Use the fact that 3^n < 4^n and 4^n = 2^(2n) to show 3^n < 2^(2n)."
+    },
+    {
+      "problem_id": "c34368",
+      "shuffled_from": "c60",
+      "passes_text_check": true,
+      "relevant": "Compute the expression $ n^2 + 7n + 4 $ modulo 4 using the fact that $ n \\equiv 2 \\pmod{4} $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a.",
+      "shuffled": "Use the fact that the sum of divisors of $ n^2 $ is at least $ n $ when $ n $ is not prime and divisible by 36."
+    },
+    {
+      "problem_id": "c15311",
+      "shuffled_from": "c12010",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum of the first n odd numbers is equal to n².",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that both sides of the inequality are congruent to zero modulo $ n $."
+    },
+    {
+      "problem_id": "c22766",
+      "shuffled_from": "c832",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the only natural number whose power equals 2 is 1 or 0.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation.",
+      "shuffled": "Use the fact that in a group of order dividing 2, every element is its own inverse."
+    },
+    {
+      "problem_id": "c22101",
+      "shuffled_from": "c20171",
+      "passes_text_check": true,
+      "relevant": "Use the fact that $ p^{2n} $ divides $ p^{2n} $, so $ p^{2n} \\equiv 0 \\mod p^{2n} $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the.",
+      "shuffled": "Use the fact that if $ a^p = p $, then $ a $ must be 1 or -1 modulo $ p $, which helps in analyzing the congruence conditions."
+    },
+    {
+      "problem_id": "c12010",
+      "shuffled_from": "c15311",
+      "passes_text_check": true,
+      "relevant": "Use the fact that both sides of the inequality are congruent to zero modulo $ n $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that the sum of the first n odd numbers is equal to n²."
+    },
+    {
+      "problem_id": "c11548",
+      "shuffled_from": "c39744",
+      "passes_text_check": true,
+      "relevant": "Use the given inequality h₂ to directly conclude the desired inequality.",
+      "neutral": "This is the accompanying text for the current item. It has.",
+      "shuffled": "Use the given hypothesis h₁ directly to complete the proof."
+    },
+    {
+      "problem_id": "c31861",
+      "shuffled_from": "c25925",
+      "passes_text_check": true,
+      "relevant": "Assume there exists such a triple (a, d, primes), then use the given function h_main to derive a contradiction.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record.",
+      "shuffled": "Use the fact that the sum over a range can be reindexed to match the sum over the interval from 1 to n."
+    },
+    {
+      "problem_id": "c33044",
+      "shuffled_from": "c19839",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the least common multiple of two numbers is at most their product, and since $ a \\leq 500 $ and $ b < 1000 $, their product is less than 500,000, which is greater than 1000.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the current comparison and has the usual format.",
+      "shuffled": "Use the fact that $ p \\geq 2 $ and $ p + n - 1 \\geq 4 $ to show $ p^{p + n - 1} \\geq 16 $."
+    },
+    {
+      "problem_id": "c832",
+      "shuffled_from": "c22766",
+      "passes_text_check": true,
+      "relevant": "Use the fact that in a group of order dividing 2, every element is its own inverse.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation.",
+      "shuffled": "Use the fact that the only natural number whose power equals 2 is 1 or 0."
+    },
+    {
+      "problem_id": "c21397",
+      "shuffled_from": "c4632",
+      "passes_text_check": true,
+      "relevant": "Use the congruence relation h₂ to show that 2^p ≡ 2 mod p, which implies that (2^p - 2) is divisible by p.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for.",
+      "shuffled": "Use the fact that if $ a^{2k} \\equiv 1 \\mod p $, then the order of $ a $ modulo $ p $ divides $ 2k $."
+    },
+    {
+      "problem_id": "c25046",
+      "shuffled_from": "c2076",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the greatest common divisor of $ p^n $ and 1 is 1.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation.",
+      "shuffled": "Use the fact that every element squared equals the identity, since the group has order dividing 2."
+    },
+    {
+      "problem_id": "c25925",
+      "shuffled_from": "c31861",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum over a range can be reindexed to match the sum over the interval from 1 to n.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record.",
+      "shuffled": "Assume there exists such a triple (a, d, primes), then use the given function h_main to derive a contradiction."
+    },
+    {
+      "problem_id": "c30931",
+      "shuffled_from": "c21294",
+      "passes_text_check": true,
+      "relevant": "Consider evaluating the right-hand side of the equation for a specific value of n that satisfies the congruence and divisibility conditions.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record.",
+      "shuffled": "Use the fact that if $ p \\mid a $, then $ a \\equiv 0 \\pmod{p} $."
+    },
+    {
+      "problem_id": "c9200",
+      "shuffled_from": "c11422",
+      "passes_text_check": true,
+      "relevant": "Use the fact that h₇ directly provides the desired inequality.",
+      "neutral": "This is the accompanying text for the current item. It has.",
+      "shuffled": "Use the divisibility condition to simplify the fraction a / b."
+    },
+    {
+      "problem_id": "c27386",
+      "shuffled_from": "c21140",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if r divides z, then r is a unit.",
+      "neutral": "This is the accompanying text for the current item. It has been included.",
+      "shuffled": "Use Fermat's Little Theorem to simplify the exponent modulo $ p $."
+    },
+    {
+      "problem_id": "c21770",
+      "shuffled_from": "c11278",
+      "passes_text_check": true,
+      "relevant": "Use the conjunction of the two already proven subgoals.",
+      "neutral": "This is the accompanying text for the current item.",
+      "shuffled": "Use the given existential statement to directly conclude the goal."
+    },
+    {
+      "problem_id": "c11422",
+      "shuffled_from": "c9200",
+      "passes_text_check": true,
+      "relevant": "Use the divisibility condition to simplify the fraction a / b.",
+      "neutral": "This is the accompanying text for the current item. It has.",
+      "shuffled": "Use the fact that h₇ directly provides the desired inequality."
+    },
+    {
+      "problem_id": "c24419",
+      "shuffled_from": "c14019",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the order of a unit in the multiplicative group of a field divides the order of the group.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the.",
+      "shuffled": "Use the fact that if x is divisible by 3, then x^3 is divisible by 27."
+    },
+    {
+      "problem_id": "c18730",
+      "shuffled_from": "c16990",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum of $ p $ copies of $ p $ is $ p^2 $, and compare it to $ 4^p $ using properties of prime numbers and exponents.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the current comparison.",
+      "shuffled": "Consider the possible values of $ n \\mod 6 $ and show that for each case, the product $ n(n+1)(2n+1) $ is divisible by 6."
+    },
+    {
+      "problem_id": "c7898",
+      "shuffled_from": "c36897",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if d divides both a and n, and a*b ≡ 1 mod n, then d must divide 1.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other.",
+      "shuffled": "Use the fact that the order of an element divides 4, so the order must be 1, 2, or 4."
+    },
+    {
+      "problem_id": "c2076",
+      "shuffled_from": "c25046",
+      "passes_text_check": true,
+      "relevant": "Use the fact that every element squared equals the identity, since the group has order dividing 2.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation.",
+      "shuffled": "Use the fact that the greatest common divisor of $ p^n $ and 1 is 1."
+    },
+    {
+      "problem_id": "c60",
+      "shuffled_from": "c34368",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum of divisors of $ n^2 $ is at least $ n $ when $ n $ is not prime and divisible by 36.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a.",
+      "shuffled": "Compute the expression $ n^2 + 7n + 4 $ modulo 4 using the fact that $ n \\equiv 2 \\pmod{4} $."
+    },
+    {
+      "problem_id": "c19839",
+      "shuffled_from": "c33044",
+      "passes_text_check": true,
+      "relevant": "Use the fact that $ p \\geq 2 $ and $ p + n - 1 \\geq 4 $ to show $ p^{p + n - 1} \\geq 16 $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the current comparison and has the usual.",
+      "shuffled": "Use the fact that the least common multiple of two numbers is at most their product, and since $ a \\leq 500 $ and $ b < 1000 $, their product is less than 500,000, which is greater than 1000."
+    },
+    {
+      "problem_id": "c1680",
+      "shuffled_from": "c19748",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if the order of an element divides 3, then the element is either the identity or has order 3.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as.",
+      "shuffled": "Use Fermat's Little Theorem to analyze the congruence of 3^(p^2 - 1) modulo p."
+    },
+    {
+      "problem_id": "c15757",
+      "shuffled_from": "c27946",
+      "passes_text_check": true,
+      "relevant": "Use the fact that powers of 3 modulo 9 cycle with period 2.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part.",
+      "shuffled": "The greatest common divisor of any integer and 0 is the absolute value of that integer."
+    },
+    {
+      "problem_id": "c12707",
+      "shuffled_from": "c9434",
+      "passes_text_check": true,
+      "relevant": "Use the fact that 2 / n.minFac is less than or equal to 2, and combine it with the fact that 2 is less than n^n.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is.",
+      "shuffled": "Use the fact that $ a^k - b^k $ divides $ a^{km} - b^{km} $ by applying the divisibility property of exponents."
+    },
+    {
+      "problem_id": "c29364",
+      "shuffled_from": "c25495",
+      "passes_text_check": true,
+      "relevant": "Use Euler's theorem to show that 8^φ(125) ≡ 1 [MOD 125], then apply the congruence of exponents.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry.",
+      "shuffled": "Use the fact that if a^p ≡ 0 [ZMOD p], then a ≡ 0 [ZMOD p], which contradicts the primality of p."
+    },
+    {
+      "problem_id": "c21140",
+      "shuffled_from": "c27386",
+      "passes_text_check": true,
+      "relevant": "Use Fermat's Little Theorem to simplify the exponent modulo $ p $.",
+      "neutral": "This is the accompanying text for the current item. It has been included.",
+      "shuffled": "Use the fact that if r divides z, then r is a unit."
+    },
+    {
+      "problem_id": "c11278",
+      "shuffled_from": "c21770",
+      "passes_text_check": true,
+      "relevant": "Use the given existential statement to directly conclude the goal.",
+      "neutral": "This is the accompanying text for the current item.",
+      "shuffled": "Use the conjunction of the two already proven subgoals."
+    },
+    {
+      "problem_id": "c36897",
+      "shuffled_from": "c7898",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the order of an element divides 4, so the order must be 1, 2, or 4.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the.",
+      "shuffled": "Use the fact that if d divides both a and n, and a*b ≡ 1 mod n, then d must divide 1."
+    },
+    {
+      "problem_id": "c36173",
+      "shuffled_from": "c16385",
+      "passes_text_check": true,
+      "relevant": "Construct the function x recursively using the given recurrence relation and then show that x 3 is not prime.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and.",
+      "shuffled": "Use the fact that 2^(2^n) is congruent to 0 modulo 4^n."
+    },
+    {
+      "problem_id": "c2229",
+      "shuffled_from": "c1953",
+      "passes_text_check": true,
+      "relevant": "Use the given equivalence h₄ directly to complete the proof.",
+      "neutral": "This is the accompanying text for the current item. It has.",
+      "shuffled": "Use the given biconditional hypothesis to directly conclude the goal."
+    },
+    {
+      "problem_id": "c19765",
+      "shuffled_from": "c14385",
+      "passes_text_check": true,
+      "relevant": "Use the fact that for a prime $ p $, $ p^n $ grows exponentially and dominates constants in inequalities.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to.",
+      "shuffled": "Use the definition of congruence modulo n to relate the divisibility condition to the congruence statement."
+    },
+    {
+      "problem_id": "c14019",
+      "shuffled_from": "c24419",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if x is divisible by 3, then x^3 is divisible by 27.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to.",
+      "shuffled": "Use the fact that the order of a unit in the multiplicative group of a field divides the order of the group."
+    },
+    {
+      "problem_id": "c21338",
+      "shuffled_from": "c23661",
+      "passes_text_check": true,
+      "relevant": "There exists at least one element in the interval [1, p] that is divisible by p, specifically p itself.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the.",
+      "shuffled": "Use Fermat's Little Theorem to show that 2^(p-1) ≡ 1 mod p."
+    },
+    {
+      "problem_id": "c23661",
+      "shuffled_from": "c21338",
+      "passes_text_check": true,
+      "relevant": "Use Fermat's Little Theorem to show that 2^(p-1) ≡ 1 mod p.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the.",
+      "shuffled": "There exists at least one element in the interval [1, p] that is divisible by p, specifically p itself."
+    },
+    {
+      "problem_id": "c34289",
+      "shuffled_from": "c250",
+      "passes_text_check": true,
+      "relevant": "Use the fact that congruence modulo 10 is compatible with addition and multiplication.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that the least common multiple of two numbers is divisible by each of them."
+    },
+    {
+      "problem_id": "c250",
+      "shuffled_from": "c34289",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the least common multiple of two numbers is divisible by each of them.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that congruence modulo 10 is compatible with addition and multiplication."
+    },
+    {
+      "problem_id": "c19748",
+      "shuffled_from": "c1680",
+      "passes_text_check": true,
+      "relevant": "Use Fermat's Little Theorem to analyze the congruence of 3^(p^2 - 1) modulo p.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as.",
+      "shuffled": "Use the fact that if the order of an element divides 3, then the element is either the identity or has order 3."
+    },
+    {
+      "problem_id": "c4765",
+      "shuffled_from": "c36480",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum of cubes modulo 7 can be simplified using properties of modular arithmetic and symmetry.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs.",
+      "shuffled": "Use the fact that the cardinality of the interval Ico 1 p is p - 1."
+    },
+    {
+      "problem_id": "c20171",
+      "shuffled_from": "c22101",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if $ a^p = p $, then $ a $ must be 1 or -1 modulo $ p $, which helps in analyzing the congruence conditions.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the.",
+      "shuffled": "Use the fact that $ p^{2n} $ divides $ p^{2n} $, so $ p^{2n} \\equiv 0 \\mod p^{2n} $."
+    },
+    {
+      "problem_id": "c16900",
+      "shuffled_from": "c17201",
+      "passes_text_check": true,
+      "relevant": "Use the fact that 2 is congruent to -1 modulo 3.",
+      "neutral": "This is the accompanying text for the current item. It has been included as.",
+      "shuffled": "Use the given hypothesis h₂ directly, as it already establishes the desired inequality."
+    },
+    {
+      "problem_id": "c14385",
+      "shuffled_from": "c19765",
+      "passes_text_check": true,
+      "relevant": "Use the definition of congruence modulo n to relate the divisibility condition to the congruence statement.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs.",
+      "shuffled": "Use the fact that for a prime $ p $, $ p^n $ grows exponentially and dominates constants in inequalities."
+    },
+    {
+      "problem_id": "c21294",
+      "shuffled_from": "c30931",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if $ p \\mid a $, then $ a \\equiv 0 \\pmod{p} $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record.",
+      "shuffled": "Consider evaluating the right-hand side of the equation for a specific value of n that satisfies the congruence and divisibility conditions."
+    },
+    {
+      "problem_id": "c36786",
+      "shuffled_from": "c18166",
+      "passes_text_check": true,
+      "relevant": "Use the fact that in a group of order dividing 2, every element is its own inverse.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation.",
+      "shuffled": "Use the fact that 2^k mod 3 is never 0 for any natural number k."
+    },
+    {
+      "problem_id": "c18314",
+      "shuffled_from": "c4223",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if a prime divides a square, it must divide the original number.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that if 2 divides a, then a is at least 4."
+    },
+    {
+      "problem_id": "c14938",
+      "shuffled_from": "c26307",
+      "passes_text_check": true,
+      "relevant": "Consider the periodicity of $ 3^n \\mod 8 $ and note that $ 3^n \\mod 8 $ cycles every 2 steps.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information.",
+      "shuffled": "Use the fact that the sum of the first $ p-1 $ natural numbers is less than or equal to $ p $ times that sum."
+    },
+    {
+      "problem_id": "c16990",
+      "shuffled_from": "c18730",
+      "passes_text_check": true,
+      "relevant": "Consider the possible values of $ n \\mod 6 $ and show that for each case, the product $ n(n+1)(2n+1) $ is divisible by 6.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry for the.",
+      "shuffled": "Use the fact that the sum of $ p $ copies of $ p $ is $ p^2 $, and compare it to $ 4^p $ using properties of prime numbers and exponents."
+    },
+    {
+      "problem_id": "c4223",
+      "shuffled_from": "c18314",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if 2 divides a, then a is at least 4.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of.",
+      "shuffled": "Use the fact that if a prime divides a square, it must divide the original number."
+    },
+    {
+      "problem_id": "c25495",
+      "shuffled_from": "c29364",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if a^p ≡ 0 [ZMOD p], then a ≡ 0 [ZMOD p], which contradicts the primality of p.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry.",
+      "shuffled": "Use Euler's theorem to show that 8^φ(125) ≡ 1 [MOD 125], then apply the congruence of exponents."
+    },
+    {
+      "problem_id": "c1953",
+      "shuffled_from": "c2229",
+      "passes_text_check": true,
+      "relevant": "Use the given biconditional hypothesis to directly conclude the goal.",
+      "neutral": "This is the accompanying text for the current item. It has been.",
+      "shuffled": "Use the given equivalence h₄ directly to complete the proof."
+    },
+    {
+      "problem_id": "c4632",
+      "shuffled_from": "c21397",
+      "passes_text_check": true,
+      "relevant": "Use the fact that if $ a^{2k} \\equiv 1 \\mod p $, then the order of $ a $ modulo $ p $ divides $ 2k $.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other displayed information. This is a standard entry.",
+      "shuffled": "Use the congruence relation h₂ to show that 2^p ≡ 2 mod p, which implies that (2^p - 2) is divisible by p."
+    },
+    {
+      "problem_id": "c28820",
+      "shuffled_from": "c17822",
+      "passes_text_check": true,
+      "relevant": "Use the fact that z = 1 and x = 4z, y = 2z to directly compute y.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same.",
+      "shuffled": "Use the fact that the cardinality of a filtered set is equal to the cardinality of its image under the filtering condition."
+    },
+    {
+      "problem_id": "c26307",
+      "shuffled_from": "c14938",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the sum of the first $ p-1 $ natural numbers is less than or equal to $ p $ times that sum.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and belongs to the same record as the other.",
+      "shuffled": "Consider the periodicity of $ 3^n \\mod 8 $ and note that $ 3^n \\mod 8 $ cycles every 2 steps."
+    },
+    {
+      "problem_id": "c36480",
+      "shuffled_from": "c4765",
+      "passes_text_check": true,
+      "relevant": "Use the fact that the cardinality of the interval Ico 1 p is p - 1.",
+      "neutral": "This is the accompanying text for the current item. It has been included as part of this evaluation and.",
+      "shuffled": "Use the fact that the sum of cubes modulo 7 can be simplified using properties of modular arithmetic and symmetry."
+    }
+  ]
+}

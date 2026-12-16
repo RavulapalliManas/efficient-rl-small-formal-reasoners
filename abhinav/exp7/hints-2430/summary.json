@@ -1,0 +1,61 @@
+{
+  "selected": 64,
+  "paired": 64,
+  "censored": {
+    "relevant": {},
+    "neutral": {},
+    "shuffled": {}
+  },
+  "paired_scores": {
+    "relevant": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 172,
+      "accepted_proof_attempts": 169,
+      "proof_pass1": 42,
+      "proof_pass4": 49
+    },
+    "neutral": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 192,
+      "accepted_proof_attempts": 177,
+      "proof_pass1": 42,
+      "proof_pass4": 49
+    },
+    "shuffled": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 152,
+      "accepted_proof_attempts": 165,
+      "proof_pass1": 37,
+      "proof_pass4": 49
+    }
+  },
+  "screened_scores": {
+    "relevant": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 172,
+      "accepted_proof_attempts": 169,
+      "proof_pass1": 42,
+      "proof_pass4": 49
+    },
+    "neutral": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 192,
+      "accepted_proof_attempts": 177,
+      "proof_pass1": 42,
+      "proof_pass4": 49
+    },
+    "shuffled": {
+      "states": 64,
+      "attempts": 256,
+      "accepted_openings": 152,
+      "accepted_proof_attempts": 165,
+      "proof_pass1": 37,
+      "proof_pass4": 49
+    }
+  }
+}

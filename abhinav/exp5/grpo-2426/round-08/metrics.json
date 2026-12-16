@@ -1,0 +1,32 @@
+{
+  "round": 8,
+  "phase": "theorem_start",
+  "states": 32,
+  "attempts": 128,
+  "completed": 6,
+  "informative_groups": 4,
+  "outcomes": {
+    "format_error": 78,
+    "rejected": 613,
+    "changed": 292,
+    "accepted": 6,
+    "unchanged_or_repeated": 4
+  },
+  "optimizer_passes": [
+    {
+      "loss": 6.444752216339111e-06,
+      "gradient_norm": 0.0984230637550354,
+      "tokens": 4937,
+      "clipping_fraction": 0.0,
+      "mean_kl": 0.00016081884558281315
+    },
+    {
+      "loss": -0.0001385370851494372,
+      "gradient_norm": 0.09903097152709961,
+      "tokens": 4937,
+      "clipping_fraction": 0.0,
+      "mean_kl": 0.00015489381262079
+    }
+  ],
+  "optimizer_updates": 2
+}

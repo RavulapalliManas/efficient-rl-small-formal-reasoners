@@ -1,0 +1,71 @@
+{"event": "curriculum", "theorems": 256, "excluded": ["c27852", "c8998"], "resume_after": 0}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{"event": "rollout", "round": 1, "processed": 8}
+{"event": "rollout", "round": 1, "processed": 16}
+{"event": "rollout", "round": 1, "processed": 24}
+{"event": "rollout", "round": 1, "processed": 32}
+{"event": "round_complete", "round": 1, "phase": "late_prefix", "states": 32, "attempts": 128, "completed": 29, "informative_groups": 8, "outcomes": {"changed": 136, "rejected": 245, "unchanged_or_repeated": 4, "format_error": 62, "accepted": 29}, "optimizer_passes": [{"loss": -4.918547347187996e-09, "gradient_norm": 0.10116064548492432, "tokens": 5955, "clipping_fraction": 0.0, "mean_kl": 0.0}, {"loss": 0.00029661375447176397, "gradient_norm": 0.10099229216575623, "tokens": 5955, "clipping_fraction": 0.0, "mean_kl": 5.3302401090535485e-05}], "optimizer_updates": 2}
+{"event": "rollout", "round": 2, "processed": 8}
+{"event": "rollout", "round": 2, "processed": 16}
+{"event": "rollout", "round": 2, "processed": 24}
+{"event": "rollout", "round": 2, "processed": 32}
+{"event": "round_complete", "round": 2, "phase": "late_prefix", "states": 32, "attempts": 128, "completed": 14, "informative_groups": 8, "outcomes": {"format_error": 43, "rejected": 268, "changed": 177, "accepted": 14}, "optimizer_passes": [{"loss": 2.11282167583704e-06, "gradient_norm": 0.0884770080447197, "tokens": 5075, "clipping_fraction": 0.0, "mean_kl": 5.8248739721482183e-05}, {"loss": -0.00012705096742138267, "gradient_norm": 0.08831890672445297, "tokens": 5075, "clipping_fraction": 0.0, "mean_kl": 6.548427145604076e-05}], "optimizer_updates": 2}
+{"event": "rollout", "round": 3, "processed": 8}
+{"event": "rollout", "round": 3, "processed": 16}
+{"event": "rollout", "round": 3, "processed": 24}
+{"event": "rollout", "round": 3, "processed": 32}
+{"event": "round_complete", "round": 3, "phase": "short_prefix", "states": 32, "attempts": 128, "completed": 9, "informative_groups": 4, "outcomes": {"format_error": 80, "rejected": 450, "changed": 198, "unchanged_or_repeated": 3, "accepted": 9}, "optimizer_passes": [{"loss": 4.325003828853369e-06, "gradient_norm": 0.13445119559764862, "tokens": 3726, "clipping_fraction": 0.0, "mean_kl": 0.00010709438021866368}, {"loss": -0.0001403433852829039, "gradient_norm": 0.13484688103199005, "tokens": 3726, "clipping_fraction": 0.0, "mean_kl": 0.00011409325558132872}], "optimizer_updates": 2}
+{"event": "rollout", "round": 4, "processed": 8}
+{"event": "rollout", "round": 4, "processed": 16}
+{"event": "rollout", "round": 4, "processed": 24}
+{"event": "rollout", "round": 4, "processed": 32}
+{"event": "round_complete", "round": 4, "phase": "short_prefix", "states": 32, "attempts": 128, "completed": 11, "informative_groups": 9, "outcomes": {"format_error": 109, "changed": 208, "accepted": 11, "rejected": 412, "unchanged_or_repeated": 3}, "optimizer_passes": [{"loss": 3.775188815779984e-06, "gradient_norm": 0.06502099335193634, "tokens": 9145, "clipping_fraction": 0.0, "mean_kl": 9.634524102416032e-05}, {"loss": -0.00010169149027206004, "gradient_norm": 0.06508403271436691, "tokens": 9145, "clipping_fraction": 0.00010934937124111536, "mean_kl": 0.00011342150858238028}], "optimizer_updates": 2}
+{"event": "rollout", "round": 5, "processed": 8}
+{"event": "rollout", "round": 5, "processed": 16}
+{"event": "rollout", "round": 5, "processed": 24}
+{"event": "rollout", "round": 5, "processed": 32}
+{"event": "round_complete", "round": 5, "phase": "theorem_start", "states": 31, "attempts": 124, "completed": 13, "informative_groups": 8, "outcomes": {"changed": 231, "accepted": 13, "rejected": 572, "format_error": 105, "unchanged_or_repeated": 3}, "optimizer_passes": [{"loss": 5.066074663773179e-06, "gradient_norm": 0.12082966417074203, "tokens": 7273, "clipping_fraction": 0.0, "mean_kl": 0.00012960174731993483}, {"loss": -0.0002828808210324496, "gradient_norm": 0.12091672420501709, "tokens": 7273, "clipping_fraction": 0.0, "mean_kl": 0.00014367323156586688}], "optimizer_updates": 2}
+{"event": "rollout", "round": 6, "processed": 8}
+{"event": "rollout", "round": 6, "processed": 16}
+{"event": "rollout", "round": 6, "processed": 24}
+{"event": "rollout", "round": 6, "processed": 32}
+{"event": "round_complete", "round": 6, "phase": "theorem_start", "states": 32, "attempts": 128, "completed": 16, "informative_groups": 7, "outcomes": {"changed": 235, "accepted": 16, "rejected": 625, "format_error": 73, "unchanged_or_repeated": 6}, "optimizer_passes": [{"loss": 6.143876817077398e-06, "gradient_norm": 0.11258623749017715, "tokens": 7198, "clipping_fraction": 0.0, "mean_kl": 0.0001545650230960723}, {"loss": -0.00010958989150822163, "gradient_norm": 0.11304236948490143, "tokens": 7198, "clipping_fraction": 0.0, "mean_kl": 0.00016733490651703773}], "optimizer_updates": 2}
+{"event": "rollout", "round": 7, "processed": 8}
+{"event": "rollout", "round": 7, "processed": 16}
+{"event": "rollout", "round": 7, "processed": 24}
+{"event": "rollout", "round": 7, "processed": 32}
+{"event": "round_complete", "round": 7, "phase": "theorem_start", "states": 31, "attempts": 124, "completed": 8, "informative_groups": 6, "outcomes": {"rejected": 576, "changed": 273, "format_error": 82, "accepted": 8, "unchanged_or_repeated": 1}, "optimizer_passes": [{"loss": 7.892027497291565e-06, "gradient_norm": 0.1308106929063797, "tokens": 5651, "clipping_fraction": 0.0, "mean_kl": 0.00019346441776538705}, {"loss": 0.0002724847581703216, "gradient_norm": 0.13133114576339722, "tokens": 5651, "clipping_fraction": 0.0, "mean_kl": 0.0001926150296152577}], "optimizer_updates": 2}
+{"event": "rollout", "round": 8, "processed": 8}
+{"event": "rollout", "round": 8, "processed": 16}
+{"event": "rollout", "round": 8, "processed": 24}
+{"event": "rollout", "round": 8, "processed": 32}
+{"event": "round_complete", "round": 8, "phase": "theorem_start", "states": 32, "attempts": 128, "completed": 6, "informative_groups": 4, "outcomes": {"format_error": 78, "rejected": 613, "changed": 292, "accepted": 6, "unchanged_or_repeated": 4}, "optimizer_passes": [{"loss": 6.444752216339111e-06, "gradient_norm": 0.0984230637550354, "tokens": 4937, "clipping_fraction": 0.0, "mean_kl": 0.00016081884558281315}, {"loss": -0.0001385370851494372, "gradient_norm": 0.09903097152709961, "tokens": 4937, "clipping_fraction": 0.0, "mean_kl": 0.00015489381262079}], "optimizer_updates": 2}
+{"arm": "base", "panel_processed": 96, "eligible": 96, "solved_so_far": 28}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+trained: problems 1–24, move 4/16
+trained: problems 1–24, move 8/16
+trained: problems 1–24, move 12/16
+trained: problems 1–24, move 16/16
+{"arm": "trained", "panel_processed": 24, "eligible": 24, "solved_so_far": 6}
+trained: problems 25–48, move 4/16
+trained: problems 25–48, move 8/16
+trained: problems 25–48, move 12/16
+trained: problems 25–48, move 16/16
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 12}
+trained: problems 49–72, move 4/16
+trained: problems 49–72, move 8/16
+trained: problems 49–72, move 12/16
+trained: problems 49–72, move 16/16
+{"arm": "trained", "panel_processed": 72, "eligible": 72, "solved_so_far": 17}
+trained: problems 73–96, move 4/16
+trained: problems 73–96, move 8/16
+trained: problems 73–96, move 12/16
+trained: problems 73–96, move 16/16
+{"arm": "trained", "panel_processed": 96, "eligible": 96, "solved_so_far": 26}
+{"arm": "sft", "panel_processed": 96, "eligible": 96, "solved_so_far": 31}
+{"panel_size": 96, "model_paths": {"base": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397/round-08/terminal.safetensors", "trained": "/tmp/lean-grpo-2426.yxrpst/grpo", "sft": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final"}, "scores": {"base": {"root_rejections": [], "action_outcomes": {"rejected": 1955, "changed": 1507, "format_error": 548, "accepted": 60, "no_progress": 15, "cycle": 8}, "eligible": 96, "pass_at_1": 0.1875, "pass_at_4": 0.2916666666666667, "solved_at_1": ["c13675", "c16450", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26035", "c30775", "c32160", "c35194", "c35831", "c36770", "c5633", "c6123", "c9587"], "solved_at_4": ["c13675", "c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37110", "c37657", "c5590", "c5633", "c6123", "c6648", "c9587"]}, "trained": {"root_rejections": [], "action_outcomes": {"rejected": 2045, "changed": 1510, "format_error": 558, "accepted": 55, "no_progress": 6, "cycle": 2}, "eligible": 96, "pass_at_1": 0.15625, "pass_at_4": 0.2708333333333333, "solved_at_1": ["c16391", "c16450", "c20797", "c20816", "c23157", "c24407", "c24444", "c25320", "c30775", "c32160", "c35194", "c35831", "c5590", "c6123", "c9587"], "solved_at_4": ["c13675", "c15077", "c16391", "c16450", "c1969", "c20797", "c20816", "c23157", "c24407", "c24444", "c25320", "c26026", "c26035", "c30518", "c30775", "c32160", "c35194", "c3537", "c35831", "c37657", "c37766", "c38580", "c5590", "c6123", "c6648", "c9587"]}, "sft": {"root_rejections": [], "action_outcomes": {"rejected": 1942, "changed": 1510, "format_error": 542, "accepted": 65, "no_progress": 4, "cycle": 1}, "eligible": 96, "pass_at_1": 0.20833333333333334, "pass_at_4": 0.3229166666666667, "solved_at_1": ["c16450", "c17877", "c20226", "c20797", "c20816", "c23157", "c24407", "c24444", "c24698", "c26035", "c30775", "c32160", "c35194", "c35831", "c36770", "c37657", "c37766", "c38580", "c6123", "c9587"], "solved_at_4": ["c15077", "c16450", "c17877", "c1969", "c20226", "c20797", "c20816", "c23157", "c24225", "c24407", "c24444", "c24698", "c26026", "c26035", "c26585", "c30518", "c30775", "c32160", "c33936", "c34510", "c35194", "c3537", "c35831", "c36770", "c37657", "c37766", "c38580", "c5590", "c6123", "c6648", "c9587"]}}, "both_solved_at_4": ["c13675", "c16450", "c1969", "c20797", "c20816", "c23157", "c24407", "c24444", "c26026", "c26035", "c30775", "c32160", "c35194", "c3537", "c35831", "c37657", "c5590", "c6123", "c6648", "c9587"], "seconds": 1031.0400589704514, "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit", "production_checker_loaded": false, "new_live_lean_timeout": 120, "reused_arms": ["base", "sft"], "reference_summary": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397/dev-2397/summary.json"}
+| Qwen2.5-0.5B checkpoint | Pass@1 | Pass@4 |
+| --- | ---: | ---: |
+| Original SFT | 20/96 (20.83%) | 31/96 (32.29%) |
+| REINFORCE (leave-one-out) | 18/96 (18.75%) | 28/96 (29.17%) |
+| GRPO | 15/96 (15.62%) | 26/96 (27.08%) |

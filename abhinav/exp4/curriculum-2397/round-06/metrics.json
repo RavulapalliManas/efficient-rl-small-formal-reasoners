@@ -1,0 +1,42 @@
+[
+  {
+    "round": 6,
+    "phase": "theorem_start",
+    "arm": "terminal",
+    "states": 32,
+    "attempts": 128,
+    "completed": 14,
+    "teacher_positive": 0,
+    "outcomes": {
+      "changed": 251,
+      "accepted": 14,
+      "rejected": 623,
+      "format_error": 66,
+      "unchanged_or_repeated": 7
+    },
+    "censored": {},
+    "informative_groups": 6,
+    "loss": -2.540710530173328,
+    "gradient_norm": 2.9273648262023926
+  },
+  {
+    "round": 6,
+    "phase": "theorem_start",
+    "arm": "teacher",
+    "states": 32,
+    "attempts": 128,
+    "completed": 11,
+    "teacher_positive": 59,
+    "outcomes": {
+      "changed": 241,
+      "accepted": 11,
+      "rejected": 639,
+      "format_error": 71,
+      "unchanged_or_repeated": 5
+    },
+    "censored": {},
+    "informative_groups": 20,
+    "loss": -5.271430919073962,
+    "gradient_norm": 3.696272134780884
+  }
+]

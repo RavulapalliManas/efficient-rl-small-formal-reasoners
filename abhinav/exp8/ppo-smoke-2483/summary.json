@@ -1,0 +1,43 @@
+{
+  "states": 24,
+  "attempts": 96,
+  "mixed_reward_states": 2,
+  "all_failure_states": 10,
+  "verified_proofs": 53,
+  "action_outcomes": {
+    "accepted": 53,
+    "format_error": 10,
+    "rejected": 13,
+    "changed": 20
+  },
+  "policy_only_gradient_norm": 0.5810161828994751,
+  "policy_max_abs_delta": 2.002716064453125e-05,
+  "critic_max_abs_delta": 2.0013572793686762e-05,
+  "pad_and_eos_checks": "passed",
+  "optimizer_passes": [
+    {
+      "pass_number": 1,
+      "policy_loss": -0.05208333364377418,
+      "value_loss": 0.24999999999999964,
+      "actor_gradient_norm": 0.07455932348966599,
+      "critic_gradient_norm": 9.54694938659668,
+      "clipped_tokens": 0,
+      "max_behavior_replay_error": 0.0
+    },
+    {
+      "pass_number": 2,
+      "policy_loss": -0.052414729570349074,
+      "value_loss": 0.24596786499023404,
+      "actor_gradient_norm": 0.07365510612726212,
+      "critic_gradient_norm": 8.03321361541748,
+      "clipped_tokens": 1
+    }
+  ],
+  "checkpoint_reload": "passed",
+  "reload_probes": 4,
+  "optimizer_slots": 6,
+  "linear_attention": "Transformers PyTorch reference kernels",
+  "checkpoint_sha256": "9a64016e7852da6802111320ab27a78d2ddf02d5646693b0e2442ea6eb43c3ec",
+  "peak_cuda_gib": 3.552,
+  "seconds": 238.3
+}

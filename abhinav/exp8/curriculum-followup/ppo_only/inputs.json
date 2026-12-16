@@ -1,0 +1,25 @@
+{
+  "arm": "ppo_only",
+  "checkpoint": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/run-2313/student/final",
+  "exclude": [
+    "c27852",
+    "c8998"
+  ],
+  "curriculum_sha256": "9ea4f152ad5ae5ae614e9086471f6229f191fbbe13895d7c592574880f67956b",
+  "weights_sha256": "5021de177046f905043b89ab37df4cfb7118ad50ae57c25ba86cc82770065c98",
+  "states": 254,
+  "seed": 104256,
+  "tries": 4,
+  "learning_rate": 1e-05,
+  "passes": 2,
+  "clip": 0.2,
+  "sft_kl": 0.04,
+  "discount": 1.0,
+  "gae_lambda": 0.95,
+  "value_loss_weight": 0.5,
+  "linear_attention": "Transformers PyTorch reference kernels",
+  "parent_checkpoint": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp8/ppo-full/round-08/commit.pt",
+  "parent_checkpoint_sha256": "953d73690ccf1dff9723fd67543156605619a1a79bd94f15742eec8da7c1c1ab",
+  "optimizer_start": "fresh in both arms",
+  "sft_reference_examples": 0
+}

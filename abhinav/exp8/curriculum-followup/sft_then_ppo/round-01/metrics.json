@@ -1,0 +1,39 @@
+{
+  "round": 1,
+  "phase": "late_prefix",
+  "states": 32,
+  "verified_proofs": 48,
+  "attempts": 128,
+  "action_outcomes": {
+    "changed": 176,
+    "rejected": 186,
+    "accepted": 48,
+    "format_error": 46,
+    "unchanged_or_repeated": 1
+  },
+  "optimizer_passes": [
+    {
+      "pass_number": 1,
+      "policy_loss": -0.27676862883618014,
+      "value_loss": 0.3183686030097306,
+      "actor_gradient_norm": 0.15092244744300842,
+      "critic_gradient_norm": 38.01274108886719,
+      "gradient_norm": 38.01304244995117,
+      "clipped_tokens": 0,
+      "policy_tokens": 22080,
+      "max_behavior_replay_error": 0.0
+    },
+    {
+      "pass_number": 2,
+      "policy_loss": -0.2774464572348734,
+      "value_loss": 0.29766140994615853,
+      "actor_gradient_norm": 0.1505945771932602,
+      "critic_gradient_norm": 33.074466705322266,
+      "gradient_norm": 33.07481002807617,
+      "clipped_tokens": 2,
+      "policy_tokens": 22080
+    }
+  ],
+  "seconds": 742.9,
+  "peak_cuda_gib": 5.44
+}

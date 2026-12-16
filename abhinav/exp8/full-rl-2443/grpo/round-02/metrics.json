@@ -1,0 +1,29 @@
+{
+  "round": 2,
+  "states": 32,
+  "phase": "late_prefix",
+  "informative_groups": 12,
+  "optimizer_passes": [
+    {
+      "loss": 0.0006043185130693018,
+      "gradient_norm": 0.134316548705101,
+      "tokens": 7024,
+      "clipping_fraction": 0.0021355353075170843,
+      "mean_kl": 0.0005684468220866654
+    },
+    {
+      "loss": 0.0002650937531143427,
+      "gradient_norm": 0.12650901079177856,
+      "tokens": 7024,
+      "clipping_fraction": 0.0038439635535307518,
+      "mean_kl": 0.0007697957768420746
+    }
+  ],
+  "outcomes": {
+    "completed": 24,
+    "changed": 215,
+    "accepted": 24,
+    "rejected": 195,
+    "format_error": 53
+  }
+}

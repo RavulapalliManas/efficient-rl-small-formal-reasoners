@@ -1,0 +1,70 @@
+{
+  "selected": 64,
+  "paired": 64,
+  "literal_copies": 3,
+  "tactic_like": 12,
+  "all": {
+    "no_thought": {
+      "states": 64,
+      "mean_reward": 0.0,
+      "median_reward": 0.0,
+      "positive_reward": 0,
+      "next_move_accepted": 197,
+      "attempts": 256,
+      "proof_pass1": 46,
+      "proof_pass4": 50
+    },
+    "generated": {
+      "states": 64,
+      "mean_reward": 0.8983999192714691,
+      "median_reward": 1.0993099212646484,
+      "positive_reward": 46,
+      "next_move_accepted": 194,
+      "attempts": 256,
+      "proof_pass1": 45,
+      "proof_pass4": 52
+    },
+    "shuffled": {
+      "states": 64,
+      "mean_reward": 0.8701422065496445,
+      "median_reward": 1.0730314254760742,
+      "positive_reward": 45,
+      "next_move_accepted": 185,
+      "attempts": 256,
+      "proof_pass1": 44,
+      "proof_pass4": 52
+    }
+  },
+  "nonempty_without_literal_answer": {
+    "no_thought": {
+      "states": 52,
+      "mean_reward": 0.0,
+      "median_reward": 0.0,
+      "positive_reward": 0,
+      "next_move_accepted": 170,
+      "attempts": 208,
+      "proof_pass1": 41,
+      "proof_pass4": 42
+    },
+    "generated": {
+      "states": 52,
+      "mean_reward": 1.3046024212470422,
+      "median_reward": 1.1657514572143555,
+      "positive_reward": 42,
+      "next_move_accepted": 169,
+      "attempts": 208,
+      "proof_pass1": 42,
+      "proof_pass4": 45
+    },
+    "shuffled": {
+      "states": 52,
+      "mean_reward": 0.8273176046518179,
+      "median_reward": 0.9746341705322266,
+      "positive_reward": 37,
+      "next_move_accepted": 158,
+      "attempts": 208,
+      "proof_pass1": 39,
+      "proof_pass4": 44
+    }
+  }
+}

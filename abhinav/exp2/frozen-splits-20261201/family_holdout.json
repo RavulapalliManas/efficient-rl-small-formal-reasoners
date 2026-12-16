@@ -1,0 +1,3557 @@
+{
+  "problem_ids": [
+    "c1007",
+    "c10165",
+    "c10285",
+    "c10389",
+    "c10403",
+    "c10577",
+    "c10621",
+    "c10739",
+    "c10751",
+    "c10760",
+    "c10765",
+    "c10880",
+    "c11071",
+    "c11104",
+    "c11136",
+    "c11403",
+    "c11459",
+    "c11566",
+    "c11637",
+    "c11697",
+    "c11763",
+    "c11857",
+    "c11911",
+    "c12014",
+    "c12090",
+    "c12128",
+    "c12172",
+    "c12222",
+    "c12253",
+    "c1226",
+    "c1233",
+    "c12391",
+    "c12765",
+    "c12919",
+    "c1295",
+    "c13022",
+    "c13128",
+    "c13185",
+    "c13353",
+    "c13362",
+    "c13674",
+    "c1373",
+    "c13988",
+    "c14112",
+    "c14131",
+    "c14188",
+    "c14205",
+    "c14266",
+    "c14267",
+    "c14353",
+    "c14462",
+    "c14724",
+    "c14771",
+    "c15330",
+    "c15409",
+    "c15458",
+    "c15469",
+    "c15477",
+    "c15758",
+    "c15764",
+    "c15984",
+    "c16043",
+    "c1607",
+    "c16087",
+    "c16128",
+    "c16159",
+    "c16212",
+    "c16283",
+    "c16306",
+    "c16409",
+    "c16508",
+    "c16516",
+    "c16656",
+    "c16788",
+    "c16858",
+    "c17053",
+    "c17073",
+    "c17257",
+    "c17292",
+    "c17356",
+    "c17461",
+    "c17488",
+    "c17526",
+    "c17586",
+    "c17655",
+    "c17673",
+    "c17674",
+    "c17708",
+    "c17862",
+    "c17922",
+    "c17925",
+    "c18001",
+    "c18236",
+    "c18244",
+    "c18255",
+    "c18286",
+    "c18333",
+    "c18750",
+    "c18936",
+    "c190",
+    "c19006",
+    "c1903",
+    "c19038",
+    "c19180",
+    "c19356",
+    "c195",
+    "c19631",
+    "c1965",
+    "c19798",
+    "c19854",
+    "c201",
+    "c20141",
+    "c20162",
+    "c20165",
+    "c20281",
+    "c20440",
+    "c2045",
+    "c20594",
+    "c20723",
+    "c20903",
+    "c20981",
+    "c21189",
+    "c21193",
+    "c21227",
+    "c21444",
+    "c21498",
+    "c21660",
+    "c21662",
+    "c21722",
+    "c218",
+    "c21819",
+    "c22138",
+    "c22194",
+    "c22196",
+    "c22312",
+    "c22380",
+    "c22462",
+    "c22643",
+    "c22646",
+    "c22735",
+    "c22894",
+    "c231",
+    "c23112",
+    "c23193",
+    "c23308",
+    "c23340",
+    "c23352",
+    "c23423",
+    "c23493",
+    "c23628",
+    "c23689",
+    "c23699",
+    "c23729",
+    "c23833",
+    "c23850",
+    "c23881",
+    "c24016",
+    "c24081",
+    "c24090",
+    "c24106",
+    "c24122",
+    "c24267",
+    "c24283",
+    "c24517",
+    "c24564",
+    "c24971",
+    "c25037",
+    "c25110",
+    "c25168",
+    "c25293",
+    "c25426",
+    "c25551",
+    "c25788",
+    "c25808",
+    "c25854",
+    "c2586",
+    "c2588",
+    "c26219",
+    "c26267",
+    "c26299",
+    "c26305",
+    "c26311",
+    "c26315",
+    "c26358",
+    "c26420",
+    "c26466",
+    "c26623",
+    "c2675",
+    "c26893",
+    "c26992",
+    "c27006",
+    "c27012",
+    "c27108",
+    "c27133",
+    "c27171",
+    "c27272",
+    "c27282",
+    "c27323",
+    "c27338",
+    "c27428",
+    "c2757",
+    "c2781",
+    "c28006",
+    "c28046",
+    "c28334",
+    "c28490",
+    "c28502",
+    "c28584",
+    "c28705",
+    "c28711",
+    "c2883",
+    "c29028",
+    "c29254",
+    "c2938",
+    "c29399",
+    "c29429",
+    "c29436",
+    "c2944",
+    "c29670",
+    "c29761",
+    "c30048",
+    "c30066",
+    "c30074",
+    "c30140",
+    "c30171",
+    "c30193",
+    "c30264",
+    "c30279",
+    "c30332",
+    "c30581",
+    "c30584",
+    "c30644",
+    "c30645",
+    "c30723",
+    "c30807",
+    "c30835",
+    "c3084",
+    "c31288",
+    "c31328",
+    "c31455",
+    "c31495",
+    "c3162",
+    "c31632",
+    "c31657",
+    "c3166",
+    "c3167",
+    "c32347",
+    "c32390",
+    "c32487",
+    "c3249",
+    "c3256",
+    "c32675",
+    "c32721",
+    "c32760",
+    "c32960",
+    "c33189",
+    "c33220",
+    "c33312",
+    "c33438",
+    "c33456",
+    "c33489",
+    "c33552",
+    "c33745",
+    "c33772",
+    "c33922",
+    "c34057",
+    "c34062",
+    "c34277",
+    "c34293",
+    "c34344",
+    "c34347",
+    "c34387",
+    "c34389",
+    "c3440",
+    "c34495",
+    "c34629",
+    "c34654",
+    "c3514",
+    "c35244",
+    "c35492",
+    "c35721",
+    "c35803",
+    "c35828",
+    "c35977",
+    "c35991",
+    "c36106",
+    "c36129",
+    "c36456",
+    "c3657",
+    "c36691",
+    "c36745",
+    "c36791",
+    "c36861",
+    "c37037",
+    "c37268",
+    "c37271",
+    "c37274",
+    "c37671",
+    "c37728",
+    "c37879",
+    "c37949",
+    "c38070",
+    "c38099",
+    "c38131",
+    "c38158",
+    "c3827",
+    "c38319",
+    "c38329",
+    "c38370",
+    "c38386",
+    "c38401",
+    "c38519",
+    "c38567",
+    "c38581",
+    "c38769",
+    "c39254",
+    "c39298",
+    "c39394",
+    "c39412",
+    "c39517",
+    "c39562",
+    "c39648",
+    "c39760",
+    "c39785",
+    "c39804",
+    "c39823",
+    "c3988",
+    "c3993",
+    "c40049",
+    "c40138",
+    "c40286",
+    "c40334",
+    "c40338",
+    "c40506",
+    "c40622",
+    "c4197",
+    "c43",
+    "c4405",
+    "c4504",
+    "c4584",
+    "c4657",
+    "c480",
+    "c5020",
+    "c5029",
+    "c5179",
+    "c5698",
+    "c5720",
+    "c5804",
+    "c5950",
+    "c5952",
+    "c6009",
+    "c6018",
+    "c6120",
+    "c6186",
+    "c6250",
+    "c6298",
+    "c6443",
+    "c6616",
+    "c6619",
+    "c6762",
+    "c6816",
+    "c6821",
+    "c6905",
+    "c7016",
+    "c7146",
+    "c7228",
+    "c7232",
+    "c7261",
+    "c7297",
+    "c7365",
+    "c7471",
+    "c7524",
+    "c776",
+    "c8018",
+    "c805",
+    "c8177",
+    "c8307",
+    "c8378",
+    "c8485",
+    "c8497",
+    "c8559",
+    "c8610",
+    "c8646",
+    "c8827",
+    "c901",
+    "c9022",
+    "c9142",
+    "c9143",
+    "c9279",
+    "c9321",
+    "c9345",
+    "c9425",
+    "c943",
+    "c9597",
+    "c9647",
+    "c967",
+    "c9790",
+    "c983",
+    "c9850",
+    "c9956"
+  ],
+  "families": [
+    {
+      "family_id": "17a1ff625b5d636c",
+      "problem_ids": [
+        "c1007"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "103854e9f5f2bdd8",
+      "problem_ids": [
+        "c10165"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a8546f1746fe2690",
+      "problem_ids": [
+        "c10285"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f2276db76e58d4c8",
+      "problem_ids": [
+        "c10389"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ee1af430a258261a",
+      "problem_ids": [
+        "c10403"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d2eaae33cd9c4fa5",
+      "problem_ids": [
+        "c10577"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6efffc0f9c9e85b9",
+      "problem_ids": [
+        "c10621"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dbabfeb0656de0f7",
+      "problem_ids": [
+        "c10739"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "770233c99fc1d22d",
+      "problem_ids": [
+        "c10751"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9f4a2776e58fb111",
+      "problem_ids": [
+        "c10760"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4a537c97e1a6e4ec",
+      "problem_ids": [
+        "c10765"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3a069db18f3db9d9",
+      "problem_ids": [
+        "c10880"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2fb3942f1a6dd20c",
+      "problem_ids": [
+        "c11071"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8f914cc74b49de87",
+      "problem_ids": [
+        "c11104"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "825b7dd36100b39d",
+      "problem_ids": [
+        "c11136"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d69e1596983db222",
+      "problem_ids": [
+        "c11403"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "35e0501dfae46b07",
+      "problem_ids": [
+        "c11459"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6b6a54934d9252e5",
+      "problem_ids": [
+        "c11566"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "306c8a46ae7f2e90",
+      "problem_ids": [
+        "c11637"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9b388c380ecb7507",
+      "problem_ids": [
+        "c11697"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "581cd7a67bd82dbe",
+      "problem_ids": [
+        "c11763"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b7c40100a3fe484a",
+      "problem_ids": [
+        "c11857"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "776936ead118b732",
+      "problem_ids": [
+        "c11911"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d29b30887e2a8aa0",
+      "problem_ids": [
+        "c12014"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "548735706ad7b917",
+      "problem_ids": [
+        "c12090"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "08237d880c3c1842",
+      "problem_ids": [
+        "c12128"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "921fe04ad1af858f",
+      "problem_ids": [
+        "c12172"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bb439c1920667290",
+      "problem_ids": [
+        "c12222"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8341930310ce7bfc",
+      "problem_ids": [
+        "c12253"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a921ebec04a8312f",
+      "problem_ids": [
+        "c1226"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8939baa17893a196",
+      "problem_ids": [
+        "c1233"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0e26d695e118b507",
+      "problem_ids": [
+        "c12391"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7d9125d2e2ee9d40",
+      "problem_ids": [
+        "c12765"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "792fd3635a80a47e",
+      "problem_ids": [
+        "c12919"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ea74b86a36fbfeeb",
+      "problem_ids": [
+        "c1295"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6b9e0fc03e327c0d",
+      "problem_ids": [
+        "c13022"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d02ce3c817308e63",
+      "problem_ids": [
+        "c13128"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7cf0754835af2c1a",
+      "problem_ids": [
+        "c13185"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cb1ee3902b97326c",
+      "problem_ids": [
+        "c13353"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fb58526bdbdd0b37",
+      "problem_ids": [
+        "c13362"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "667868a4bd7c67b2",
+      "problem_ids": [
+        "c13674"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9e78cb36faa9d93c",
+      "problem_ids": [
+        "c1373"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1c1653fc4407fc4a",
+      "problem_ids": [
+        "c13988"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "253487dfebb7cfef",
+      "problem_ids": [
+        "c14112"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ce9cfb31f1c9470c",
+      "problem_ids": [
+        "c14131"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "103b9fc61e7ac0cc",
+      "problem_ids": [
+        "c14188"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0bcec2d799856690",
+      "problem_ids": [
+        "c14205"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8fe17a1c50465e39",
+      "problem_ids": [
+        "c14266"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "23189198ad98773f",
+      "problem_ids": [
+        "c14267"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ac8a22f20f4881d5",
+      "problem_ids": [
+        "c14353"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "36472a3628f4a4a2",
+      "problem_ids": [
+        "c14462"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f7bdcc9c24eebc94",
+      "problem_ids": [
+        "c14724"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0d410c3db1764529",
+      "problem_ids": [
+        "c14771"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "941500ae8bd824c1",
+      "problem_ids": [
+        "c15330"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c0c728c6b84fbdf4",
+      "problem_ids": [
+        "c15409"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e3d6333d26cf89e0",
+      "problem_ids": [
+        "c15458"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c174aed0cf101808",
+      "problem_ids": [
+        "c15469"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d47ca98b72611968",
+      "problem_ids": [
+        "c15477"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "308a4847c4558413",
+      "problem_ids": [
+        "c15758"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3c902683f664e6e3",
+      "problem_ids": [
+        "c15764"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f68e0472eabe174c",
+      "problem_ids": [
+        "c15984"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ae072c2d740a4c3c",
+      "problem_ids": [
+        "c16043"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "69c4857b6506950d",
+      "problem_ids": [
+        "c1607"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "54bcf60f89797ec9",
+      "problem_ids": [
+        "c16087"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6ff524e2a197422b",
+      "problem_ids": [
+        "c16128"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "14b1d00fec460388",
+      "problem_ids": [
+        "c16159"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "763dea5303e6393b",
+      "problem_ids": [
+        "c16212"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "384f2c06f43100a6",
+      "problem_ids": [
+        "c16283"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d9ed657c06c7af3b",
+      "problem_ids": [
+        "c16306"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "97587d6efd3d15a4",
+      "problem_ids": [
+        "c16409"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8bcd68b1aeb3e861",
+      "problem_ids": [
+        "c16508"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ac5db569927c9534",
+      "problem_ids": [
+        "c16516"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5b2786bd417c8cc4",
+      "problem_ids": [
+        "c16656"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b656d03b45114d6b",
+      "problem_ids": [
+        "c16788"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dedbbc177a11a8f4",
+      "problem_ids": [
+        "c16858"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "133cef763ebd8589",
+      "problem_ids": [
+        "c17053"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d6e84470ef228675",
+      "problem_ids": [
+        "c17073"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "130e4ab12bd49112",
+      "problem_ids": [
+        "c17257",
+        "c4504"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b9bea6c7b8b24f6f",
+      "problem_ids": [
+        "c17292"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "224fab6ea48f6690",
+      "problem_ids": [
+        "c17356"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6275bb57d9af0d61",
+      "problem_ids": [
+        "c17461"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "847454031d47fce8",
+      "problem_ids": [
+        "c17488"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "95b743efd775af74",
+      "problem_ids": [
+        "c17526"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c472b6ea85fb1fbd",
+      "problem_ids": [
+        "c17586"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7f2d9993e5ab0c1f",
+      "problem_ids": [
+        "c17655"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8a27f7831fcedb03",
+      "problem_ids": [
+        "c17673",
+        "c17674"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9a5646b708b0f981",
+      "problem_ids": [
+        "c17708"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "406caa546bc2b667",
+      "problem_ids": [
+        "c17862"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "90c065ff585e252f",
+      "problem_ids": [
+        "c17922"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "633226d5b01587fe",
+      "problem_ids": [
+        "c17925"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2a26aee3fa156421",
+      "problem_ids": [
+        "c18001"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c0a09deaec053440",
+      "problem_ids": [
+        "c18236"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6412a3c3b7d9bb11",
+      "problem_ids": [
+        "c18244",
+        "c18333"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "68fc121ef4c108a7",
+      "problem_ids": [
+        "c18255"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7169207a88a0fc73",
+      "problem_ids": [
+        "c18286"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1d447836cac03c9e",
+      "problem_ids": [
+        "c18750"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e4a09bef3871de81",
+      "problem_ids": [
+        "c18936"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bb46f50f73f744ea",
+      "problem_ids": [
+        "c190"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "260b4deedf87f057",
+      "problem_ids": [
+        "c19006"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "529896871e11b396",
+      "problem_ids": [
+        "c1903"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "288c0874fbc19f68",
+      "problem_ids": [
+        "c19038"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "87c0f10b4859e798",
+      "problem_ids": [
+        "c19180"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "51aa76d211978201",
+      "problem_ids": [
+        "c19356"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0d28cc5b5ee5d7b2",
+      "problem_ids": [
+        "c195"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f409601b8f7802cc",
+      "problem_ids": [
+        "c19631"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b3644cb6247b8bba",
+      "problem_ids": [
+        "c1965"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0764381a043bf635",
+      "problem_ids": [
+        "c19798"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4b166b60e368fba3",
+      "problem_ids": [
+        "c19854"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6347715401c6551a",
+      "problem_ids": [
+        "c201"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4070ac07899b8058",
+      "problem_ids": [
+        "c20141"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0c7b595f1e33f18a",
+      "problem_ids": [
+        "c20162"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "19eee51a88652d3a",
+      "problem_ids": [
+        "c20165"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4f5de628e929009f",
+      "problem_ids": [
+        "c20281"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1f2eafd07a37021b",
+      "problem_ids": [
+        "c20440"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6bbb6e2113fd36de",
+      "problem_ids": [
+        "c2045"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "708252b49c6bf77d",
+      "problem_ids": [
+        "c20594"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dcac7c2440fe6277",
+      "problem_ids": [
+        "c20723"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a0d964185bdad7c5",
+      "problem_ids": [
+        "c20903"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "92a4cc501ad1d336",
+      "problem_ids": [
+        "c20981"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "492ad044df6d3c00",
+      "problem_ids": [
+        "c21189"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d73727b899a2a452",
+      "problem_ids": [
+        "c21193"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b489a25067fdc57c",
+      "problem_ids": [
+        "c21227"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f8f741a6df0739ea",
+      "problem_ids": [
+        "c21444"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "01b3c05fcf202d53",
+      "problem_ids": [
+        "c21498"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3ae60e3ec7f62614",
+      "problem_ids": [
+        "c21660"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3173504deed54ec1",
+      "problem_ids": [
+        "c21662"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9a626bb8d5ea2733",
+      "problem_ids": [
+        "c21722"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e255c0b3bfe049f4",
+      "problem_ids": [
+        "c218"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c77a3c566400a4b4",
+      "problem_ids": [
+        "c21819"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "46ba4f7bf5b0bae3",
+      "problem_ids": [
+        "c22138"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b1003fd738261386",
+      "problem_ids": [
+        "c22194"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "319bbe1888058241",
+      "problem_ids": [
+        "c22196"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dda43e2a9a8df9fb",
+      "problem_ids": [
+        "c22312"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a321edc3987b43b0",
+      "problem_ids": [
+        "c22380"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ad0d94383b0ec252",
+      "problem_ids": [
+        "c22462"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "98471d16ad630eac",
+      "problem_ids": [
+        "c22643"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "54ea4a2ca94b9ee9",
+      "problem_ids": [
+        "c22646"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "630640ee1a30b291",
+      "problem_ids": [
+        "c22735"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e2b9cf4f0f5696ac",
+      "problem_ids": [
+        "c22894"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fc942e260c2901d5",
+      "problem_ids": [
+        "c231"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "48d78302cf5c352d",
+      "problem_ids": [
+        "c23112"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7e12d693d249bd09",
+      "problem_ids": [
+        "c23193"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dbb1e835a041de31",
+      "problem_ids": [
+        "c23308"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5ea0c976016d0746",
+      "problem_ids": [
+        "c23340"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b6d17f679873c1cc",
+      "problem_ids": [
+        "c23352"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7f08e9f739187996",
+      "problem_ids": [
+        "c23423"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3c241ca0d6f50780",
+      "problem_ids": [
+        "c23493"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c7e03e59e5094b01",
+      "problem_ids": [
+        "c23628"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f7da991e7d656329",
+      "problem_ids": [
+        "c23689"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9a3060a4e3d9359a",
+      "problem_ids": [
+        "c23699"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "71a73467e19f4af0",
+      "problem_ids": [
+        "c23729"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "094f376f6fb4e91a",
+      "problem_ids": [
+        "c23833"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "aee4965d0c2097d2",
+      "problem_ids": [
+        "c23850"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9688124ed1eaf799",
+      "problem_ids": [
+        "c23881"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a6f4209fc6b194a9",
+      "problem_ids": [
+        "c24016"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "29444e0911ab88b4",
+      "problem_ids": [
+        "c24081"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9c70d0e263d54d39",
+      "problem_ids": [
+        "c24090"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8826ad9ce7dd7b57",
+      "problem_ids": [
+        "c24106"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ffd93c9f1e5fbccd",
+      "problem_ids": [
+        "c24122"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f8fcd502046491ae",
+      "problem_ids": [
+        "c24267"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cc4e45e6b9b8acc9",
+      "problem_ids": [
+        "c24283"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5ccefd66a30c1860",
+      "problem_ids": [
+        "c24517"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a9b4e6ca955815e2",
+      "problem_ids": [
+        "c24564"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "958ba552557624d0",
+      "problem_ids": [
+        "c24971"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b168124cefccdf35",
+      "problem_ids": [
+        "c25037"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "494c7342020e2c69",
+      "problem_ids": [
+        "c25110"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b236b487c2ca3394",
+      "problem_ids": [
+        "c25168"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d65dfee17a05c85a",
+      "problem_ids": [
+        "c25293"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "323b0abf35a78e46",
+      "problem_ids": [
+        "c25426"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "caa7a3f80ad0f968",
+      "problem_ids": [
+        "c25551"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "270d78dda28ae505",
+      "problem_ids": [
+        "c25788"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5b9938602a480658",
+      "problem_ids": [
+        "c25808"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "eae086f6274fa1c5",
+      "problem_ids": [
+        "c25854"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c1881da07a2df513",
+      "problem_ids": [
+        "c2586",
+        "c2588"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "393a7ec2051895ab",
+      "problem_ids": [
+        "c26219"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "641c5e34cba721c6",
+      "problem_ids": [
+        "c26267"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4d59a536d1e0f1d8",
+      "problem_ids": [
+        "c26299"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2f6bd9ac3deaab95",
+      "problem_ids": [
+        "c26305"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d938ed3dff6935fc",
+      "problem_ids": [
+        "c26311"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8b455886c80c75d0",
+      "problem_ids": [
+        "c26315"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "73767c505a2cd943",
+      "problem_ids": [
+        "c26358"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a15c49270f39c4c4",
+      "problem_ids": [
+        "c26420"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6c83c5ccd939ab17",
+      "problem_ids": [
+        "c26466"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9cb478f8edc49eb2",
+      "problem_ids": [
+        "c26623"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f3f91740f5fa8183",
+      "problem_ids": [
+        "c2675"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ab526ec5d6ac6259",
+      "problem_ids": [
+        "c26893"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c87bc3df700b273e",
+      "problem_ids": [
+        "c26992"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4d2d890df5e3cb55",
+      "problem_ids": [
+        "c27006"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5313ec40f13b2aa3",
+      "problem_ids": [
+        "c27012"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8545fcee974852b1",
+      "problem_ids": [
+        "c27108"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4105dfa1dd16cab5",
+      "problem_ids": [
+        "c27133"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "977ffbc8e0402df5",
+      "problem_ids": [
+        "c27171"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "417a65040abdfd3d",
+      "problem_ids": [
+        "c27272"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "29031cdfa6cc26e4",
+      "problem_ids": [
+        "c27282"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2458b8ab9b100bcb",
+      "problem_ids": [
+        "c27323"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2901af05eec91d64",
+      "problem_ids": [
+        "c27338"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8c720ff5e91df1b9",
+      "problem_ids": [
+        "c27428"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4d74a470075f9164",
+      "problem_ids": [
+        "c2757"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cc5c0250e05b089d",
+      "problem_ids": [
+        "c2781"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "afb586e2da6e5641",
+      "problem_ids": [
+        "c28006"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "751ae542e8e540e4",
+      "problem_ids": [
+        "c28046"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fc542bb124c6f971",
+      "problem_ids": [
+        "c28334"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a369f7222b9b6e7e",
+      "problem_ids": [
+        "c28490"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a9d670e50812faaa",
+      "problem_ids": [
+        "c28502"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d2722fad4f2575c8",
+      "problem_ids": [
+        "c28584"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "667f30e2c838dfb4",
+      "problem_ids": [
+        "c28705"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cd00aebbc5711fc9",
+      "problem_ids": [
+        "c28711"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5d5a0c7adcf3a550",
+      "problem_ids": [
+        "c2883"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e5683c1df1b58315",
+      "problem_ids": [
+        "c29028"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cac191d9c631a050",
+      "problem_ids": [
+        "c29254"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c83b7f022fa5c03d",
+      "problem_ids": [
+        "c2938"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cb73011a8bf1afb7",
+      "problem_ids": [
+        "c29399"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "188fcccf3a6fdb47",
+      "problem_ids": [
+        "c29429"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "43fdbac3c9581e21",
+      "problem_ids": [
+        "c29436"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7eeec56722ee0946",
+      "problem_ids": [
+        "c2944"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0dbc3478d879983e",
+      "problem_ids": [
+        "c29670"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "77c584c1352b7ebb",
+      "problem_ids": [
+        "c29761"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "78e23627d6300d46",
+      "problem_ids": [
+        "c30048"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "45ea634cb5eec036",
+      "problem_ids": [
+        "c30066"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "95c0cda80091f69c",
+      "problem_ids": [
+        "c30074"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1f46f7b8d3502290",
+      "problem_ids": [
+        "c30140"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8ecd30e567c55c98",
+      "problem_ids": [
+        "c30171"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b6260d9ed369b739",
+      "problem_ids": [
+        "c30193"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b719fe3f044fe503",
+      "problem_ids": [
+        "c30264"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3f7f8000bb1c250f",
+      "problem_ids": [
+        "c30279"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2a9ecbacab64e932",
+      "problem_ids": [
+        "c30332"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d3f330341aef9362",
+      "problem_ids": [
+        "c30581"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7ba2e1c02c9ae14a",
+      "problem_ids": [
+        "c30584"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3cb4538ef43bd147",
+      "problem_ids": [
+        "c30644"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fe48b653c1d36405",
+      "problem_ids": [
+        "c30645"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1c06b0d4a54ec605",
+      "problem_ids": [
+        "c30723"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "511c1300466c1e22",
+      "problem_ids": [
+        "c30807"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "656cb7cb2083a444",
+      "problem_ids": [
+        "c30835"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4471391895924e3b",
+      "problem_ids": [
+        "c3084"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "972c24bd8b0afef0",
+      "problem_ids": [
+        "c31288"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "16a8211f39d95c0e",
+      "problem_ids": [
+        "c31328"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fa6f3587e288d708",
+      "problem_ids": [
+        "c31455"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "28426d2714c8ccbc",
+      "problem_ids": [
+        "c31495"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ba572e8c4ccadffb",
+      "problem_ids": [
+        "c3162"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "aecaf22414defb4c",
+      "problem_ids": [
+        "c31632"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5d002cdaa15fa422",
+      "problem_ids": [
+        "c31657"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1471d7704f8967ee",
+      "problem_ids": [
+        "c3166",
+        "c3167"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4c531cf9b9c4e78a",
+      "problem_ids": [
+        "c32347"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cb82e4671113061e",
+      "problem_ids": [
+        "c32390"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d3b473d54c9a7c03",
+      "problem_ids": [
+        "c32487"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c960bfeb90b051f8",
+      "problem_ids": [
+        "c3249"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "284a4bd2290fa089",
+      "problem_ids": [
+        "c3256"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "901a2a56c7db3575",
+      "problem_ids": [
+        "c32675"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b7a243626e56b8fb",
+      "problem_ids": [
+        "c32721"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f56c47b5829f7a6d",
+      "problem_ids": [
+        "c32760"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "51ed2c5af9a1aa4f",
+      "problem_ids": [
+        "c32960"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "493e786de7fa568a",
+      "problem_ids": [
+        "c33189"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e6a180fc6d289271",
+      "problem_ids": [
+        "c33220"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "49fc5f1ce7925d85",
+      "problem_ids": [
+        "c33312"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7f31e5f577089bf5",
+      "problem_ids": [
+        "c33438"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "14cbf409b7b5c677",
+      "problem_ids": [
+        "c33456"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "89674aa71e06182d",
+      "problem_ids": [
+        "c33489"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3545849510f04075",
+      "problem_ids": [
+        "c33552"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c8dcd43690d90130",
+      "problem_ids": [
+        "c33745"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "70bb92a16647038b",
+      "problem_ids": [
+        "c33772"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c7424f520bb489f0",
+      "problem_ids": [
+        "c33922"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a95600db5c6a08f3",
+      "problem_ids": [
+        "c34057"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cc194f54da989422",
+      "problem_ids": [
+        "c34062"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dc2628858acc3cc4",
+      "problem_ids": [
+        "c34277"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dfa0524adaa2c42d",
+      "problem_ids": [
+        "c34293"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fd6168af6ecf8944",
+      "problem_ids": [
+        "c34344"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6667802c64e872f4",
+      "problem_ids": [
+        "c34347"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a0f99d9eee459668",
+      "problem_ids": [
+        "c34387"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e6169c02aa109718",
+      "problem_ids": [
+        "c34389"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "70b151a68d135794",
+      "problem_ids": [
+        "c3440"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c1d29ed118dd8ea7",
+      "problem_ids": [
+        "c34495"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "15bdb5ae1e6c040b",
+      "problem_ids": [
+        "c34629"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "43c9446d3a257938",
+      "problem_ids": [
+        "c34654"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "023af0f6f33effa2",
+      "problem_ids": [
+        "c3514"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8e83e4341562fd6e",
+      "problem_ids": [
+        "c35244"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "d41c8d5aa3c3c13b",
+      "problem_ids": [
+        "c35492"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f37d77b775ffdb64",
+      "problem_ids": [
+        "c35721"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e4eb6bb5f3b02739",
+      "problem_ids": [
+        "c35803"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "54c5315e17db563a",
+      "problem_ids": [
+        "c35828"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cc35a2a0bd26db13",
+      "problem_ids": [
+        "c35977"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "575ccc0010b64fbf",
+      "problem_ids": [
+        "c35991"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c59f4d45fca20b40",
+      "problem_ids": [
+        "c36106"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bb2fa2625822aed8",
+      "problem_ids": [
+        "c36129"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a5c838fe4eb2c8ed",
+      "problem_ids": [
+        "c36456"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "10e3c46ee751b655",
+      "problem_ids": [
+        "c3657"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e9d2b148c291088e",
+      "problem_ids": [
+        "c36691"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "80803a29ed9341bc",
+      "problem_ids": [
+        "c36745"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c5268ae6523672ba",
+      "problem_ids": [
+        "c36791"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "db291bec73b7d8d0",
+      "problem_ids": [
+        "c36861"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fd3173a1ce1cd774",
+      "problem_ids": [
+        "c37037"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a3fed41e6dfc7023",
+      "problem_ids": [
+        "c37268"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "473c716b76317a14",
+      "problem_ids": [
+        "c37271"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "75ad9435be97e5b6",
+      "problem_ids": [
+        "c37274"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a57bb0ed0a3cc140",
+      "problem_ids": [
+        "c37671"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "453d6ec2fd9e3408",
+      "problem_ids": [
+        "c37728"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "22a39ab9811ed801",
+      "problem_ids": [
+        "c37879"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6d290a56bc2f43f6",
+      "problem_ids": [
+        "c37949"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "de6ca25b0f92ac16",
+      "problem_ids": [
+        "c38070"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f3cab6cef17f5a1a",
+      "problem_ids": [
+        "c38099"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9dc42afcf5a5099b",
+      "problem_ids": [
+        "c38131"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9dcdcd18ef6ec020",
+      "problem_ids": [
+        "c38158"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "70b01613fecb5854",
+      "problem_ids": [
+        "c3827"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "057d2d015da1ad51",
+      "problem_ids": [
+        "c38319"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c8b2b3d918bf33c8",
+      "problem_ids": [
+        "c38329"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2f941fdc89006da5",
+      "problem_ids": [
+        "c38370"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "218f1b1a95d6514b",
+      "problem_ids": [
+        "c38386"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "197b001649c3d6af",
+      "problem_ids": [
+        "c38401"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5f53ae1576063ad2",
+      "problem_ids": [
+        "c38519"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2e278c1d143ec9e0",
+      "problem_ids": [
+        "c38567"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1ca715a5d47539a8",
+      "problem_ids": [
+        "c38581"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ef76716c0650d4fa",
+      "problem_ids": [
+        "c38769"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "24b15a845bf1eeda",
+      "problem_ids": [
+        "c39254"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2ea14e7d82f5fd6f",
+      "problem_ids": [
+        "c39298"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "7c60678972c3cd7a",
+      "problem_ids": [
+        "c39394"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bda26da85aa439f0",
+      "problem_ids": [
+        "c39412"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e3e413c9bdd12b55",
+      "problem_ids": [
+        "c39517"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "33cbd4bd3f90b89c",
+      "problem_ids": [
+        "c39562"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "dfaa47148e56b3dc",
+      "problem_ids": [
+        "c39648"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "99eacd3627ed9ff4",
+      "problem_ids": [
+        "c39760"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f36dfb0a1c0a3884",
+      "problem_ids": [
+        "c39785"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "428dfc0b1ded07f1",
+      "problem_ids": [
+        "c39804"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "41ee1c6e897d66f2",
+      "problem_ids": [
+        "c39823"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8f60133d3ef3a672",
+      "problem_ids": [
+        "c3988"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5b59572e6f11ebbe",
+      "problem_ids": [
+        "c3993"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "13232a9e1732baef",
+      "problem_ids": [
+        "c40049"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9708efd203dce4b3",
+      "problem_ids": [
+        "c40138"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f02770f03249b2ca",
+      "problem_ids": [
+        "c40286"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "89c2823cdb5d1334",
+      "problem_ids": [
+        "c40334"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c9a234be45066a80",
+      "problem_ids": [
+        "c40338"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bf99b3ebe890a292",
+      "problem_ids": [
+        "c40506"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "2f5914adc822dd52",
+      "problem_ids": [
+        "c40622"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cac9a140bf2b0d89",
+      "problem_ids": [
+        "c4197"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1b5c1d9a158856f9",
+      "problem_ids": [
+        "c43"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "81d3c5617d433340",
+      "problem_ids": [
+        "c4405"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0d3c3da3ddf6dd4a",
+      "problem_ids": [
+        "c4584"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a7b12ce75ec9de99",
+      "problem_ids": [
+        "c4657"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "87282b415d3b5f66",
+      "problem_ids": [
+        "c480"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "17d93b835d96f446",
+      "problem_ids": [
+        "c5020"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1f1063a2d322bfce",
+      "problem_ids": [
+        "c5029"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "a41fe6d5b3309b3d",
+      "problem_ids": [
+        "c5179"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "fc6604940574abf6",
+      "problem_ids": [
+        "c5698"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3a861679a6a7a580",
+      "problem_ids": [
+        "c5720"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "351c6980dd97e5a2",
+      "problem_ids": [
+        "c5804"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3ef5bdf1d8429665",
+      "problem_ids": [
+        "c5950"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8e11edf7724487e1",
+      "problem_ids": [
+        "c5952"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "3559a64015eddf01",
+      "problem_ids": [
+        "c6009"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9ba544b5a034cc2e",
+      "problem_ids": [
+        "c6018"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "022fee8bd3a5ecd1",
+      "problem_ids": [
+        "c6120"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e584fd58d6e64572",
+      "problem_ids": [
+        "c6186"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "afe04fac20187eb6",
+      "problem_ids": [
+        "c6250"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "83b73fbc1057322b",
+      "problem_ids": [
+        "c6298"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "aab23669f83af1b0",
+      "problem_ids": [
+        "c6443"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b70509bd23513832",
+      "problem_ids": [
+        "c6616",
+        "c6619"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9d4ddc870cdb0fa0",
+      "problem_ids": [
+        "c6762"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "4eaeb68da18d16e6",
+      "problem_ids": [
+        "c6816"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "f963c92e328ae9fc",
+      "problem_ids": [
+        "c6821"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c723f63f423a8785",
+      "problem_ids": [
+        "c6905"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "41ecd1851c84ea6a",
+      "problem_ids": [
+        "c7016"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "11e2d9573125b22d",
+      "problem_ids": [
+        "c7146"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "1aedeabcd121dc1d",
+      "problem_ids": [
+        "c7228"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ab2c3bb54476e94e",
+      "problem_ids": [
+        "c7232"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6002cda73123fe1a",
+      "problem_ids": [
+        "c7261"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "71d2b948cedd2a58",
+      "problem_ids": [
+        "c7297"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6acf104db56be216",
+      "problem_ids": [
+        "c7365"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e98d9c1e568afb40",
+      "problem_ids": [
+        "c7471"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "237c7bde61ff5827",
+      "problem_ids": [
+        "c7524"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9be51cbf5df1150b",
+      "problem_ids": [
+        "c776"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "31edea5e4e46e99e",
+      "problem_ids": [
+        "c8018"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "479d423115c8b42c",
+      "problem_ids": [
+        "c805"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bd07db45b68c8a27",
+      "problem_ids": [
+        "c8177"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cc4aecd07667d874",
+      "problem_ids": [
+        "c8307"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9df25a45675e9caa",
+      "problem_ids": [
+        "c8378"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "55efa406687809e5",
+      "problem_ids": [
+        "c8485"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "50ecb882f9ff0a3c",
+      "problem_ids": [
+        "c8497"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "68b00c6c1cde36d0",
+      "problem_ids": [
+        "c8559"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "18bb4dc598d4a5be",
+      "problem_ids": [
+        "c8610"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "51d82cecdfbf383c",
+      "problem_ids": [
+        "c8646"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "408dd47c3908b3cb",
+      "problem_ids": [
+        "c8827"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "74c809d251bbede9",
+      "problem_ids": [
+        "c901"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "594dc1a30fae1e89",
+      "problem_ids": [
+        "c9022"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "e554cafaf0a4fe89",
+      "problem_ids": [
+        "c9142",
+        "c9143"
+      ],
+      "size": 2,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "0c8b12991c909132",
+      "problem_ids": [
+        "c9279"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "bc03bfcf1f20c9b2",
+      "problem_ids": [
+        "c9321"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "cd4b2bbf921a24f9",
+      "problem_ids": [
+        "c9345"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "c2c79d4caf4ac8b1",
+      "problem_ids": [
+        "c9425"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "5a9448fd8b163dd3",
+      "problem_ids": [
+        "c943"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "8e8dfbec4452a57e",
+      "problem_ids": [
+        "c9597"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "af084dac536f5385",
+      "problem_ids": [
+        "c9647"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "6983c759c7702021",
+      "problem_ids": [
+        "c967"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "ed733d6668f116fa",
+      "problem_ids": [
+        "c9790"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "b50dacd72d07108c",
+      "problem_ids": [
+        "c983"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "9c24e9dd7234e120",
+      "problem_ids": [
+        "c9850"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    },
+    {
+      "family_id": "67159d2c31c2597b",
+      "problem_ids": [
+        "c9956"
+      ],
+      "size": 1,
+      "approximate_family_membership": "all rows connected by source alias, exact normalized statement, specific source proof declaration name, or token 3-shingle Jaccard >= 0.82"
+    }
+  ]
+}

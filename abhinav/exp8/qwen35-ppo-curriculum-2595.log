@@ -1,0 +1,205 @@
+Verified 392.0 MiB checkpoint headroom.
+Curriculum arm sft_then_ppo
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 14575.11it/s]
+{"event": "sft_inputs_checked", "states": 254}
+{"event": "sft_update", "states_seen": 32, "loss": 0.10326846467796713, "target_tokens": 885, "gradient_norm": 0.2064732164144516, "phase": "late_prefix"}
+{"event": "sft_update", "states_seen": 64, "loss": 0.12538838433101773, "target_tokens": 138, "gradient_norm": 0.6283048987388611, "phase": "late_prefix"}
+{"event": "sft_update", "states_seen": 96, "loss": 0.17109196745877853, "target_tokens": 163, "gradient_norm": 0.5554853081703186, "phase": "short_prefix"}
+{"event": "sft_update", "states_seen": 128, "loss": 0.10597761278040707, "target_tokens": 762, "gradient_norm": 0.2246972769498825, "phase": "short_prefix"}
+{"event": "sft_update", "states_seen": 160, "loss": 0.14751891152263852, "target_tokens": 662, "gradient_norm": 0.27018752694129944, "phase": "theorem_start"}
+{"event": "sft_update", "states_seen": 192, "loss": 0.14355534390779212, "target_tokens": 489, "gradient_norm": 0.3016940653324127, "phase": "theorem_start"}
+{"event": "sft_update", "states_seen": 224, "loss": 0.1787923756055534, "target_tokens": 360, "gradient_norm": 0.3974244296550751, "phase": "theorem_start"}
+{"event": "sft_update", "states_seen": 254, "loss": 0.1589063797146082, "target_tokens": 226, "gradient_norm": 0.42173337936401367, "phase": "theorem_start"}
+{"event": "sampling", "round": 1, "states": 8}
+{"event": "sampling", "round": 1, "states": 16}
+{"event": "sampling", "round": 1, "states": 24}
+{"event": "sampling", "round": 1, "states": 32}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 13945.14it/s]
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": -0.27676862883618014, "value_loss": 0.3183686030097306, "actor_gradient_norm": 0.15092244744300842, "critic_gradient_norm": 38.01274108886719, "gradient_norm": 38.01304244995117, "clipped_tokens": 0, "policy_tokens": 22080, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": -0.2774464572348734, "value_loss": 0.29766140994615853, "actor_gradient_norm": 0.1505945771932602, "critic_gradient_norm": 33.074466705322266, "gradient_norm": 33.07481002807617, "clipped_tokens": 2, "policy_tokens": 22080}
+{"event": "checkpoint", "round": 1, "phase": "late_prefix", "states": 32, "verified_proofs": 48, "attempts": 128, "action_outcomes": {"changed": 176, "rejected": 186, "accepted": 48, "format_error": 46, "unchanged_or_repeated": 1}, "optimizer_passes": [{"pass_number": 1, "policy_loss": -0.27676862883618014, "value_loss": 0.3183686030097306, "actor_gradient_norm": 0.15092244744300842, "critic_gradient_norm": 38.01274108886719, "gradient_norm": 38.01304244995117, "clipped_tokens": 0, "policy_tokens": 22080, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": -0.2774464572348734, "value_loss": 0.29766140994615853, "actor_gradient_norm": 0.1505945771932602, "critic_gradient_norm": 33.074466705322266, "gradient_norm": 33.07481002807617, "clipped_tokens": 2, "policy_tokens": 22080}], "seconds": 742.9, "peak_cuda_gib": 5.44}
+{"event": "sampling", "round": 2, "states": 8}
+{"event": "sampling", "round": 2, "states": 16}
+{"event": "sampling", "round": 2, "states": 24}
+{"event": "sampling", "round": 2, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": -0.08878661087692308, "value_loss": 0.19566208450123668, "actor_gradient_norm": 0.07803646475076675, "critic_gradient_norm": 12.280038833618164, "gradient_norm": 12.280288696289062, "clipped_tokens": 0, "policy_tokens": 22500, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": -0.08898086328372301, "value_loss": 0.1898833999875933, "actor_gradient_norm": 0.06579700112342834, "critic_gradient_norm": 7.571898460388184, "gradient_norm": 7.5721845626831055, "clipped_tokens": 0, "policy_tokens": 22500}
+{"event": "checkpoint", "round": 2, "phase": "late_prefix", "states": 32, "verified_proofs": 32, "attempts": 128, "action_outcomes": {"changed": 231, "accepted": 32, "format_error": 50, "rejected": 175, "unchanged_or_repeated": 2}, "optimizer_passes": [{"pass_number": 1, "policy_loss": -0.08878661087692308, "value_loss": 0.19566208450123668, "actor_gradient_norm": 0.07803646475076675, "critic_gradient_norm": 12.280038833618164, "gradient_norm": 12.280288696289062, "clipped_tokens": 0, "policy_tokens": 22500, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": -0.08898086328372301, "value_loss": 0.1898833999875933, "actor_gradient_norm": 0.06579700112342834, "critic_gradient_norm": 7.571898460388184, "gradient_norm": 7.5721845626831055, "clipped_tokens": 0, "policy_tokens": 22500}], "seconds": 791.8, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 3, "states": 8}
+{"event": "sampling", "round": 3, "states": 16}
+{"event": "sampling", "round": 3, "states": 24}
+{"event": "sampling", "round": 3, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.0658918731041922, "value_loss": 0.1316128975522588, "actor_gradient_norm": 0.06361448019742966, "critic_gradient_norm": 10.531245231628418, "gradient_norm": 10.531437873840332, "clipped_tokens": 0, "policy_tokens": 33321, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.065792983476058, "value_loss": 0.13462584982335102, "actor_gradient_norm": 0.07417880743741989, "critic_gradient_norm": 12.745384216308594, "gradient_norm": 12.745599746704102, "clipped_tokens": 3, "policy_tokens": 33321}
+{"event": "checkpoint", "round": 3, "phase": "short_prefix", "states": 32, "verified_proofs": 19, "attempts": 128, "action_outcomes": {"format_error": 95, "changed": 260, "rejected": 342, "accepted": 19, "unchanged_or_repeated": 6}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.0658918731041922, "value_loss": 0.1316128975522588, "actor_gradient_norm": 0.06361448019742966, "critic_gradient_norm": 10.531245231628418, "gradient_norm": 10.531437873840332, "clipped_tokens": 0, "policy_tokens": 33321, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.065792983476058, "value_loss": 0.13462584982335102, "actor_gradient_norm": 0.07417880743741989, "critic_gradient_norm": 12.745384216308594, "gradient_norm": 12.745599746704102, "clipped_tokens": 3, "policy_tokens": 33321}], "seconds": 1039.1, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 4, "states": 8}
+{"event": "sampling", "round": 4, "states": 16}
+{"event": "sampling", "round": 4, "states": 24}
+{"event": "sampling", "round": 4, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.13492011490779987, "value_loss": 0.10860398095246637, "actor_gradient_norm": 0.10795406252145767, "critic_gradient_norm": 20.367168426513672, "gradient_norm": 20.367454528808594, "clipped_tokens": 0, "policy_tokens": 35407, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.13488083872653078, "value_loss": 0.10766128459363244, "actor_gradient_norm": 0.09990356117486954, "critic_gradient_norm": 20.02765464782715, "gradient_norm": 20.02790641784668, "clipped_tokens": 1, "policy_tokens": 35407}
+{"event": "checkpoint", "round": 4, "phase": "short_prefix", "states": 32, "verified_proofs": 12, "attempts": 128, "action_outcomes": {"changed": 267, "rejected": 348, "format_error": 113, "accepted": 12, "unchanged_or_repeated": 2}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.13492011490779987, "value_loss": 0.10860398095246637, "actor_gradient_norm": 0.10795406252145767, "critic_gradient_norm": 20.367168426513672, "gradient_norm": 20.367454528808594, "clipped_tokens": 0, "policy_tokens": 35407, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.13488083872653078, "value_loss": 0.10766128459363244, "actor_gradient_norm": 0.09990356117486954, "critic_gradient_norm": 20.02765464782715, "gradient_norm": 20.02790641784668, "clipped_tokens": 1, "policy_tokens": 35407}], "seconds": 1128.0, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 5, "states": 8}
+{"event": "sampling", "round": 5, "states": 16}
+{"event": "sampling", "round": 5, "states": 24}
+{"event": "sampling", "round": 5, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.033980730492922044, "value_loss": 0.15086529673933394, "actor_gradient_norm": 0.044228918850421906, "critic_gradient_norm": 7.5344462394714355, "gradient_norm": 7.534575939178467, "clipped_tokens": 0, "policy_tokens": 32287, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.03385504375159318, "value_loss": 0.1494021304064398, "actor_gradient_norm": 0.03939542919397354, "critic_gradient_norm": 6.077345371246338, "gradient_norm": 6.077472686767578, "clipped_tokens": 3, "policy_tokens": 32287}
+{"event": "checkpoint", "round": 5, "phase": "theorem_start", "states": 31, "verified_proofs": 23, "attempts": 124, "action_outcomes": {"changed": 240, "rejected": 506, "accepted": 23, "format_error": 96, "unchanged_or_repeated": 8}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.033980730492922044, "value_loss": 0.15086529673933394, "actor_gradient_norm": 0.044228918850421906, "critic_gradient_norm": 7.5344462394714355, "gradient_norm": 7.534575939178467, "clipped_tokens": 0, "policy_tokens": 32287, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.03385504375159318, "value_loss": 0.1494021304064398, "actor_gradient_norm": 0.03939542919397354, "critic_gradient_norm": 6.077345371246338, "gradient_norm": 6.077472686767578, "clipped_tokens": 3, "policy_tokens": 32287}], "seconds": 1141.9, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 6, "states": 8}
+{"event": "sampling", "round": 6, "states": 16}
+{"event": "sampling", "round": 6, "states": 24}
+{"event": "sampling", "round": 6, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.0857122465631619, "value_loss": 0.10205458739801543, "actor_gradient_norm": 0.06332071125507355, "critic_gradient_norm": 14.185134887695312, "gradient_norm": 14.18527603149414, "clipped_tokens": 0, "policy_tokens": 32309, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.08568339615067089, "value_loss": 0.09839775462023681, "actor_gradient_norm": 0.051915477961301804, "critic_gradient_norm": 11.910870552062988, "gradient_norm": 11.910983085632324, "clipped_tokens": 0, "policy_tokens": 32309}
+{"event": "checkpoint", "round": 6, "phase": "theorem_start", "states": 32, "verified_proofs": 13, "attempts": 128, "action_outcomes": {"changed": 294, "accepted": 13, "rejected": 557, "unchanged_or_repeated": 5, "format_error": 92}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.0857122465631619, "value_loss": 0.10205458739801543, "actor_gradient_norm": 0.06332071125507355, "critic_gradient_norm": 14.185134887695312, "gradient_norm": 14.18527603149414, "clipped_tokens": 0, "policy_tokens": 32309, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.08568339615067089, "value_loss": 0.09839775462023681, "actor_gradient_norm": 0.051915477961301804, "critic_gradient_norm": 11.910870552062988, "gradient_norm": 11.910983085632324, "clipped_tokens": 0, "policy_tokens": 32309}], "seconds": 1275.2, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 7, "states": 8}
+{"event": "sampling", "round": 7, "states": 16}
+{"event": "sampling", "round": 7, "states": 24}
+{"event": "sampling", "round": 7, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.05378914525687336, "value_loss": 0.09658511575206247, "actor_gradient_norm": 0.037237461656332016, "critic_gradient_norm": 8.862504959106445, "gradient_norm": 8.86258316040039, "clipped_tokens": 0, "policy_tokens": 37634, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.05370807874527192, "value_loss": 0.09401943651591274, "actor_gradient_norm": 0.029408011585474014, "critic_gradient_norm": 6.094081401824951, "gradient_norm": 6.094152450561523, "clipped_tokens": 1, "policy_tokens": 37634}
+{"event": "checkpoint", "round": 7, "phase": "theorem_start", "states": 31, "verified_proofs": 13, "attempts": 124, "action_outcomes": {"changed": 303, "accepted": 13, "rejected": 498, "unchanged_or_repeated": 7, "format_error": 102}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.05378914525687336, "value_loss": 0.09658511575206247, "actor_gradient_norm": 0.037237461656332016, "critic_gradient_norm": 8.862504959106445, "gradient_norm": 8.86258316040039, "clipped_tokens": 0, "policy_tokens": 37634, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.05370807874527192, "value_loss": 0.09401943651591274, "actor_gradient_norm": 0.029408011585474014, "critic_gradient_norm": 6.094081401824951, "gradient_norm": 6.094152450561523, "clipped_tokens": 1, "policy_tokens": 37634}], "seconds": 1333.3, "peak_cuda_gib": 5.456}
+{"event": "sampling", "round": 8, "states": 8}
+{"event": "sampling", "round": 8, "states": 16}
+{"event": "sampling", "round": 8, "states": 24}
+{"event": "sampling", "round": 8, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.03474290841313632, "value_loss": 0.07896970563706418, "actor_gradient_norm": 0.026372713968157768, "critic_gradient_norm": 5.818613052368164, "gradient_norm": 5.818673133850098, "clipped_tokens": 0, "policy_tokens": 36130, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.03473057333030738, "value_loss": 0.07733092677199238, "actor_gradient_norm": 0.020485660061240196, "critic_gradient_norm": 2.7498247623443604, "gradient_norm": 2.749901294708252, "clipped_tokens": 0, "policy_tokens": 36130}
+{"event": "checkpoint", "round": 8, "phase": "theorem_start", "states": 32, "verified_proofs": 11, "attempts": 128, "action_outcomes": {"changed": 385, "format_error": 82, "rejected": 484, "accepted": 11, "unchanged_or_repeated": 14}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.03474290841313632, "value_loss": 0.07896970563706418, "actor_gradient_norm": 0.026372713968157768, "critic_gradient_norm": 5.818613052368164, "gradient_norm": 5.818673133850098, "clipped_tokens": 0, "policy_tokens": 36130, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.03473057333030738, "value_loss": 0.07733092677199238, "actor_gradient_norm": 0.020485660061240196, "critic_gradient_norm": 2.7498247623443604, "gradient_norm": 2.749901294708252, "clipped_tokens": 0, "policy_tokens": 36130}], "seconds": 1361.6, "peak_cuda_gib": 5.456}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 12012.31it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]
+Curriculum arm ppo_only
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 14034.52it/s]
+{"event": "sampling", "round": 1, "states": 8}
+{"event": "sampling", "round": 1, "states": 16}
+{"event": "sampling", "round": 1, "states": 24}
+{"event": "sampling", "round": 1, "states": 32}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 13122.20it/s]
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": -0.22635174366678257, "value_loss": 0.272661097580567, "actor_gradient_norm": 0.12585806846618652, "critic_gradient_norm": 30.870372772216797, "gradient_norm": 30.870630264282227, "clipped_tokens": 0, "policy_tokens": 21886, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": -0.22665323708679352, "value_loss": 0.2560866679996252, "actor_gradient_norm": 0.1221873089671135, "critic_gradient_norm": 25.94452667236328, "gradient_norm": 25.944814682006836, "clipped_tokens": 1, "policy_tokens": 21886}
+{"event": "checkpoint", "round": 1, "phase": "late_prefix", "states": 32, "verified_proofs": 41, "attempts": 128, "action_outcomes": {"changed": 167, "rejected": 207, "accepted": 41, "format_error": 49, "unchanged_or_repeated": 1}, "optimizer_passes": [{"pass_number": 1, "policy_loss": -0.22635174366678257, "value_loss": 0.272661097580567, "actor_gradient_norm": 0.12585806846618652, "critic_gradient_norm": 30.870372772216797, "gradient_norm": 30.870630264282227, "clipped_tokens": 0, "policy_tokens": 21886, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": -0.22665323708679352, "value_loss": 0.2560866679996252, "actor_gradient_norm": 0.1221873089671135, "critic_gradient_norm": 25.94452667236328, "gradient_norm": 25.944814682006836, "clipped_tokens": 1, "policy_tokens": 21886}], "seconds": 747.8, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 2, "states": 8}
+{"event": "sampling", "round": 2, "states": 16}
+{"event": "sampling", "round": 2, "states": 24}
+{"event": "sampling", "round": 2, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": -0.0746621378693817, "value_loss": 0.1847824794240296, "actor_gradient_norm": 0.07178541272878647, "critic_gradient_norm": 10.209195137023926, "gradient_norm": 10.209447860717773, "clipped_tokens": 0, "policy_tokens": 22508, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": -0.07512739267258439, "value_loss": 0.18019064492546022, "actor_gradient_norm": 0.06081147491931915, "critic_gradient_norm": 5.661351203918457, "gradient_norm": 5.661678314208984, "clipped_tokens": 1, "policy_tokens": 22508}
+{"event": "checkpoint", "round": 2, "phase": "late_prefix", "states": 32, "verified_proofs": 30, "attempts": 128, "action_outcomes": {"changed": 223, "accepted": 30, "format_error": 49, "rejected": 187, "unchanged_or_repeated": 1}, "optimizer_passes": [{"pass_number": 1, "policy_loss": -0.0746621378693817, "value_loss": 0.1847824794240296, "actor_gradient_norm": 0.07178541272878647, "critic_gradient_norm": 10.209195137023926, "gradient_norm": 10.209447860717773, "clipped_tokens": 0, "policy_tokens": 22508, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": -0.07512739267258439, "value_loss": 0.18019064492546022, "actor_gradient_norm": 0.06081147491931915, "critic_gradient_norm": 5.661351203918457, "gradient_norm": 5.661678314208984, "clipped_tokens": 1, "policy_tokens": 22508}], "seconds": 783.9, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 3, "states": 8}
+{"event": "sampling", "round": 3, "states": 16}
+{"event": "sampling", "round": 3, "states": 24}
+{"event": "sampling", "round": 3, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.02219964509458805, "value_loss": 0.1558960718975868, "actor_gradient_norm": 0.03628745675086975, "critic_gradient_norm": 4.726349353790283, "gradient_norm": 4.72648811340332, "clipped_tokens": 0, "policy_tokens": 33277, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.022052816495488514, "value_loss": 0.15705480518954573, "actor_gradient_norm": 0.04400547221302986, "critic_gradient_norm": 6.880936145782471, "gradient_norm": 6.881077289581299, "clipped_tokens": 3, "policy_tokens": 33277}
+{"event": "checkpoint", "round": 3, "phase": "short_prefix", "states": 32, "verified_proofs": 25, "attempts": 128, "action_outcomes": {"format_error": 91, "rejected": 330, "changed": 260, "accepted": 25, "unchanged_or_repeated": 5}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.02219964509458805, "value_loss": 0.1558960718975868, "actor_gradient_norm": 0.03628745675086975, "critic_gradient_norm": 4.726349353790283, "gradient_norm": 4.72648811340332, "clipped_tokens": 0, "policy_tokens": 33277, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.022052816495488514, "value_loss": 0.15705480518954573, "actor_gradient_norm": 0.04400547221302986, "critic_gradient_norm": 6.880936145782471, "gradient_norm": 6.881077289581299, "clipped_tokens": 3, "policy_tokens": 33277}], "seconds": 1081.8, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 4, "states": 8}
+{"event": "sampling", "round": 4, "states": 16}
+{"event": "sampling", "round": 4, "states": 24}
+{"event": "sampling", "round": 4, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.1356969278294855, "value_loss": 0.10793841535632964, "actor_gradient_norm": 0.11151918768882751, "critic_gradient_norm": 20.183189392089844, "gradient_norm": 20.183496475219727, "clipped_tokens": 0, "policy_tokens": 36508, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.13571795022107835, "value_loss": 0.10729954095586436, "actor_gradient_norm": 0.10773812234401703, "critic_gradient_norm": 19.99880599975586, "gradient_norm": 19.999094009399414, "clipped_tokens": 1, "policy_tokens": 36508}
+{"event": "checkpoint", "round": 4, "phase": "short_prefix", "states": 32, "verified_proofs": 12, "attempts": 128, "action_outcomes": {"changed": 271, "rejected": 337, "format_error": 120, "accepted": 12, "unchanged_or_repeated": 1}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.1356969278294855, "value_loss": 0.10793841535632964, "actor_gradient_norm": 0.11151918768882751, "critic_gradient_norm": 20.183189392089844, "gradient_norm": 20.183496475219727, "clipped_tokens": 0, "policy_tokens": 36508, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.13571795022107835, "value_loss": 0.10729954095586436, "actor_gradient_norm": 0.10773812234401703, "critic_gradient_norm": 19.99880599975586, "gradient_norm": 19.999094009399414, "clipped_tokens": 1, "policy_tokens": 36508}], "seconds": 1129.7, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 5, "states": 8}
+{"event": "sampling", "round": 5, "states": 16}
+{"event": "sampling", "round": 5, "states": 24}
+{"event": "sampling", "round": 5, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.05172736109459715, "value_loss": 0.14222323066449816, "actor_gradient_norm": 0.05692864581942558, "critic_gradient_norm": 9.831177711486816, "gradient_norm": 9.831342697143555, "clipped_tokens": 0, "policy_tokens": 32789, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.05163991756196463, "value_loss": 0.14026244799230975, "actor_gradient_norm": 0.048971276730298996, "critic_gradient_norm": 8.409160614013672, "gradient_norm": 8.409303665161133, "clipped_tokens": 2, "policy_tokens": 32789}
+{"event": "checkpoint", "round": 5, "phase": "theorem_start", "states": 31, "verified_proofs": 21, "attempts": 124, "action_outcomes": {"changed": 233, "rejected": 544, "unchanged_or_repeated": 7, "format_error": 88, "accepted": 21}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.05172736109459715, "value_loss": 0.14222323066449816, "actor_gradient_norm": 0.05692864581942558, "critic_gradient_norm": 9.831177711486816, "gradient_norm": 9.831342697143555, "clipped_tokens": 0, "policy_tokens": 32789, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.05163991756196463, "value_loss": 0.14026244799230975, "actor_gradient_norm": 0.048971276730298996, "critic_gradient_norm": 8.409160614013672, "gradient_norm": 8.409303665161133, "clipped_tokens": 2, "policy_tokens": 32789}], "seconds": 1200.9, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 6, "states": 8}
+{"event": "sampling", "round": 6, "states": 16}
+{"event": "sampling", "round": 6, "states": 24}
+{"event": "sampling", "round": 6, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.060102886788627075, "value_loss": 0.12003732950688573, "actor_gradient_norm": 0.05930403247475624, "critic_gradient_norm": 10.586763381958008, "gradient_norm": 10.586929321289062, "clipped_tokens": 0, "policy_tokens": 32349, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.05995205435738171, "value_loss": 0.11727771723963087, "actor_gradient_norm": 0.04696285352110863, "critic_gradient_norm": 8.311413764953613, "gradient_norm": 8.311546325683594, "clipped_tokens": 1, "policy_tokens": 32349}
+{"event": "checkpoint", "round": 6, "phase": "theorem_start", "states": 32, "verified_proofs": 17, "attempts": 128, "action_outcomes": {"changed": 294, "accepted": 17, "rejected": 538, "unchanged_or_repeated": 10, "format_error": 88}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.060102886788627075, "value_loss": 0.12003732950688573, "actor_gradient_norm": 0.05930403247475624, "critic_gradient_norm": 10.586763381958008, "gradient_norm": 10.586929321289062, "clipped_tokens": 0, "policy_tokens": 32349, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.05995205435738171, "value_loss": 0.11727771723963087, "actor_gradient_norm": 0.04696285352110863, "critic_gradient_norm": 8.311413764953613, "gradient_norm": 8.311546325683594, "clipped_tokens": 1, "policy_tokens": 32349}], "seconds": 1304.0, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 7, "states": 8}
+{"event": "sampling", "round": 7, "states": 16}
+{"event": "sampling", "round": 7, "states": 24}
+{"event": "sampling", "round": 7, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.06739448489163134, "value_loss": 0.08629585976990294, "actor_gradient_norm": 0.0508665107190609, "critic_gradient_norm": 10.973496437072754, "gradient_norm": 10.973613739013672, "clipped_tokens": 0, "policy_tokens": 37433, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.06736751421516182, "value_loss": 0.08295659538951815, "actor_gradient_norm": 0.03852532058954239, "critic_gradient_norm": 8.148255348205566, "gradient_norm": 8.148346900939941, "clipped_tokens": 0, "policy_tokens": 37433}
+{"event": "checkpoint", "round": 7, "phase": "theorem_start", "states": 31, "verified_proofs": 11, "attempts": 124, "action_outcomes": {"changed": 276, "accepted": 11, "rejected": 529, "unchanged_or_repeated": 4, "format_error": 98}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.06739448489163134, "value_loss": 0.08629585976990294, "actor_gradient_norm": 0.0508665107190609, "critic_gradient_norm": 10.973496437072754, "gradient_norm": 10.973613739013672, "clipped_tokens": 0, "policy_tokens": 37433, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.06736751421516182, "value_loss": 0.08295659538951815, "actor_gradient_norm": 0.03852532058954239, "critic_gradient_norm": 8.148255348205566, "gradient_norm": 8.148346900939941, "clipped_tokens": 0, "policy_tokens": 37433}], "seconds": 1301.5, "peak_cuda_gib": 5.731}
+{"event": "sampling", "round": 8, "states": 8}
+{"event": "sampling", "round": 8, "states": 16}
+{"event": "sampling", "round": 8, "states": 24}
+{"event": "sampling", "round": 8, "states": 32}
+{"event": "optimizer_pass", "pass_number": 1, "policy_loss": 0.023135493185691303, "value_loss": 0.09002340600000025, "actor_gradient_norm": 0.023417120799422264, "critic_gradient_norm": 4.087217807769775, "gradient_norm": 4.087284564971924, "clipped_tokens": 0, "policy_tokens": 36555, "max_behavior_replay_error": 0.0}
+{"event": "optimizer_pass", "pass_number": 2, "policy_loss": 0.023148194262830657, "value_loss": 0.08907178802473936, "actor_gradient_norm": 0.020620031282305717, "critic_gradient_norm": 1.2049543857574463, "gradient_norm": 1.2051308155059814, "clipped_tokens": 2, "policy_tokens": 36555}
+{"event": "checkpoint", "round": 8, "phase": "theorem_start", "states": 32, "verified_proofs": 13, "attempts": 128, "action_outcomes": {"changed": 373, "format_error": 104, "rejected": 470, "accepted": 13, "unchanged_or_repeated": 10}, "optimizer_passes": [{"pass_number": 1, "policy_loss": 0.023135493185691303, "value_loss": 0.09002340600000025, "actor_gradient_norm": 0.023417120799422264, "critic_gradient_norm": 4.087217807769775, "gradient_norm": 4.087284564971924, "clipped_tokens": 0, "policy_tokens": 36555, "max_behavior_replay_error": 0.0}, {"pass_number": 2, "policy_loss": 0.023148194262830657, "value_loss": 0.08907178802473936, "actor_gradient_norm": 0.020620031282305717, "critic_gradient_norm": 1.2049543857574463, "gradient_norm": 1.2051308155059814, "clipped_tokens": 2, "policy_tokens": 36555}], "seconds": 1351.3, "peak_cuda_gib": 5.731}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 12433.53it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 12906.64it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 106/473 [00:00<00:00, 1052.47it/s]Loading weights:  63%|██████▎   | 298/473 [00:00<00:00, 1560.07it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1878.42it/s]
+base: problems 1–24, move 4/16
+base: problems 1–24, move 8/16
+base: problems 1–24, move 12/16
+base: problems 1–24, move 16/16
+{"arm": "base", "panel_processed": 24, "eligible": 24, "solved_so_far": 8}
+base: problems 25–48, move 4/16
+base: problems 25–48, move 8/16
+base: problems 25–48, move 12/16
+base: problems 25–48, move 16/16
+{"arm": "base", "panel_processed": 48, "eligible": 48, "solved_so_far": 18}
+base: Lean timeout on c20816, slot 1; restoring worker 2.
+base: Lean timeout on c20816, slot 2; restoring worker 2.
+base: problems 49–72, move 4/16
+base: problems 49–72, move 8/16
+base: problems 49–72, move 12/16
+base: problems 49–72, move 16/16
+{"arm": "base", "panel_processed": 72, "eligible": 72, "solved_so_far": 26}
+base: problems 73–96, move 4/16
+base: problems 73–96, move 8/16
+base: problems 73–96, move 12/16
+base: problems 73–96, move 16/16
+{"arm": "base", "panel_processed": 96, "eligible": 96, "solved_so_far": 37}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 85/473 [00:00<00:00, 839.38it/s]Loading weights:  53%|█████▎    | 253/473 [00:00<00:00, 1309.43it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1826.01it/s]
+trained: problems 1–24, move 4/16
+trained: problems 1–24, move 8/16
+trained: problems 1–24, move 12/16
+trained: problems 1–24, move 16/16
+{"arm": "trained", "panel_processed": 24, "eligible": 24, "solved_so_far": 7}
+trained: problems 25–48, move 4/16
+trained: problems 25–48, move 8/16
+trained: problems 25–48, move 12/16
+trained: problems 25–48, move 16/16
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 17}
+trained: Lean timeout on c20816, slot 1; restoring worker 2.
+trained: problems 49–72, move 4/16
+trained: Lean timeout on c20816, slot 3; restoring worker 2.
+trained: problems 49–72, move 8/16
+trained: problems 49–72, move 12/16
+trained: problems 49–72, move 16/16
+{"arm": "trained", "panel_processed": 72, "eligible": 72, "solved_so_far": 26}
+trained: problems 73–96, move 4/16
+trained: problems 73–96, move 8/16
+trained: problems 73–96, move 12/16
+trained: problems 73–96, move 16/16
+{"arm": "trained", "panel_processed": 96, "eligible": 96, "solved_so_far": 36}
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 76/473 [00:00<00:00, 749.10it/s]Loading weights:  54%|█████▍    | 257/473 [00:00<00:00, 1361.01it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1723.67it/s]
+ppo_only: problems 1–24, move 4/16
+ppo_only: problems 1–24, move 8/16
+ppo_only: problems 1–24, move 12/16
+ppo_only: problems 1–24, move 16/16
+{"arm": "ppo_only", "panel_processed": 24, "eligible": 24, "solved_so_far": 7}
+ppo_only: problems 25–48, move 4/16
+ppo_only: problems 25–48, move 8/16
+ppo_only: problems 25–48, move 12/16
+ppo_only: problems 25–48, move 16/16
+{"arm": "ppo_only", "panel_processed": 48, "eligible": 48, "solved_so_far": 15}
+ppo_only: Lean timeout on c20816, slot 1; restoring worker 2.
+ppo_only: problems 49–72, move 4/16
+ppo_only: problems 49–72, move 8/16
+ppo_only: problems 49–72, move 12/16
+ppo_only: Lean timeout on c20816, slot 3; restoring worker 2.
+ppo_only: problems 49–72, move 16/16
+{"arm": "ppo_only", "panel_processed": 72, "eligible": 72, "solved_so_far": 24}
+ppo_only: problems 73–96, move 4/16
+ppo_only: problems 73–96, move 8/16
+ppo_only: problems 73–96, move 12/16
+ppo_only: problems 73–96, move 16/16
+{"arm": "ppo_only", "panel_processed": 96, "eligible": 96, "solved_so_far": 32}
+{"panel_size": 96, "model_paths": {"base": "/tmp/lean-curriculum-2595.0AGjt2/parent", "trained": "/tmp/lean-curriculum-2595.0AGjt2/sft_then_ppo", "ppo_only": "/tmp/lean-curriculum-2595.0AGjt2/ppo_only"}, "scores": {"base": {"root_rejections": [], "action_outcomes": {"format_error": 615, "changed": 1478, "rejected": 1510, "no_progress": 26, "accepted": 79, "cycle": 5, "timeout": 2}, "eligible": 96, "pass_at_1": 0.23958333333333334, "pass_at_4": 0.3854166666666667, "solved_at_1": ["c13675", "c16391", "c16450", "c17877", "c18050", "c1969", "c20226", "c20797", "c23157", "c24225", "c24444", "c24471", "c26035", "c30518", "c30775", "c33936", "c35194", "c3537", "c36770", "c38580", "c5633", "c6648", "c9587"], "solved_at_4": ["c13675", "c15450", "c16391", "c16450", "c17877", "c18050", "c1969", "c20226", "c20797", "c20816", "c20819", "c23157", "c24225", "c24407", "c24444", "c24471", "c24698", "c26026", "c26035", "c26373", "c26585", "c27320", "c30518", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37657", "c38580", "c5590", "c5633", "c6123", "c6648", "c9587"]}, "trained": {"root_rejections": [], "action_outcomes": {"format_error": 563, "changed": 1517, "rejected": 1569, "no_progress": 37, "accepted": 87, "cycle": 3, "replay_rejected": 1, "timeout": 2}, "eligible": 96, "pass_at_1": 0.2708333333333333, "pass_at_4": 0.375, "solved_at_1": ["c16391", "c16450", "c17877", "c18050", "c20797", "c20819", "c23157", "c24225", "c24444", "c24471", "c24698", "c26026", "c26035", "c26373", "c30775", "c33936", "c35194", "c3537", "c37110", "c37657", "c37766", "c38580", "c5590", "c5633", "c6648", "c9587"], "solved_at_4": ["c14413", "c15450", "c16391", "c16450", "c17877", "c18050", "c1969", "c20226", "c20797", "c20816", "c20819", "c23157", "c24225", "c24444", "c24471", "c24698", "c26026", "c26035", "c26373", "c27320", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37110", "c37657", "c37766", "c38580", "c5590", "c5633", "c6123", "c6648", "c9587"]}, "ppo_only": {"root_rejections": [], "action_outcomes": {"format_error": 591, "changed": 1540, "rejected": 1636, "accepted": 74, "no_progress": 22, "cycle": 5, "timeout": 2}, "eligible": 96, "pass_at_1": 0.16666666666666666, "pass_at_4": 0.3333333333333333, "solved_at_1": ["c13675", "c16450", "c17877", "c18050", "c20797", "c23157", "c24225", "c24444", "c26026", "c26035", "c26585", "c30775", "c33936", "c35194", "c38580", "c5633"], "solved_at_4": ["c13472", "c13675", "c14413", "c15649", "c16450", "c16679", "c17877", "c18050", "c20226", "c20797", "c20816", "c20819", "c23157", "c24225", "c24444", "c24471", "c24698", "c26026", "c26035", "c26585", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c37657", "c38580", "c5590", "c5633", "c6648", "c9587"]}}, "both_solved_at_4": ["c15450", "c16391", "c16450", "c17877", "c18050", "c1969", "c20226", "c20797", "c20816", "c20819", "c23157", "c24225", "c24444", "c24471", "c24698", "c26026", "c26035", "c26373", "c27320", "c30775", "c32160", "c33936", "c35194", "c3537", "c35831", "c36770", "c37657", "c38580", "c5590", "c5633", "c6123", "c6648", "c9587"], "seconds": 2957.7191906739026, "verifier": "live Lean REPL plus fresh nonrecursive Lean replay, single declaration and axiom audit", "production_checker_loaded": false, "new_live_lean_timeout": 120, "recover_lean": true}
+{"starting_ppo": {"eligible": 96, "pass_at_1": 0.23958333333333334, "pass_at_4": 0.3854166666666667, "solved_at_1": 23, "solved_at_4": 37}, "sft_then_ppo": {"eligible": 96, "pass_at_1": 0.2708333333333333, "pass_at_4": 0.375, "solved_at_1": 26, "solved_at_4": 36}, "ppo_only": {"eligible": 96, "pass_at_1": 0.16666666666666666, "pass_at_4": 0.3333333333333333, "solved_at_1": 16, "solved_at_4": 32}}

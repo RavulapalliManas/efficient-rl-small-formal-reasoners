@@ -1,0 +1,64 @@
+{"problem_id": "c39744", "hint": "Use the given hypothesis h₁ directly to complete the proof.", "passes_text_check": true}
+{"problem_id": "c25860", "hint": "Use the fact that 3^n < 4^n and 4^n = 2^(2n) to show 3^n < 2^(2n).", "passes_text_check": true}
+{"problem_id": "c18166", "hint": "Use the fact that 2^k mod 3 is never 0 for any natural number k.", "passes_text_check": true}
+{"problem_id": "c9434", "hint": "Use the fact that $ a^k - b^k $ divides $ a^{km} - b^{km} $ by applying the divisibility property of exponents.", "passes_text_check": true}
+{"problem_id": "c17201", "hint": "Use the given hypothesis h₂ directly, as it already establishes the desired inequality.", "passes_text_check": true}
+{"problem_id": "c27946", "hint": "The greatest common divisor of any integer and 0 is the absolute value of that integer.", "passes_text_check": true}
+{"problem_id": "c17822", "hint": "Use the fact that the cardinality of a filtered set is equal to the cardinality of its image under the filtering condition.", "passes_text_check": true}
+{"problem_id": "c16385", "hint": "Use the fact that 2^(2^n) is congruent to 0 modulo 4^n.", "passes_text_check": true}
+{"problem_id": "c22372", "hint": "Use the fact that for any prime $ p $, $ a^p \\equiv a \\pmod{p} $ by Fermat's Little Theorem.", "passes_text_check": true}
+{"problem_id": "c34368", "hint": "Compute the expression $ n^2 + 7n + 4 $ modulo 4 using the fact that $ n \\equiv 2 \\pmod{4} $.", "passes_text_check": true}
+{"problem_id": "c15311", "hint": "Use the fact that the sum of the first n odd numbers is equal to n².", "passes_text_check": true}
+{"problem_id": "c22766", "hint": "Use the fact that the only natural number whose power equals 2 is 1 or 0.", "passes_text_check": true}
+{"problem_id": "c22101", "hint": "Use the fact that $ p^{2n} $ divides $ p^{2n} $, so $ p^{2n} \\equiv 0 \\mod p^{2n} $.", "passes_text_check": true}
+{"problem_id": "c12010", "hint": "Use the fact that both sides of the inequality are congruent to zero modulo $ n $.", "passes_text_check": true}
+{"problem_id": "c11548", "hint": "Use the given inequality h₂ to directly conclude the desired inequality.", "passes_text_check": true}
+{"problem_id": "c31861", "hint": "Assume there exists such a triple (a, d, primes), then use the given function h_main to derive a contradiction.", "passes_text_check": true}
+{"problem_id": "c33044", "hint": "Use the fact that the least common multiple of two numbers is at most their product, and since $ a \\leq 500 $ and $ b < 1000 $, their product is less than 500,000, which is greater than 1000.", "passes_text_check": true}
+{"problem_id": "c832", "hint": "Use the fact that in a group of order dividing 2, every element is its own inverse.", "passes_text_check": true}
+{"problem_id": "c21397", "hint": "Use the congruence relation h₂ to show that 2^p ≡ 2 mod p, which implies that (2^p - 2) is divisible by p.", "passes_text_check": true}
+{"problem_id": "c25046", "hint": "Use the fact that the greatest common divisor of $ p^n $ and 1 is 1.", "passes_text_check": true}
+{"problem_id": "c25925", "hint": "Use the fact that the sum over a range can be reindexed to match the sum over the interval from 1 to n.", "passes_text_check": true}
+{"problem_id": "c30931", "hint": "Consider evaluating the right-hand side of the equation for a specific value of n that satisfies the congruence and divisibility conditions.", "passes_text_check": true}
+{"problem_id": "c9200", "hint": "Use the fact that h₇ directly provides the desired inequality.", "passes_text_check": true}
+{"problem_id": "c27386", "hint": "Use the fact that if r divides z, then r is a unit.", "passes_text_check": true}
+{"problem_id": "c21770", "hint": "Use the conjunction of the two already proven subgoals.", "passes_text_check": true}
+{"problem_id": "c11422", "hint": "Use the divisibility condition to simplify the fraction a / b.", "passes_text_check": true}
+{"problem_id": "c24419", "hint": "Use the fact that the order of a unit in the multiplicative group of a field divides the order of the group.", "passes_text_check": true}
+{"problem_id": "c18730", "hint": "Use the fact that the sum of $ p $ copies of $ p $ is $ p^2 $, and compare it to $ 4^p $ using properties of prime numbers and exponents.", "passes_text_check": true}
+{"problem_id": "c7898", "hint": "Use the fact that if d divides both a and n, and a*b ≡ 1 mod n, then d must divide 1.", "passes_text_check": true}
+{"problem_id": "c2076", "hint": "Use the fact that every element squared equals the identity, since the group has order dividing 2.", "passes_text_check": true}
+{"problem_id": "c60", "hint": "Use the fact that the sum of divisors of $ n^2 $ is at least $ n $ when $ n $ is not prime and divisible by 36.", "passes_text_check": true}
+{"problem_id": "c19839", "hint": "Use the fact that $ p \\geq 2 $ and $ p + n - 1 \\geq 4 $ to show $ p^{p + n - 1} \\geq 16 $.", "passes_text_check": true}
+{"problem_id": "c1680", "hint": "Use the fact that if the order of an element divides 3, then the element is either the identity or has order 3.", "passes_text_check": true}
+{"problem_id": "c15757", "hint": "Use the fact that powers of 3 modulo 9 cycle with period 2.", "passes_text_check": true}
+{"problem_id": "c12707", "hint": "Use the fact that 2 / n.minFac is less than or equal to 2, and combine it with the fact that 2 is less than n^n.", "passes_text_check": true}
+{"problem_id": "c29364", "hint": "Use Euler's theorem to show that 8^φ(125) ≡ 1 [MOD 125], then apply the congruence of exponents.", "passes_text_check": true}
+{"problem_id": "c21140", "hint": "Use Fermat's Little Theorem to simplify the exponent modulo $ p $.", "passes_text_check": true}
+{"problem_id": "c11278", "hint": "Use the given existential statement to directly conclude the goal.", "passes_text_check": true}
+{"problem_id": "c36897", "hint": "Use the fact that the order of an element divides 4, so the order must be 1, 2, or 4.", "passes_text_check": true}
+{"problem_id": "c36173", "hint": "Construct the function x recursively using the given recurrence relation and then show that x 3 is not prime.", "passes_text_check": true}
+{"problem_id": "c2229", "hint": "Use the given equivalence h₄ directly to complete the proof.", "passes_text_check": true}
+{"problem_id": "c19765", "hint": "Use the fact that for a prime $ p $, $ p^n $ grows exponentially and dominates constants in inequalities.", "passes_text_check": true}
+{"problem_id": "c14019", "hint": "Use the fact that if x is divisible by 3, then x^3 is divisible by 27.", "passes_text_check": true}
+{"problem_id": "c21338", "hint": "There exists at least one element in the interval [1, p] that is divisible by p, specifically p itself.", "passes_text_check": true}
+{"problem_id": "c23661", "hint": "Use Fermat's Little Theorem to show that 2^(p-1) ≡ 1 mod p.", "passes_text_check": true}
+{"problem_id": "c34289", "hint": "Use the fact that congruence modulo 10 is compatible with addition and multiplication.", "passes_text_check": true}
+{"problem_id": "c250", "hint": "Use the fact that the least common multiple of two numbers is divisible by each of them.", "passes_text_check": true}
+{"problem_id": "c19748", "hint": "Use Fermat's Little Theorem to analyze the congruence of 3^(p^2 - 1) modulo p.", "passes_text_check": true}
+{"problem_id": "c4765", "hint": "Use the fact that the sum of cubes modulo 7 can be simplified using properties of modular arithmetic and symmetry.", "passes_text_check": true}
+{"problem_id": "c20171", "hint": "Use the fact that if $ a^p = p $, then $ a $ must be 1 or -1 modulo $ p $, which helps in analyzing the congruence conditions.", "passes_text_check": true}
+{"problem_id": "c16900", "hint": "Use the fact that 2 is congruent to -1 modulo 3.", "passes_text_check": true}
+{"problem_id": "c14385", "hint": "Use the definition of congruence modulo n to relate the divisibility condition to the congruence statement.", "passes_text_check": true}
+{"problem_id": "c21294", "hint": "Use the fact that if $ p \\mid a $, then $ a \\equiv 0 \\pmod{p} $.", "passes_text_check": true}
+{"problem_id": "c36786", "hint": "Use the fact that in a group of order dividing 2, every element is its own inverse.", "passes_text_check": true}
+{"problem_id": "c18314", "hint": "Use the fact that if a prime divides a square, it must divide the original number.", "passes_text_check": true}
+{"problem_id": "c14938", "hint": "Consider the periodicity of $ 3^n \\mod 8 $ and note that $ 3^n \\mod 8 $ cycles every 2 steps.", "passes_text_check": true}
+{"problem_id": "c16990", "hint": "Consider the possible values of $ n \\mod 6 $ and show that for each case, the product $ n(n+1)(2n+1) $ is divisible by 6.", "passes_text_check": true}
+{"problem_id": "c4223", "hint": "Use the fact that if 2 divides a, then a is at least 4.", "passes_text_check": true}
+{"problem_id": "c25495", "hint": "Use the fact that if a^p ≡ 0 [ZMOD p], then a ≡ 0 [ZMOD p], which contradicts the primality of p.", "passes_text_check": true}
+{"problem_id": "c1953", "hint": "Use the given biconditional hypothesis to directly conclude the goal.", "passes_text_check": true}
+{"problem_id": "c4632", "hint": "Use the fact that if $ a^{2k} \\equiv 1 \\mod p $, then the order of $ a $ modulo $ p $ divides $ 2k $.", "passes_text_check": true}
+{"problem_id": "c28820", "hint": "Use the fact that z = 1 and x = 4z, y = 2z to directly compute y.", "passes_text_check": true}
+{"problem_id": "c26307", "hint": "Use the fact that the sum of the first $ p-1 $ natural numbers is less than or equal to $ p $ times that sum.", "passes_text_check": true}
+{"problem_id": "c36480", "hint": "Use the fact that the cardinality of the interval Ico 1 p is p - 1.", "passes_text_check": true}

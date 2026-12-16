@@ -1,0 +1,17 @@
+{
+  "source": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397",
+  "source_sha256": "9ea4f152ad5ae5ae614e9086471f6229f191fbbe13895d7c592574880f67956b",
+  "excluded": [
+    "c27852",
+    "c8998"
+  ],
+  "student": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final",
+  "student_sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887",
+  "seed": 4256,
+  "lr": 1e-05,
+  "clip": 0.2,
+  "beta": 0.04,
+  "passes": 2,
+  "source_code_sha256": "b7db323f49fc9cc907aadb29b251e77f97286ad4f16b59f9d1fac886196045fc",
+  "rollout_code_sha256": "659f0fbb08fb3b207240a5a72f3ecab97b29d162c9113dfa19224a2265b2d28c"
+}

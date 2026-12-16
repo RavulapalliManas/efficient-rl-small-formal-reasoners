@@ -1,0 +1,12 @@
+{
+  "arm": "teacher",
+  "curriculum_sha256": "9ea4f152ad5ae5ae614e9086471f6229f191fbbe13895d7c592574880f67956b",
+  "checkpoint": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/run-2313/student/final",
+  "weights_sha256": "5021de177046f905043b89ab37df4cfb7118ad50ae57c25ba86cc82770065c98",
+  "exclude": [
+    "c27852",
+    "c8998"
+  ],
+  "seed": 4256,
+  "lr": 1e-05
+}

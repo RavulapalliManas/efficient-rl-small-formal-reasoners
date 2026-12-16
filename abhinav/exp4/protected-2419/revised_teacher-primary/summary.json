@@ -1,0 +1,2838 @@
+{
+  "panel_size": 2316,
+  "model_path": "/tmp/lean-rl-test-2419.ueIB8j/revised_teacher",
+  "scores": {
+    "general": {
+      "published": 1000,
+      "eligible": 715,
+      "solved_at_1": [
+        "r1037",
+        "r1135",
+        "r193",
+        "r2202",
+        "r226",
+        "r267",
+        "r365",
+        "r377",
+        "r424",
+        "r4362",
+        "r5314",
+        "r5819",
+        "r838",
+        "r973"
+      ],
+      "solved_at_4": [
+        "r1018",
+        "r1037",
+        "r1078",
+        "r1135",
+        "r1155",
+        "r1441",
+        "r193",
+        "r2202",
+        "r226",
+        "r2485",
+        "r267",
+        "r2752",
+        "r365",
+        "r377",
+        "r424",
+        "r4362",
+        "r5314",
+        "r5819",
+        "r6105",
+        "r826",
+        "r838",
+        "r842",
+        "r853",
+        "r973"
+      ],
+      "pass_at_1": 0.019580419580419582,
+      "pass_at_4": 0.033566433566433566
+    },
+    "number_theory": {
+      "published": 1557,
+      "eligible": 1175,
+      "solved_at_1": [
+        "r1009",
+        "r1015",
+        "r1016",
+        "r1019",
+        "r1020",
+        "r1027",
+        "r1029",
+        "r1037",
+        "r1063",
+        "r1066",
+        "r1068",
+        "r1090",
+        "r1097",
+        "r1101",
+        "r1104",
+        "r123",
+        "r127",
+        "r1899",
+        "r20",
+        "r2470",
+        "r267",
+        "r271",
+        "r292",
+        "r3151",
+        "r365",
+        "r424",
+        "r4362",
+        "r447",
+        "r465",
+        "r5314",
+        "r5643",
+        "r6109",
+        "r6578",
+        "r834",
+        "r838",
+        "r858",
+        "r862",
+        "r868",
+        "r871",
+        "r872",
+        "r878",
+        "r883",
+        "r888",
+        "r892",
+        "r925",
+        "r943",
+        "r972",
+        "r973",
+        "r975",
+        "r980",
+        "r984",
+        "r991",
+        "r994",
+        "r996"
+      ],
+      "solved_at_4": [
+        "r1002",
+        "r1004",
+        "r1006",
+        "r1009",
+        "r1010",
+        "r1012",
+        "r1015",
+        "r1016",
+        "r1018",
+        "r1019",
+        "r1020",
+        "r1027",
+        "r1029",
+        "r1030",
+        "r1037",
+        "r1039",
+        "r1040",
+        "r1060",
+        "r1063",
+        "r1066",
+        "r1068",
+        "r1070",
+        "r1078",
+        "r1090",
+        "r1097",
+        "r1101",
+        "r1104",
+        "r1106",
+        "r1228",
+        "r123",
+        "r127",
+        "r1899",
+        "r1953",
+        "r20",
+        "r2470",
+        "r267",
+        "r271",
+        "r292",
+        "r3151",
+        "r3542",
+        "r365",
+        "r38",
+        "r424",
+        "r4362",
+        "r447",
+        "r465",
+        "r5314",
+        "r5643",
+        "r6109",
+        "r6143",
+        "r6578",
+        "r6595",
+        "r75",
+        "r812",
+        "r814",
+        "r820",
+        "r826",
+        "r827",
+        "r834",
+        "r838",
+        "r842",
+        "r853",
+        "r858",
+        "r862",
+        "r868",
+        "r871",
+        "r872",
+        "r878",
+        "r882",
+        "r883",
+        "r888",
+        "r892",
+        "r897",
+        "r901",
+        "r925",
+        "r935",
+        "r940",
+        "r941",
+        "r943",
+        "r945",
+        "r968",
+        "r972",
+        "r973",
+        "r975",
+        "r979",
+        "r980",
+        "r984",
+        "r989",
+        "r991",
+        "r994",
+        "r996",
+        "r998"
+      ],
+      "pass_at_1": 0.04595744680851064,
+      "pass_at_4": 0.07829787234042553
+    },
+    "unique_union": {
+      "published": 2316,
+      "eligible": 1706,
+      "solved_at_1": [
+        "r1009",
+        "r1015",
+        "r1016",
+        "r1019",
+        "r1020",
+        "r1027",
+        "r1029",
+        "r1037",
+        "r1063",
+        "r1066",
+        "r1068",
+        "r1090",
+        "r1097",
+        "r1101",
+        "r1104",
+        "r1135",
+        "r123",
+        "r127",
+        "r1899",
+        "r193",
+        "r20",
+        "r2202",
+        "r226",
+        "r2470",
+        "r267",
+        "r271",
+        "r292",
+        "r3151",
+        "r365",
+        "r377",
+        "r424",
+        "r4362",
+        "r447",
+        "r465",
+        "r5314",
+        "r5643",
+        "r5819",
+        "r6109",
+        "r6578",
+        "r834",
+        "r838",
+        "r858",
+        "r862",
+        "r868",
+        "r871",
+        "r872",
+        "r878",
+        "r883",
+        "r888",
+        "r892",
+        "r925",
+        "r943",
+        "r972",
+        "r973",
+        "r975",
+        "r980",
+        "r984",
+        "r991",
+        "r994",
+        "r996"
+      ],
+      "solved_at_4": [
+        "r1002",
+        "r1004",
+        "r1006",
+        "r1009",
+        "r1010",
+        "r1012",
+        "r1015",
+        "r1016",
+        "r1018",
+        "r1019",
+        "r1020",
+        "r1027",
+        "r1029",
+        "r1030",
+        "r1037",
+        "r1039",
+        "r1040",
+        "r1060",
+        "r1063",
+        "r1066",
+        "r1068",
+        "r1070",
+        "r1078",
+        "r1090",
+        "r1097",
+        "r1101",
+        "r1104",
+        "r1106",
+        "r1135",
+        "r1155",
+        "r1228",
+        "r123",
+        "r127",
+        "r1441",
+        "r1899",
+        "r193",
+        "r1953",
+        "r20",
+        "r2202",
+        "r226",
+        "r2470",
+        "r2485",
+        "r267",
+        "r271",
+        "r2752",
+        "r292",
+        "r3151",
+        "r3542",
+        "r365",
+        "r377",
+        "r38",
+        "r424",
+        "r4362",
+        "r447",
+        "r465",
+        "r5314",
+        "r5643",
+        "r5819",
+        "r6105",
+        "r6109",
+        "r6143",
+        "r6578",
+        "r6595",
+        "r75",
+        "r812",
+        "r814",
+        "r820",
+        "r826",
+        "r827",
+        "r834",
+        "r838",
+        "r842",
+        "r853",
+        "r858",
+        "r862",
+        "r868",
+        "r871",
+        "r872",
+        "r878",
+        "r882",
+        "r883",
+        "r888",
+        "r892",
+        "r897",
+        "r901",
+        "r925",
+        "r935",
+        "r940",
+        "r941",
+        "r943",
+        "r945",
+        "r968",
+        "r972",
+        "r973",
+        "r975",
+        "r979",
+        "r980",
+        "r984",
+        "r989",
+        "r991",
+        "r994",
+        "r996",
+        "r998"
+      ],
+      "pass_at_1": 0.035169988276670575,
+      "pass_at_4": 0.06037514654161782
+    }
+  },
+  "root_rejections": [
+    {
+      "problem_id": "r5076",
+      "error": "error: unknown identifier 'is_extra_distinct'"
+    },
+    {
+      "problem_id": "r1477",
+      "error": "error: unknown identifier 'phi'\nerror: unknown identifier 'div'"
+    },
+    {
+      "problem_id": "r2626",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r1756",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3608",
+      "error": "error: unknown identifier 'isContagious'"
+    },
+    {
+      "problem_id": "r4238",
+      "error": "error: ambiguous, possible interpretations \n  Nat.log 2014!.divisors.card : ℕ → ℕ\n  \n  Real.log ↑2014!.divisors.card : ℝ"
+    },
+    {
+      "problem_id": "r4555",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4873",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6611",
+      "error": "error: unknown identifier 'x'\nerror: unknown identifier 'x'\nerror: unknown identifier 'd'\nerror: unknown identifier 'y'\nerror: unknown identifier 'x'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'y'\nerror: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r7224",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r5286",
+      "error": "error: unknown identifier 'is_faithful'\nerror: unknown identifier 'is_faithful'"
+    },
+    {
+      "problem_id": "r3342",
+      "error": "error: unknown identifier 'Ioo'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5762",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r1352",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4223",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2785",
+      "error": "error: unknown identifier 'new'"
+    },
+    {
+      "problem_id": "r4227",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r1607",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r4819",
+      "error": "error: unknown identifier 'is_chypriote'"
+    },
+    {
+      "problem_id": "r2094",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r6919",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r1260",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (∑ m ∈ t, m) : Prop\n  \n  Nat.Prime (∑ m ∈ t, m) : Prop"
+    },
+    {
+      "problem_id": "r1609",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r4720",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3266",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4501",
+      "error": "error: unknown identifier 'sol'"
+    },
+    {
+      "problem_id": "r1285",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6597",
+      "error": "error: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r2346",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r1921",
+      "error": "error: unknown identifier 'is_primest'"
+    },
+    {
+      "problem_id": "r5276",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4184",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r6127",
+      "error": "error: unknown identifier 'olymid'"
+    },
+    {
+      "problem_id": "r6103",
+      "error": "error: unknown identifier 'is_admissible'"
+    },
+    {
+      "problem_id": "r2865",
+      "error": "error: unknown identifier 'sol.card'"
+    },
+    {
+      "problem_id": "r5460",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4898",
+      "error": "error: unknown identifier 'A'\nerror: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r3517",
+      "error": "error: unknown identifier 'P'"
+    },
+    {
+      "problem_id": "r6612",
+      "error": "error: unknown identifier 'p'\nerror: unknown identifier 'a'\nerror: unknown identifier 'p'\nerror: unknown identifier 'a'\nerror: unknown identifier 'k'\nerror: unknown identifier 'p'\nerror: unknown identifier 'a'\nerror: unknown identifier 'k'\nerror: unknown identifier 'p'\nerror: unknown identifier 'a'\nerror: unknown identifier 'k'\nerror: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r4257",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r6771",
+      "error": "error: unknown identifier 'a'\nerror: overloaded, errors \n  2:26 unknown identifier 'a'\n  \n  2:26 unknown identifier 'a'\n  \n  2:26 unknown identifier 'a'\nerror: unknown identifier 'a'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: failed to synthesize\n  MeasureTheory.MeasureSpace ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r1401",
+      "error": "error: unknown identifier 'a'\nerror: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r5525",
+      "error": "error: unknown identifier 'τ'\nerror: unknown identifier 'τ'"
+    },
+    {
+      "problem_id": "r2757",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6426",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r4336",
+      "error": "error: unknown identifier 'T'"
+    },
+    {
+      "problem_id": "r6915",
+      "error": "error: ambiguous, possible interpretations \n  (b n).lcm (a (n + 1)) : ℕ\n  \n  GCDMonoid.lcm (b n) (a (n + 1)) : ℕ\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2099",
+      "error": "error: unknown identifier 'is_quadratic'\nerror: unknown identifier 'is_quadratic'"
+    },
+    {
+      "problem_id": "r5832",
+      "error": "error: unknown identifier 'X'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'"
+    },
+    {
+      "problem_id": "r7368",
+      "error": "error: unknown identifier 'klimited'"
+    },
+    {
+      "problem_id": "r1977",
+      "error": "error: unknown identifier 'isCubicSquare'"
+    },
+    {
+      "problem_id": "r4904",
+      "error": "error: unknown identifier 'isAcute'\nerror: unknown identifier 'isAcute'"
+    },
+    {
+      "problem_id": "r1974",
+      "error": "error: unknown identifier 's'\nerror: unknown identifier 's'"
+    },
+    {
+      "problem_id": "r4986",
+      "error": "error: unknown identifier 'isBeautiful'"
+    },
+    {
+      "problem_id": "r5134",
+      "error": "error: unknown identifier 'condition1'\nerror: unknown identifier 'condition2'"
+    },
+    {
+      "problem_id": "r5685",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r7308",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 'Ioc'"
+    },
+    {
+      "problem_id": "r2933",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ((1 + x ^ 2) / (1 + x)) : ℚ\n  \n  ((1 + x ^ 2) / (1 + x)).sqrt : ℕ\n  \n  √((1 + x ^ 2) / (1 + x)) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ((1 + y ^ 2) / (1 + y)) : ℚ\n  \n  ((1 + y ^ 2) / (1 + y)).sqrt : ℕ\n  \n  √((1 + y ^ 2) / (1 + y)) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ((1 + z ^ 2) / (1 + z)) : ℚ\n  \n  ((1 + z ^ 2) / (1 + z)).sqrt : ℕ\n  \n  √((1 + z ^ 2) / (1 + z)) : ℝ"
+    },
+    {
+      "problem_id": "r4399",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r4543",
+      "error": "error: unknown identifier 'ref'\nerror: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r4347",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (2 * ↑n) : ℚ\n  \n  (2 * n).sqrt : ℕ\n  \n  √(2 * ↑n) : ℝ"
+    },
+    {
+      "problem_id": "r4784",
+      "error": "error: overloaded, errors \n  2:105 ambiguous, possible interpretations \n    Rat.sqrt (4 * ↑m + 1) : ℚ\n    \n    (4 * m + 1).sqrt : ℕ\n    \n    √(4 * ↑m + 1) : ℝ\n  \n  2:105 ambiguous, possible interpretations \n    Rat.sqrt (4 * ↑m + 1) : ℚ\n    \n    (4 * m + 1).sqrt : ℕ\n    \n    √(4 * ↑m + 1) : ℝ\n  \n  2:105 ambiguous, possible interpretations \n    Rat.sqrt (4 * ↑m + 1) : ℚ\n    \n    (4 * m + 1).sqrt : ℕ\n    \n    √(4 * ↑m + 1) : ℝ"
+    },
+    {
+      "problem_id": "r4835",
+      "error": "error: unknown identifier 'is_olympic'"
+    },
+    {
+      "problem_id": "r2320",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r1736",
+      "error": "error: unknown identifier 'isGood'\nerror: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r6850",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r4176",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r3352",
+      "error": "error: unknown identifier 'isWeird'"
+    },
+    {
+      "problem_id": "r4772",
+      "error": "error: unknown identifier 'refBase'"
+    },
+    {
+      "problem_id": "r6603",
+      "error": "error: unknown identifier 'countPoints'"
+    },
+    {
+      "problem_id": "r4544",
+      "error": "error: unknown identifier 'solution'"
+    },
+    {
+      "problem_id": "r3361",
+      "error": "error: unknown identifier 'Rabbits'\nerror: unknown identifier 'Squirrels'"
+    },
+    {
+      "problem_id": "r7276",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (s.gcd t) : Prop\n  \n  Nat.Prime (s.gcd t) : Prop"
+    },
+    {
+      "problem_id": "r2285",
+      "error": "error: unknown identifier 'REF_BASE'"
+    },
+    {
+      "problem_id": "r5128",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r1716",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r4209",
+      "error": "error: unknown identifier 'setOfInterests'\nerror: unknown identifier 'setOfInterests'\nerror: unknown identifier 'setOfInterests'"
+    },
+    {
+      "problem_id": "r6808",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 497 : ℚ\n  \n  Nat.sqrt 497 : ℕ\n  \n  √497 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 497 : ℚ\n  \n  Nat.sqrt 497 : ℕ\n  \n  √497 : ℝ\nerror: unknown identifier 'f'\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r3485",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r3245",
+      "error": "error: unknown identifier 'lambda'\nerror: unknown identifier 'lambda'\nerror: unknown identifier 'lambda'\nerror: unknown identifier 'lambda'"
+    },
+    {
+      "problem_id": "r6778",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4598",
+      "error": "error: unknown identifier 'X'\nerror: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is perfomed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\n⊢ ?m.9 ℂ (sorryAx ?m.6 true)"
+    },
+    {
+      "problem_id": "r3477",
+      "error": "error: unknown identifier 'S'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  T\nhas type\n  ?m.609 n\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  U\nhas type\n  ?m.609 n"
+    },
+    {
+      "problem_id": "r7216",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r3087",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r4068",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1422",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r2263",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r3113",
+      "error": "error: unknown identifier 's'"
+    },
+    {
+      "problem_id": "r2156",
+      "error": "error: expected token"
+    },
+    {
+      "problem_id": "r5495",
+      "error": "error: unknown identifier 'Icc'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p[i]!\nhas type\n  ?m.153510\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p[i]!\nhas type\n  ?m.157915"
+    },
+    {
+      "problem_id": "r6754",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2203",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4757",
+      "error": "error: unknown identifier 'radical'"
+    },
+    {
+      "problem_id": "r1469",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r5410",
+      "error": "error: unknown identifier 'olymid'"
+    },
+    {
+      "problem_id": "r4284",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'I'\nerror: unknown identifier 'I'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Ico'"
+    },
+    {
+      "problem_id": "r6634",
+      "error": "error: unknown identifier 'given_equation'\nerror: unknown identifier 'r'"
+    },
+    {
+      "problem_id": "r1357",
+      "error": "error: unknown identifier 'phi_factorial'"
+    },
+    {
+      "problem_id": "r3862",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r4203",
+      "error": "error: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r1999",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 's7'"
+    },
+    {
+      "problem_id": "r1935",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r2249",
+      "error": "error: unknown identifier 'isKGood'"
+    },
+    {
+      "problem_id": "r1687",
+      "error": "error: unknown identifier 'solution_set'"
+    },
+    {
+      "problem_id": "r2355",
+      "error": "error: unknown identifier 'ggt'\nerror: unknown identifier 'ggt'\nerror: unknown identifier 'ggt'\nerror: unknown identifier 'ggt'\nerror: unknown identifier 'ggt'\nerror: unknown identifier 'ggt'"
+    },
+    {
+      "problem_id": "r1150",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r5224",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r6244",
+      "error": "error: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r3317",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'isZesty'"
+    },
+    {
+      "problem_id": "r3952",
+      "error": "error: unknown identifier 'linear_function'\nerror: unknown identifier 'linear_function'"
+    },
+    {
+      "problem_id": "r2179",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3218",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r4256",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r3081",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r2116",
+      "error": "error: unknown identifier 'is_amusing'"
+    },
+    {
+      "problem_id": "r5668",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5231",
+      "error": "error: unknown identifier 'is_perfect'"
+    },
+    {
+      "problem_id": "r6598",
+      "error": "error: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r1897",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r1656",
+      "error": "error: unknown identifier 'solution_set'"
+    },
+    {
+      "problem_id": "r5687",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (∑ x ∈ t, x) : Prop\n  \n  Nat.Prime (∑ x ∈ t, x) : Prop"
+    },
+    {
+      "problem_id": "r1741",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6903",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r4365",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r2176",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r5137",
+      "error": "error: unknown identifier 'is_oly_mid'"
+    },
+    {
+      "problem_id": "r2905",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 'range'\nerror: unknown identifier 'range'\nerror: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r4133",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r5193",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r1766",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5645",
+      "error": "error: unexpected token 'φ'; expected '_' or identifier"
+    },
+    {
+      "problem_id": "r1937",
+      "error": "error: failed to synthesize\n  Lattice ℂ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r4026",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4535",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6704",
+      "error": "error: unknown identifier 'OddFunction'\nerror: unknown identifier 'OddFunction'"
+    },
+    {
+      "problem_id": "r6397",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r6978",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2944",
+      "error": "error: unknown identifier 'is_feared'\nerror: unknown identifier 'is_feared'\nerror: unknown identifier 'is_feared'"
+    },
+    {
+      "problem_id": "r1223",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (8 ^ m + 9 * m ^ 2) : Prop\n  \n  Nat.Prime (8 ^ m + 9 * m ^ 2) : Prop"
+    },
+    {
+      "problem_id": "r5684",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r2787",
+      "error": "error: unknown identifier 'is_perfect_power'"
+    },
+    {
+      "problem_id": "r3447",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3169",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2965",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1735",
+      "error": "error: overloaded, errors \n  2:40 unknown identifier 'sumOfSquares'\n  \n  2:40 unknown identifier 'sumOfSquares'\n  \n  2:40 unknown identifier 'sumOfSquares'"
+    },
+    {
+      "problem_id": "r4945",
+      "error": "error: unknown identifier 'is_composite'"
+    },
+    {
+      "problem_id": "r2682",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6685",
+      "error": "error: unknown identifier 'A'\nerror: unknown identifier 'B'\nerror: unknown identifier 'A'\nerror: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r1951",
+      "error": "error: unknown identifier 'is_perfect_power'"
+    },
+    {
+      "problem_id": "r2517",
+      "error": "error: unknown identifier 'σ'\nerror: unknown identifier 'σ'"
+    },
+    {
+      "problem_id": "r7299",
+      "error": "error: unknown identifier 'Ici'"
+    },
+    {
+      "problem_id": "r3358",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ"
+    },
+    {
+      "problem_id": "r1355",
+      "error": "error: unknown identifier 'isLoose'"
+    },
+    {
+      "problem_id": "r3511",
+      "error": "error: unknown identifier 'mid'"
+    },
+    {
+      "problem_id": "r2152",
+      "error": "error: unknown identifier 'pa'"
+    },
+    {
+      "problem_id": "r5396",
+      "error": "error: unknown identifier 'imo6'"
+    },
+    {
+      "problem_id": "r3502",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ"
+    },
+    {
+      "problem_id": "r5881",
+      "error": "error: unknown identifier 'is_a_good'\nerror: unknown identifier 'is_a_good'"
+    },
+    {
+      "problem_id": "r7259",
+      "error": "error: unknown identifier 'ball'\nerror: unknown identifier 'ball'\nerror: unknown identifier 'ball'\nerror: unknown identifier 'ball'"
+    },
+    {
+      "problem_id": "r1810",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ"
+    },
+    {
+      "problem_id": "r4024",
+      "error": "error: unknown identifier 'volume'"
+    },
+    {
+      "problem_id": "r3377",
+      "error": "error: unknown identifier 'isSpicy'\nerror: unknown identifier 'isSpicy'"
+    },
+    {
+      "problem_id": "r6703",
+      "error": "error: unknown identifier 'P.eval'\nerror: unknown identifier 'P.eval'\nerror: unknown identifier 'P'"
+    },
+    {
+      "problem_id": "r1655",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r1310",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r2808",
+      "error": "error: unknown identifier 'sumOfDigits'\nerror: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r4798",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'P'\nerror: unknown identifier 'P'"
+    },
+    {
+      "problem_id": "r2512",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r1883",
+      "error": "error: unknown identifier 'isWeird'"
+    },
+    {
+      "problem_id": "r5744",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r3281",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 19 : ℚ\n  \n  Nat.sqrt 19 : ℕ\n  \n  √19 : ℝ"
+    },
+    {
+      "problem_id": "r4034",
+      "error": "error: unknown identifier 'eq'"
+    },
+    {
+      "problem_id": "r6216",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r7020",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r3688",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r2023",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6985",
+      "error": "error: unknown identifier 'Ioo'\nerror: type mismatch\n  x✝\nhas type\n  ℝ × ℝ × ℝ : Type\nbut is expected to have type\n  ℤ × ℤ × ℤ : Type"
+    },
+    {
+      "problem_id": "r2835",
+      "error": "error: unknown identifier 's'"
+    },
+    {
+      "problem_id": "r4655",
+      "error": "error: unknown identifier 'zesty'"
+    },
+    {
+      "problem_id": "r5296",
+      "error": "error: unknown identifier 'REF_BASE'"
+    },
+    {
+      "problem_id": "r6494",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ"
+    },
+    {
+      "problem_id": "r3040",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r5045",
+      "error": "error: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'\nerror: unknown identifier 'τ'"
+    },
+    {
+      "problem_id": "r1984",
+      "error": "error: unknown identifier 'isLoose'"
+    },
+    {
+      "problem_id": "r5542",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r6410",
+      "error": "error: unexpected token 'φ'; expected ')'"
+    },
+    {
+      "problem_id": "r5093",
+      "error": "error: unknown identifier 's'\nerror: unknown identifier 's'"
+    },
+    {
+      "problem_id": "r4297",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime n : Prop\n  \n  Nat.Prime n : Prop"
+    },
+    {
+      "problem_id": "r3914",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5071",
+      "error": "error: unknown identifier 'I'"
+    },
+    {
+      "problem_id": "r3480",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2200",
+      "error": "error: unknown identifier 'u'\nerror: unknown identifier 'u'"
+    },
+    {
+      "problem_id": "r1177",
+      "error": "error: unknown identifier 'isGood'\nerror: unknown identifier 'largestGood'\nerror: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r4870",
+      "error": "error: unknown identifier 'r'\nerror: unknown identifier 'r'"
+    },
+    {
+      "problem_id": "r4748",
+      "error": "error: unknown identifier 'is_practical'\nerror: unknown identifier 'is_practical'\nerror: unknown identifier 'is_practical'"
+    },
+    {
+      "problem_id": "r6868",
+      "error": "error: unknown identifier 'g'"
+    },
+    {
+      "problem_id": "r3634",
+      "error": "error: unknown identifier 'isNice'"
+    },
+    {
+      "problem_id": "r3420",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r3311",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1593",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r4289",
+      "error": "error: unknown identifier 'I'\nerror: failed to synthesize\n  Lattice ℂ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  Lattice ℂ\nuse `set_option diagnostics true` to get diagnostic information\nerror: unknown identifier 'I'"
+    },
+    {
+      "problem_id": "r6090",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6596",
+      "error": "error: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r5858",
+      "error": "error: unknown identifier 'is_flippant'"
+    },
+    {
+      "problem_id": "r3998",
+      "error": "error: unknown identifier 'E'"
+    },
+    {
+      "problem_id": "r1971",
+      "error": "error: unknown identifier 'Ico'\nerror: unknown identifier 'Ico'"
+    },
+    {
+      "problem_id": "r2952",
+      "error": "error: unknown identifier 'is_composite'"
+    },
+    {
+      "problem_id": "r5694",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (2 * ↑n + 1) : ℚ\n  \n  (2 * n + 1).sqrt : ℕ\n  \n  √(2 * ↑n + 1) : ℝ"
+    },
+    {
+      "problem_id": "r5925",
+      "error": "error: unknown identifier 'is_niffy'"
+    },
+    {
+      "problem_id": "r2354",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r1267",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r2649",
+      "error": "error: unknown identifier 'k_nice'\nerror: unknown identifier 'k_nice'"
+    },
+    {
+      "problem_id": "r7191",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime p : Prop\n  \n  Nat.Prime p : Prop"
+    },
+    {
+      "problem_id": "r2149",
+      "error": "error: unknown identifier 'is_radical'"
+    },
+    {
+      "problem_id": "r5888",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r4188",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2078",
+      "error": "error: unknown identifier 'Belgium'"
+    },
+    {
+      "problem_id": "r5259",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2613",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r1903",
+      "error": "error: unknown identifier 'is_palindrome'\nerror: unknown identifier 'is_palindrome'"
+    },
+    {
+      "problem_id": "r4226",
+      "error": "error: unknown identifier 'rnonz'\nerror: unknown identifier 'rnonz'"
+    },
+    {
+      "problem_id": "r5019",
+      "error": "error: unknown identifier 'g'"
+    },
+    {
+      "problem_id": "r2483",
+      "error": "error: unknown identifier 'is_dsum'"
+    },
+    {
+      "problem_id": "r6499",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (1 + x ^ 2) : ℚ\n  \n  (1 + x ^ 2).sqrt : ℕ\n  \n  √(1 + x ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ"
+    },
+    {
+      "problem_id": "r3758",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (1 - p 1 ^ 2) : ℚ\n  \n  (1 - p 1 ^ 2).sqrt : ℕ\n  \n  √(1 - p 1 ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r2541",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6457",
+      "error": "error: unknown identifier 'Ico'"
+    },
+    {
+      "problem_id": "r6669",
+      "error": "error: unknown identifier 'det'"
+    },
+    {
+      "problem_id": "r6937",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r7550",
+      "error": "error: unknown identifier 'b'\nerror: unknown identifier 'b'\nerror: unknown identifier 'b'\nerror: unknown identifier 'b'"
+    },
+    {
+      "problem_id": "r6790",
+      "error": "error: unknown identifier 'heightFunction'\nerror: unknown identifier 'heightFunction'"
+    },
+    {
+      "problem_id": "r1478",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime ((a + b) ^ 2 + 4) : Prop\n  \n  Nat.Prime ((a + b) ^ 2 + 4) : Prop"
+    },
+    {
+      "problem_id": "r3158",
+      "error": "error: unknown identifier 'IsBad'"
+    },
+    {
+      "problem_id": "r5532",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r4560",
+      "error": "error: unknown identifier 'g'\nerror: unknown identifier 'p_k'\nerror: unknown identifier 'p_1'\nerror: unknown identifier 'p_q'"
+    },
+    {
+      "problem_id": "r5723",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r3082",
+      "error": "error: unknown identifier 'W'"
+    },
+    {
+      "problem_id": "r4358",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r7085",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime p : Prop\n  \n  Nat.Prime p : Prop"
+    },
+    {
+      "problem_id": "r3524",
+      "error": "error: unknown identifier '_IsQualified'"
+    },
+    {
+      "problem_id": "r2340",
+      "error": "error: overloaded, errors \n  2:15 unknown identifier 'X'\n  \n  2:15 unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: overloaded, errors \n  3:15 unknown identifier 'X'\n  \n  3:15 unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'"
+    },
+    {
+      "problem_id": "r6909",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r7525",
+      "error": "error: unexpected syntax\n  letI φ : ℝ := (1 + √5) / 2\n  letI e : (Fin 3 → ℝ) ≃ EuclideanSpace ℝ (Fin 3) := (WithLp.equiv _ _).symm\n  letI s := √(1 + φ ^ 2)\n  ∃ g : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3),\n    g ∘ v =\n      s⁻¹ •\n        e ∘\n          ![![1, φ, 0], ![-1, φ, 0], ![1, -φ, 0], ![-1, -φ, 0], ![φ, 0, 1], ![φ, 0, -1], ![-φ, 0, 1], ![-φ, 0, -1],\n            ![0, 1, φ], ![0, -1, φ], ![0, 1, -φ], ![0, -1, -φ]]"
+    },
+    {
+      "problem_id": "r6580",
+      "error": "error: unknown identifier 'p'\nerror: unknown identifier 'p'"
+    },
+    {
+      "problem_id": "r2135",
+      "error": "error: unknown identifier 'propertyP'\nerror: unknown identifier 'propertyP'"
+    },
+    {
+      "problem_id": "r6277",
+      "error": "error: failed to synthesize\n  Lattice ℂ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r4811",
+      "error": "error: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r2943",
+      "error": "error: ambiguous, possible interpretations \n  Nat.log (x ^ 2 + y ^ 2 + 2) : ℕ → ℕ\n  \n  Real.log (x ^ 2 + y ^ 2 + 2) : ℝ"
+    },
+    {
+      "problem_id": "r5220",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (a ^ 3 + 5) : ℚ\n  \n  (a ^ 3 + 5).sqrt : ℕ\n  \n  √(a ^ 3 + 5) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (b ^ 3 + 5) : ℚ\n  \n  (b ^ 3 + 5).sqrt : ℕ\n  \n  √(b ^ 3 + 5) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (c ^ 3 + 5) : ℚ\n  \n  (c ^ 3 + 5).sqrt : ℕ\n  \n  √(c ^ 3 + 5) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ"
+    },
+    {
+      "problem_id": "r5705",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime n : Prop\n  \n  Nat.Prime n : Prop"
+    },
+    {
+      "problem_id": "r5253",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4779",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r2311",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6647",
+      "error": "error: unknown identifier 'A'\nerror: unknown identifier 'A_inv'\nerror: unknown identifier 'A_inv'\nerror: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r3774",
+      "error": "error: ambiguous, possible interpretations \n  Nat.log 2 : ℕ → ℕ\n  \n  Real.log 2 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r2381",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (2 * ↑p) : ℚ\n  \n  (2 * p).sqrt : ℕ\n  \n  √(2 * ↑p) : ℝ"
+    },
+    {
+      "problem_id": "r4868",
+      "error": "error: unknown identifier 'isSparkly'"
+    },
+    {
+      "problem_id": "r2665",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2466",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6271",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6475",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6741",
+      "error": "error: unknown identifier 'F'\nerror: application type mismatch\n  φ x\nargument\n  x\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: unknown identifier 'K'\nerror: application type mismatch\n  φ x\nargument\n  x\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: unknown identifier 'G'\nerror: application type mismatch\n  φ x\nargument\n  x\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type\nerror: unknown identifier 'H'\nerror: application type mismatch\n  φ x\nargument\n  x\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r3408",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5761",
+      "error": "error: unknown identifier 'run'"
+    },
+    {
+      "problem_id": "r1759",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r7303",
+      "error": "error: unknown identifier 'X'\nerror: unknown identifier 'det'\nerror: unknown identifier 'C'\nerror: unknown identifier 'X'\nerror: unknown identifier 'C'\nerror: unknown identifier 'X'\nerror: unknown identifier 'C'\nerror: unknown identifier 'X'"
+    },
+    {
+      "problem_id": "r5592",
+      "error": "error: unknown identifier 'isHappyPair'"
+    },
+    {
+      "problem_id": "r1279",
+      "error": "error: unknown identifier 'isGood'\nerror: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r3385",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r2396",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4168",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r6492",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (x ^ 2 - 1) : ℚ\n  \n  (x ^ 2 - 1).sqrt : ℕ\n  \n  √(x ^ 2 - 1) : ℝ"
+    },
+    {
+      "problem_id": "r2899",
+      "error": "error: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r2327",
+      "error": "error: unknown identifier 'constraint'"
+    },
+    {
+      "problem_id": "r3134",
+      "error": "error: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r2443",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5967",
+      "error": "error: unknown identifier 'refine'"
+    },
+    {
+      "problem_id": "r1384",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r5639",
+      "error": "error: unknown identifier 'is_interesting'"
+    },
+    {
+      "problem_id": "r6577",
+      "error": "error: unknown identifier 'congruence1'\nerror: unknown identifier 'congruence2'"
+    },
+    {
+      "problem_id": "r4325",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3475",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r4780",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r1523",
+      "error": "error: unknown identifier 'Solution'"
+    },
+    {
+      "problem_id": "r1757",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1311",
+      "error": "error: unknown identifier 'tau'"
+    },
+    {
+      "problem_id": "r1910",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r5836",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3829",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6856",
+      "error": "error: unknown identifier 'I'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: unknown identifier 'I'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5794",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6135",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r6015",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2021",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r2468",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime ((a + b) ^ 2 + 4) : Prop\n  \n  Nat.Prime ((a + b) ^ 2 + 4) : Prop"
+    },
+    {
+      "problem_id": "r6866",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r3577",
+      "error": "error: unknown identifier 'is_riep'"
+    },
+    {
+      "problem_id": "r6876",
+      "error": "error: unknown identifier 'poisson_pmf'\nerror: unknown identifier 'poisson_pmf'\nerror: unknown identifier 'lambda'"
+    },
+    {
+      "problem_id": "r3301",
+      "error": "error: unknown identifier 'lucas'"
+    },
+    {
+      "problem_id": "r1387",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ"
+    },
+    {
+      "problem_id": "r2384",
+      "error": "error: unknown identifier 'REF'"
+    },
+    {
+      "problem_id": "r4810",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r5166",
+      "error": "error: unknown identifier 'T'\nerror: unknown identifier 'T'\nerror: unknown identifier 'T'"
+    },
+    {
+      "problem_id": "r6156",
+      "error": "error: unknown identifier 'mid'"
+    },
+    {
+      "problem_id": "r3289",
+      "error": "error: unknown identifier 'Peacock'\nerror: unknown identifier 'Peacock'"
+    },
+    {
+      "problem_id": "r6120",
+      "error": "error: unknown identifier 'u'"
+    },
+    {
+      "problem_id": "r6610",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime p : Prop\n  \n  Nat.Prime p : Prop\nerror: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r6763",
+      "error": "error: unknown identifier 'a_n'"
+    },
+    {
+      "problem_id": "r4542",
+      "error": "error: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r6311",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r6585",
+      "error": "error: unknown identifier 'n'\nerror: unknown identifier 'n'"
+    },
+    {
+      "problem_id": "r5421",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2958",
+      "error": "error: unknown identifier 'sim'\nerror: unknown identifier 'sim'\nerror: unknown identifier 'sim'\nerror: unknown identifier 'sim'"
+    },
+    {
+      "problem_id": "r2872",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6513",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (1 - y ^ 2) : ℚ\n  \n  (1 - y ^ 2).sqrt : ℕ\n  \n  √(1 - y ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (1 - x ^ 2) : ℚ\n  \n  (1 - x ^ 2).sqrt : ℕ\n  \n  √(1 - x ^ 2) : ℝ"
+    },
+    {
+      "problem_id": "r1647",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6199",
+      "error": "error: unknown identifier 'S'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  T\nhas type\n  ?m.930 n"
+    },
+    {
+      "problem_id": "r5467",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r3482",
+      "error": "error: unknown identifier 'olymid'"
+    },
+    {
+      "problem_id": "r5913",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2897",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4204",
+      "error": "error: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r6788",
+      "error": "error: unknown identifier 'heightFunction'"
+    },
+    {
+      "problem_id": "r4618",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r2833",
+      "error": "error: unknown identifier 'odot'\nerror: unknown identifier 'odot'"
+    },
+    {
+      "problem_id": "r2331",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 30 : ℚ\n  \n  Nat.sqrt 30 : ℕ\n  \n  √30 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 30 : ℚ\n  \n  Nat.sqrt 30 : ℕ\n  \n  √30 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 30 : ℚ\n  \n  Nat.sqrt 30 : ℕ\n  \n  √30 : ℝ"
+    },
+    {
+      "problem_id": "r5578",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r6839",
+      "error": "error: unknown identifier 'f'\nerror: failed to synthesize\n  NormedAddCommGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  NormedSpace ℝ ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r3519",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r2566",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r6304",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r6775",
+      "error": "error: unknown identifier 'f_deriv'\nerror: unknown identifier 'x'\nerror: unknown identifier 'x'"
+    },
+    {
+      "problem_id": "r4116",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r2068",
+      "error": "error: unknown identifier 'is_admissible'"
+    },
+    {
+      "problem_id": "r4245",
+      "error": "error: ambiguous, possible interpretations \n  Nat.log ((x + 7) / (x - 7)) : ℕ → ℕ\n  \n  Real.log ((x + 7) / (x - 7)) : ℝ"
+    },
+    {
+      "problem_id": "r5262",
+      "error": "error: unknown identifier 'A'\nerror: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r4055",
+      "error": "error: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'"
+    },
+    {
+      "problem_id": "r2353",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2145",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r3066",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (↑x - 1) : ℚ\n  \n  √(↑x - 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (↑x + 15) : ℚ\n  \n  √(↑x + 15) : ℝ"
+    },
+    {
+      "problem_id": "r5697",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (x ^ 2 + 1) : ℚ\n  \n  (x ^ 2 + 1).sqrt : ℕ\n  \n  √(x ^ 2 + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (y ^ 2 + 1) : ℚ\n  \n  (y ^ 2 + 1).sqrt : ℕ\n  \n  √(y ^ 2 + 1) : ℝ"
+    },
+    {
+      "problem_id": "r4530",
+      "error": "error: unknown identifier 'Solution'"
+    },
+    {
+      "problem_id": "r6614",
+      "error": "error: unknown identifier 'p'\nerror: unknown identifier 'p'\nerror: unknown identifier 'p'"
+    },
+    {
+      "problem_id": "r2421",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (2 * ↑p) : ℚ\n  \n  (2 * p).sqrt : ℕ\n  \n  √(2 * ↑p) : ℝ"
+    },
+    {
+      "problem_id": "r1628",
+      "error": "error: unknown identifier 'Ioo'\nerror: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r1721",
+      "error": "error: unknown identifier 'is_palindrome'\nerror: unknown identifier 'is_palindrome'"
+    },
+    {
+      "problem_id": "r4101",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r1281",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4047",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r3522",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r1753",
+      "error": "error: unknown identifier 'sol'"
+    },
+    {
+      "problem_id": "r4853",
+      "error": "error: unknown identifier 'isGood'"
+    },
+    {
+      "problem_id": "r2999",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (a * c + b * d) : Prop\n  \n  Nat.Prime (a * c + b * d) : Prop"
+    },
+    {
+      "problem_id": "r3628",
+      "error": "error: unknown identifier 'p'\nerror: unknown identifier 'q1'\nerror: unknown identifier 'q2'"
+    },
+    {
+      "problem_id": "r7260",
+      "error": "error: ambiguous, possible interpretations \n  Q.dist P : ℕ\n  \n  Dist.dist Q P : ℝ\nerror: ambiguous, possible interpretations \n  Q.dist R : ℕ\n  \n  Dist.dist Q R : ℝ"
+    },
+    {
+      "problem_id": "r3023",
+      "error": "error: unknown identifier 'k_stable'\nerror: unknown identifier 'k_stable'"
+    },
+    {
+      "problem_id": "r3848",
+      "error": "error: unknown identifier 'num_divisors'"
+    },
+    {
+      "problem_id": "r4201",
+      "error": "error: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: unknown identifier 'I'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: unknown identifier 'I'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: unknown identifier 'I'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: unknown identifier 'I'"
+    },
+    {
+      "problem_id": "r4145",
+      "error": "error: unknown identifier 'IsGood'"
+    },
+    {
+      "problem_id": "r1431",
+      "error": "error: unknown identifier 'seq'"
+    },
+    {
+      "problem_id": "r5841",
+      "error": "error: unknown identifier 'olymid'\nerror: unknown identifier 'olymid'"
+    },
+    {
+      "problem_id": "r5995",
+      "error": "error: unknown identifier 'card'\nerror: unknown identifier 'card'"
+    },
+    {
+      "problem_id": "r6213",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2076",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3567",
+      "error": "error: unknown identifier 'minus'"
+    },
+    {
+      "problem_id": "r2374",
+      "error": "error: unknown identifier 'isWobbly'"
+    },
+    {
+      "problem_id": "r1666",
+      "error": "error: unknown identifier 'property_3960'"
+    },
+    {
+      "problem_id": "r5208",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3236",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4731",
+      "error": "error: unknown identifier 'M'\nerror: unknown identifier 'M'\nerror: unknown identifier 'M'"
+    },
+    {
+      "problem_id": "r6048",
+      "error": "error: unknown identifier 'isCarmichael'"
+    },
+    {
+      "problem_id": "r6208",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3316",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r1958",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r1438",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2110",
+      "error": "error: unknown identifier 'isOdd'"
+    },
+    {
+      "problem_id": "r3484",
+      "error": "error: unknown identifier 'inst'"
+    },
+    {
+      "problem_id": "r6670",
+      "error": "error: unknown identifier 'IsEigenvector'\nerror: unknown identifier 'IsEigenvector'"
+    },
+    {
+      "problem_id": "r3817",
+      "error": "error: overloaded, errors \n  1:22 unknown identifier 'f'\n  \n  1:22 unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6072",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1874",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r1704",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r7162",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r4568",
+      "error": "error: unknown identifier 'P'"
+    },
+    {
+      "problem_id": "r6218",
+      "error": "error: unknown identifier 'is_perfect'\nerror: unknown identifier 'is_perfect'"
+    },
+    {
+      "problem_id": "r1978",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2819",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6575",
+      "error": "error: unknown identifier 'polynomial'\nerror: unknown identifier 'is24kPlus1'"
+    },
+    {
+      "problem_id": "r3995",
+      "error": "error: unknown identifier 'base'\nerror: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r2680",
+      "error": "error: unknown identifier 'Ewan_sequence'"
+    },
+    {
+      "problem_id": "r6107",
+      "error": "error: unknown identifier 'sigma'"
+    },
+    {
+      "problem_id": "r6581",
+      "error": "error: unknown identifier 'n'\nerror: unknown identifier 'n'\nerror: unknown identifier 'n'\nerror: unknown identifier 'n.natAbs'\nerror: unknown identifier 'n.natAbs'"
+    },
+    {
+      "problem_id": "r7435",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'coeHom'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'coeHom'"
+    },
+    {
+      "problem_id": "r5962",
+      "error": "error: unknown identifier 'card'\nerror: unknown identifier 'card'"
+    },
+    {
+      "problem_id": "r1257",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6872",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4044",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ"
+    },
+    {
+      "problem_id": "r6341",
+      "error": "error: unknown identifier 'Ioo'\nerror: unknown identifier 'image'\nerror: unknown identifier 'image'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 34 : ℚ\n  \n  Nat.sqrt 34 : ℕ\n  \n  √34 : ℝ"
+    },
+    {
+      "problem_id": "r5300",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r6583",
+      "error": "error: unknown identifier 'p'\nerror: unknown identifier 'p'\nerror: unknown identifier 'p'\nerror: unknown identifier 'p'"
+    },
+    {
+      "problem_id": "r5481",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r1375",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (x ^ 4 + 4) : ℚ\n  \n  (x ^ 4 + 4).sqrt : ℕ\n  \n  √(x ^ 4 + 4) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r2048",
+      "error": "error: unknown identifier 'REF_BASE'"
+    },
+    {
+      "problem_id": "r1161",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6299",
+      "error": "error: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r1661",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r6075",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r2361",
+      "error": "error: unknown identifier 'imo5'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r4899",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2989",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5883",
+      "error": "error: unknown identifier 'isQualifyingDivisors'"
+    },
+    {
+      "problem_id": "r6588",
+      "error": "error: unknown identifier 'a'\nerror: unknown identifier 'b'\nerror: unknown identifier 'c'\nerror: unknown identifier 'a'\nerror: unknown identifier 'b'\nerror: unknown identifier 'b'\nerror: unknown identifier 'c'\nerror: unknown identifier 'c'\nerror: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r2005",
+      "error": "error: unknown identifier 'is_powerful'"
+    },
+    {
+      "problem_id": "r7425",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime q.num.natAbs : Prop\n  \n  Nat.Prime q.num.natAbs : Prop"
+    },
+    {
+      "problem_id": "r5459",
+      "error": "error: unknown identifier 'isIdeal'"
+    },
+    {
+      "problem_id": "r5961",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2478",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r5085",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r4826",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r3674",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4715",
+      "error": "error: unknown identifier 'is_superabundant'"
+    },
+    {
+      "problem_id": "r3123",
+      "error": "error: unknown identifier 'phi_factorial'"
+    },
+    {
+      "problem_id": "r4768",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r3737",
+      "error": "error: unknown identifier 'is_solution'"
+    },
+    {
+      "problem_id": "r3756",
+      "error": "error: unknown identifier 'C'\nerror: unknown identifier 'C'"
+    },
+    {
+      "problem_id": "r2820",
+      "error": "error: unknown identifier 'S'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p\nhas type\n  ?m.6\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p\nhas type\n  ?m.6"
+    },
+    {
+      "problem_id": "r2246",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r1865",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r6259",
+      "error": "error: unknown identifier 'isLucky'"
+    },
+    {
+      "problem_id": "r5470",
+      "error": "error: unknown identifier 'olymid'"
+    },
+    {
+      "problem_id": "r6556",
+      "error": "error: unknown identifier 'Ioo'"
+    },
+    {
+      "problem_id": "r5506",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime n : Prop\n  \n  Nat.Prime n : Prop"
+    },
+    {
+      "problem_id": "r6308",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5748",
+      "error": "error: unknown identifier 'isFan'"
+    },
+    {
+      "problem_id": "r6370",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r5820",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3841",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1744",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (m * 2 ^ n + 1) : Prop\n  \n  Nat.Prime (m * 2 ^ n + 1) : Prop"
+    },
+    {
+      "problem_id": "r4506",
+      "error": "error: unknown identifier 'Icc'\nerror: ambiguous, possible interpretations \n  Rat.sqrt (1 - x ^ 2) : ℚ\n  \n  (1 - x ^ 2).sqrt : ℕ\n  \n  √(1 - x ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r6251",
+      "error": "error: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'\nerror: unknown identifier 'is_prime'"
+    },
+    {
+      "problem_id": "r7418",
+      "error": "error: unknown identifier 'volume'\nerror: unknown identifier 'μH'\nerror: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is perfomed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\nm : ℕ\narea2 : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) → ℝ\narea3 : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) → ℝ\nareadef2 areadef3 : (Fin m → Fin m → Fin m → ℝ) → Prop\nmge3 : m ≥ 3\nharea2 : ∀ (a b c : EuclideanSpace ℝ (Fin 2)), area2 a b c = sorryAx ℝ true\na b c : EuclideanSpace ℝ (Fin 3)\n⊢ ?m.3451 (sorryAx ?m.3447 true) 2"
+    },
+    {
+      "problem_id": "r1122",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2008 : ℚ\n  \n  Nat.sqrt 2008 : ℕ\n  \n  √2008 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2009 : ℚ\n  \n  Nat.sqrt 2009 : ℕ\n  \n  √2009 : ℝ\nerror: failed to synthesize\n  LinearOrderedRing ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  FloorRing ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  LinearOrderedRing ℕ\nuse `set_option diagnostics true` to get diagnostic information\nerror: failed to synthesize\n  FloorRing ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r3525",
+      "error": "error: unknown identifier 'swe_2_5'"
+    },
+    {
+      "problem_id": "r6757",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Nat.log 2 : ℕ → ℕ\n  \n  Real.log 2 : ℝ"
+    },
+    {
+      "problem_id": "r4962",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r1217",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r3252",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (↑n ^ 3 / 3) : ℚ\n  \n  (n ^ 3 / 3).sqrt : ℕ\n  \n  √(↑n ^ 3 / 3) : ℝ"
+    },
+    {
+      "problem_id": "r5717",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r2918",
+      "error": "error: unexpected token 'φ'; expected '_' or identifier"
+    },
+    {
+      "problem_id": "r3513",
+      "error": "error: unknown identifier 'imo_3'"
+    },
+    {
+      "problem_id": "r6150",
+      "error": "error: unknown identifier 'f'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 11 : ℚ\n  \n  Nat.sqrt 11 : ℕ\n  \n  √11 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r4737",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3843",
+      "error": "error: unknown identifier 'OMNI'"
+    },
+    {
+      "problem_id": "r1215",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime (∑ i : Fin m, a i * (↑i + 1) ^ n) : Prop\n  \n  Nat.Prime (∑ i : Fin m, a i * (↑i + 1) ^ n) : Prop"
+    },
+    {
+      "problem_id": "r5528",
+      "error": "error: unknown identifier 'base_10028'"
+    },
+    {
+      "problem_id": "r3140",
+      "error": "error: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r3171",
+      "error": "error: unknown identifier 'is_shh'"
+    },
+    {
+      "problem_id": "r6604",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5688",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5890",
+      "error": "error: unknown identifier 'sumOfPrimesDivisors'"
+    },
+    {
+      "problem_id": "r5197",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (x ^ 5 + x + 1) : ℚ\n  \n  (x ^ 5 + x + 1).sqrt : ℕ\n  \n  √(x ^ 5 + x + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (y ^ 5 + y + 1) : ℚ\n  \n  (y ^ 5 + y + 1).sqrt : ℕ\n  \n  √(y ^ 5 + y + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (z ^ 5 + z + 1) : ℚ\n  \n  (z ^ 5 + z + 1).sqrt : ℕ\n  \n  √(z ^ 5 + z + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (x ^ 5 + x + 1) : ℚ\n  \n  (x ^ 5 + x + 1).sqrt : ℕ\n  \n  √(x ^ 5 + x + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (y ^ 5 + y + 1) : ℚ\n  \n  (y ^ 5 + y + 1).sqrt : ℕ\n  \n  √(y ^ 5 + y + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (z ^ 5 + z + 1) : ℚ\n  \n  (z ^ 5 + z + 1).sqrt : ℕ\n  \n  √(z ^ 5 + z + 1) : ℝ"
+    },
+    {
+      "problem_id": "r6877",
+      "error": "error: unknown identifier 'poissonPMFReal'\nerror: unknown identifier 'poissonPMFReal'\nerror: unknown identifier 'lambda'"
+    },
+    {
+      "problem_id": "r4910",
+      "error": "error: unknown identifier 'omni'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p\nhas type\n  ?m.325\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  p\nhas type\n  ?m.325"
+    },
+    {
+      "problem_id": "r6579",
+      "error": "error: unknown identifier 'congruence1'\nerror: unknown identifier 'congruence2'\nerror: unknown identifier 'congruence3'\nerror: unknown identifier 'congruence1'\nerror: unknown identifier 'congruence2'\nerror: unknown identifier 'congruence3'\nerror: unknown identifier 'congruence1'\nerror: unknown identifier 'congruence2'\nerror: unknown identifier 'congruence3'"
+    },
+    {
+      "problem_id": "r4393",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r4105",
+      "error": "error: unknown identifier 'is_norwegian'"
+    },
+    {
+      "problem_id": "r3449",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4398",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 6 : ℚ\n  \n  Nat.sqrt 6 : ℕ\n  \n  √6 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ"
+    },
+    {
+      "problem_id": "r3440",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2392",
+      "error": "error: unknown identifier 'τ'"
+    },
+    {
+      "problem_id": "r1424",
+      "error": "error: unknown identifier 'Tendsto'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r6855",
+      "error": "error: unknown identifier 'f.roots.filter'"
+    },
+    {
+      "problem_id": "r5265",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r2942",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r6582",
+      "error": "error: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r5745",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: failed to synthesize\n  AddGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r3215",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ"
+    },
+    {
+      "problem_id": "r6717",
+      "error": "error: unknown identifier 'P'"
+    },
+    {
+      "problem_id": "r6055",
+      "error": "error: unexpected token 'φ'; expected '_' or identifier"
+    },
+    {
+      "problem_id": "r3070",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ"
+    },
+    {
+      "problem_id": "r4525",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r1187",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: failed to synthesize\n  HPow ℕ ℝ ?m.1515\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r2243",
+      "error": "error: unknown identifier 'is_k_good'"
+    },
+    {
+      "problem_id": "r2498",
+      "error": "error: unknown identifier 'overweight'\nerror: unknown identifier 'obese'"
+    },
+    {
+      "problem_id": "r4521",
+      "error": "error: unknown identifier 'isMild'\nerror: unknown identifier 'isMild'"
+    },
+    {
+      "problem_id": "r6728",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6452",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r4483",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 15 : ℚ\n  \n  Nat.sqrt 15 : ℕ\n  \n  √15 : ℝ"
+    },
+    {
+      "problem_id": "r5979",
+      "error": "error: unknown identifier 'p'"
+    },
+    {
+      "problem_id": "r5053",
+      "error": "error: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r6690",
+      "error": "error: unknown identifier 'matrixM'\nerror: unknown identifier 'matrixM'\nerror: unknown identifier 'matrixM'\nerror: unknown identifier 'matrixM'\nerror: unknown identifier 'matrixM'\nerror: unknown identifier 'matrixM'"
+    },
+    {
+      "problem_id": "r3394",
+      "error": "error: unknown identifier 'S.ncard'"
+    },
+    {
+      "problem_id": "r4569",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r4140",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 7 : ℚ\n  \n  Nat.sqrt 7 : ℕ\n  \n  √7 : ℝ"
+    },
+    {
+      "problem_id": "r1171",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 'range'\nerror: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r5033",
+      "error": "error: unknown identifier 'is_k_pretty'"
+    },
+    {
+      "problem_id": "r3418",
+      "error": "error: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'X'\nerror: unknown identifier 'C'"
+    },
+    {
+      "problem_id": "r2931",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4386",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r1278",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r5864",
+      "error": "error: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r6193",
+      "error": "error: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r2267",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (↑n + 1) : ℚ\n  \n  (n + 1).sqrt : ℕ\n  \n  √(↑n + 1) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ↑n : ℚ\n  \n  n.sqrt : ℕ\n  \n  √↑n : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (↑n + 1) : ℚ\n  \n  (n + 1).sqrt : ℕ\n  \n  √(↑n + 1) : ℝ"
+    },
+    {
+      "problem_id": "r1581",
+      "error": "error: unknown identifier 'solutionSet'"
+    },
+    {
+      "problem_id": "r6013",
+      "error": "error: unknown identifier 'condition'"
+    },
+    {
+      "problem_id": "r1577",
+      "error": "error: unknown identifier 'isLusophon'"
+    },
+    {
+      "problem_id": "r2225",
+      "error": "error: unknown identifier 'is_balanced'\nerror: unknown identifier 'is_balanced'\nerror: unknown identifier 'is_center_free'"
+    },
+    {
+      "problem_id": "r6540",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6081",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt (1 + a n ^ 2 + b n ^ 2) : ℚ\n  \n  (1 + a n ^ 2 + b n ^ 2).sqrt : ℕ\n  \n  √(1 + a n ^ 2 + b n ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt (1 + a n ^ 2 + b n ^ 2) : ℚ\n  \n  (1 + a n ^ 2 + b n ^ 2).sqrt : ℕ\n  \n  √(1 + a n ^ 2 + b n ^ 2) : ℝ"
+    },
+    {
+      "problem_id": "r6605",
+      "error": "error: unknown identifier 'n'\nerror: unknown identifier 'n'"
+    },
+    {
+      "problem_id": "r6833",
+      "error": "error: unknown identifier 'general_term'\nerror: unknown identifier 'comparison_series'"
+    },
+    {
+      "problem_id": "r6123",
+      "error": "error: unknown identifier 'sumOfDigits'\nerror: unknown identifier 'sumOfDigits''"
+    },
+    {
+      "problem_id": "r4457",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4766",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r1614",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 's'\nerror: unknown identifier 's'"
+    },
+    {
+      "problem_id": "r5798",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5777",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2368",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r6139",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r5057",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 65 : ℚ\n  \n  Nat.sqrt 65 : ℕ\n  \n  √65 : ℝ"
+    },
+    {
+      "problem_id": "r5140",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3703",
+      "error": "error: unknown identifier 'A'"
+    },
+    {
+      "problem_id": "r3382",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r4924",
+      "error": "error: unknown identifier 'is_solution'"
+    },
+    {
+      "problem_id": "r5201",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6623",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt 5 : ℚ\n  \n  Nat.sqrt 5 : ℕ\n  \n  √5 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 13 : ℚ\n  \n  Nat.sqrt 13 : ℕ\n  \n  √13 : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 65 : ℚ\n  \n  Nat.sqrt 65 : ℕ\n  \n  √65 : ℝ"
+    },
+    {
+      "problem_id": "r3698",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4028",
+      "error": "error: unknown identifier 'sol.length'"
+    },
+    {
+      "problem_id": "r1875",
+      "error": "error: unknown identifier 'rabbits'\nerror: unknown identifier 'squirrels'"
+    },
+    {
+      "problem_id": "r4597",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6020",
+      "error": "error: unknown identifier 'is_balanced'\nerror: unknown identifier 'is_balanced'"
+    },
+    {
+      "problem_id": "r2818",
+      "error": "error: unknown identifier 'isMagical'"
+    },
+    {
+      "problem_id": "r4490",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r2303",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ↑a : ℚ\n  \n  a.sqrt : ℕ\n  \n  √↑a : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt ↑a : ℚ\n  \n  a.sqrt : ℕ\n  \n  √↑a : ℝ"
+    },
+    {
+      "problem_id": "r6325",
+      "error": "error: unknown identifier 'Icc'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6126",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5712",
+      "error": "error: unknown identifier 'noZeroDigits'"
+    },
+    {
+      "problem_id": "r5597",
+      "error": "error: unknown identifier 'is_beau'\nerror: unknown identifier 'is_fort'"
+    },
+    {
+      "problem_id": "r6646",
+      "error": "error: unknown identifier 'n'\nerror: unknown identifier 'n'\nerror: unknown identifier 'R'\nerror: unknown identifier 'n'\nerror: unknown identifier 'n'\nerror: unknown identifier 'R'\nerror: unknown identifier 'n'\nerror: unknown identifier 'det'\nerror: unknown identifier 'det'\nerror: unknown identifier 'det'"
+    },
+    {
+      "problem_id": "r3918",
+      "error": "error: unknown identifier 'Ioo'\nerror: unknown identifier 'Ioo'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r4046",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r3997",
+      "error": "error: unknown identifier 'bDiscerning'\nerror: unknown identifier 'bDiscerning'"
+    },
+    {
+      "problem_id": "r3514",
+      "error": "error: unknown identifier 'is_occupied'"
+    },
+    {
+      "problem_id": "r4946",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime s : Prop\n  \n  Nat.Prime s : Prop"
+    },
+    {
+      "problem_id": "r2444",
+      "error": "error: unknown identifier 'X'\nerror: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is perfomed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\nf : ℝ → ℝ\nhf : ∀ x > 0, f x > 0\n⊢ ?m.220 ℝ (sorryAx ?m.217 true)"
+    },
+    {
+      "problem_id": "r1475",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r4328",
+      "error": "error: unknown identifier 'IsComposite'"
+    },
+    {
+      "problem_id": "r3631",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r5809",
+      "error": "error: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r3102",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r2823",
+      "error": "error: failed to synthesize\n  Lattice ℂ\nuse `set_option diagnostics true` to get diagnostic information"
+    },
+    {
+      "problem_id": "r5170",
+      "error": "error: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r5002",
+      "error": "error: unknown identifier 'is_palindrome'"
+    },
+    {
+      "problem_id": "r4886",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4558",
+      "error": "error: ambiguous, possible interpretations \n  Rat.sqrt ((x ^ 4 / 8 - 5 / 2) ^ 2 + x ^ 2) : ℚ\n  \n  ((x ^ 4 / 8 - 5 / 2) ^ 2 + x ^ 2).sqrt : ℕ\n  \n  √((x ^ 4 / 8 - 5 / 2) ^ 2 + x ^ 2) : ℝ\nerror: ambiguous, possible interpretations \n  Rat.sqrt 17 : ℚ\n  \n  Nat.sqrt 17 : ℕ\n  \n  √17 : ℝ"
+    },
+    {
+      "problem_id": "r7255",
+      "error": "error: unknown identifier 'tetration'\nerror: unknown identifier 'tetration'"
+    },
+    {
+      "problem_id": "r6748",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6200",
+      "error": "error: unknown identifier 'property'"
+    },
+    {
+      "problem_id": "r1961",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3568",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r5343",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r4776",
+      "error": "error: unknown identifier 'property_a'\nerror: unknown identifier 'property_b'"
+    },
+    {
+      "problem_id": "r6476",
+      "error": "error: unknown identifier 'Icc'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 3 : ℚ\n  \n  Nat.sqrt 3 : ℕ\n  \n  √3 : ℝ"
+    },
+    {
+      "problem_id": "r5782",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6791",
+      "error": "error: unknown identifier 'heightFunction'\nerror: unknown identifier 'heightFunction'"
+    },
+    {
+      "problem_id": "r7415",
+      "error": "error: unknown identifier 'InjOn'"
+    },
+    {
+      "problem_id": "r2129",
+      "error": "error: unknown identifier 'other_566884'"
+    },
+    {
+      "problem_id": "r6474",
+      "error": "error: unknown identifier 'range'\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r6136",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3094",
+      "error": "error: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'\nerror: unknown identifier 'd'"
+    },
+    {
+      "problem_id": "r3839",
+      "error": "error: unknown identifier 'isCloseDivisor'"
+    },
+    {
+      "problem_id": "r4283",
+      "error": "error: unknown identifier 'aime_all'"
+    },
+    {
+      "problem_id": "r4967",
+      "error": "warning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'"
+    },
+    {
+      "problem_id": "r3001",
+      "error": "error: unknown identifier 'base_11513'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r5956",
+      "error": "error: unknown identifier 'sol.card'"
+    },
+    {
+      "problem_id": "r6737",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6047",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6874",
+      "error": "error: unknown identifier 'sequence_converges'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r1885",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'S'"
+    },
+    {
+      "problem_id": "r2359",
+      "error": "error: unknown identifier 'is_superbe'"
+    },
+    {
+      "problem_id": "r4751",
+      "error": "error: unknown identifier 'range'\nerror: unknown identifier 'range'"
+    },
+    {
+      "problem_id": "r6777",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6599",
+      "error": "error: unknown identifier 'B'\nerror: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r4760",
+      "error": "error: unknown identifier 'S'\nerror: unknown identifier 'is_joli'"
+    },
+    {
+      "problem_id": "r1859",
+      "error": "error: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r6789",
+      "error": "error: unknown identifier 'heightFunction'"
+    },
+    {
+      "problem_id": "r2186",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r2028",
+      "error": "error: unknown identifier 'base_2298'"
+    },
+    {
+      "problem_id": "r3539",
+      "error": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r3610",
+      "error": "error: unknown identifier 'sumOfDigits'"
+    },
+    {
+      "problem_id": "r4719",
+      "error": "error: unknown identifier 'frg3'"
+    },
+    {
+      "problem_id": "r4615",
+      "error": "error: unknown identifier 'sumOfOnes'\nerror: unknown identifier 'sumOfOnes'\nerror: unknown identifier 'sumOfOnes'"
+    },
+    {
+      "problem_id": "r1713",
+      "error": "error: unknown identifier 'SolutionSet'"
+    },
+    {
+      "problem_id": "r2798",
+      "error": "error: unknown identifier 'a'"
+    },
+    {
+      "problem_id": "r7378",
+      "error": "error: unknown identifier 'Ioi'\nerror: unknown identifier 'Tendsto'"
+    },
+    {
+      "problem_id": "r5270",
+      "error": "error: unknown identifier 'mid_prime'"
+    },
+    {
+      "problem_id": "r7240",
+      "error": "error: ambiguous, possible interpretations \n  _root_.Prime p : Prop\n  \n  Nat.Prime p : Prop"
+    },
+    {
+      "problem_id": "r3909",
+      "error": "error: unknown identifier 'Icc'\nerror: ambiguous, possible interpretations \n  Rat.sqrt 2 : ℚ\n  \n  Nat.sqrt 2 : ℕ\n  \n  √2 : ℝ"
+    },
+    {
+      "problem_id": "r7379",
+      "error": "error: unknown identifier 'Icc'"
+    },
+    {
+      "problem_id": "r6486",
+      "error": "error: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ\nerror: ambiguous, possible interpretations \n  π : ℕ → ℕ\n  \n  π : ℝ"
+    },
+    {
+      "problem_id": "r2644",
+      "error": "error: unknown identifier 'is_seven_ten_double'"
+    },
+    {
+      "problem_id": "r4387",
+      "error": "error: unknown identifier 'double_value'\nerror: unknown identifier 'double_value'"
+    },
+    {
+      "problem_id": "r1943",
+      "error": "error: unknown identifier 'f'\nerror: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r6201",
+      "error": "error: unknown identifier 'A'\nerror: unknown identifier 'B'"
+    },
+    {
+      "problem_id": "r1550",
+      "error": "error: unknown identifier 'solution_set'"
+    },
+    {
+      "problem_id": "r3506",
+      "error": "error: unknown identifier 'f'"
+    },
+    {
+      "problem_id": "r2446",
+      "error": "error: unknown identifier 'ref'"
+    },
+    {
+      "problem_id": "r3667",
+      "error": "error: unknown identifier 'S'\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  T\nhas type\n  ?m.609 n\nerror: invalid field notation, type is not of the form (C ...) where C is a constant\n  U\nhas type\n  ?m.609 n"
+    },
+    {
+      "problem_id": "r2373",
+      "error": "error: unknown identifier 'im'"
+    }
+  ],
+  "action_outcomes": {
+    "format_error": 11656,
+    "changed": 21268,
+    "rejected": 44228,
+    "accepted": 210,
+    "forbidden_construct": 4,
+    "timeout": 37,
+    "cycle": 67,
+    "no_progress": 159,
+    "crash": 6
+  },
+  "seconds": 19185.614586792886,
+  "verifier": "live Lean proof states and fresh whole-proof replay with an axiom audit"
+}

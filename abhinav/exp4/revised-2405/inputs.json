@@ -1,0 +1,11 @@
+{
+  "reference": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp4/curriculum-2397",
+  "original_inputs_sha256": "9ea4f152ad5ae5ae614e9086471f6229f191fbbe13895d7c592574880f67956b",
+  "teacher_code_sha256": "5b6c5551e9d44e8da333b693b6f1c1c9cd964b0604caebdf0135b33d17043e0c",
+  "code_sha256": "1a4802693e3ece68482033a9b382cc92db5be3b673982c35f5c8fc0355e3ebf3",
+  "excluded": [
+    "c27852",
+    "c8998"
+  ],
+  "student_weights_sha256": "5193185bf048a208a5a0ac9df0ac9809ba8eb9bde5080cd4418004077b05d887"
+}

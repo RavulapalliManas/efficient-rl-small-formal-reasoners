@@ -1,0 +1,16 @@
+{
+  "round": 7,
+  "states": 31,
+  "phase": "theorem_start",
+  "informative_groups": 10,
+  "loss": -3.021812685909026,
+  "gradient_norm": 4.410816192626953,
+  "outcomes": {
+    "completed": 15,
+    "changed": 264,
+    "rejected": 512,
+    "format_error": 118,
+    "accepted": 15,
+    "unchanged_or_repeated": 4
+  }
+}

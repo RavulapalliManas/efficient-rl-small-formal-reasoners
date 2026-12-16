@@ -1,0 +1,46 @@
+[
+  {
+    "round": 5,
+    "phase": "theorem_start",
+    "arm": "terminal",
+    "states": 31,
+    "attempts": 124,
+    "completed": 14,
+    "teacher_positive": 0,
+    "outcomes": {
+      "changed": 228,
+      "accepted": 14,
+      "rejected": 580,
+      "format_error": 98,
+      "unchanged_or_repeated": 3
+    },
+    "censored": {
+      "c27852": "terminal: TimeoutError"
+    },
+    "informative_groups": 9,
+    "loss": -6.757200712723716,
+    "gradient_norm": 3.4975712299346924
+  },
+  {
+    "round": 5,
+    "phase": "theorem_start",
+    "arm": "teacher",
+    "states": 31,
+    "attempts": 124,
+    "completed": 13,
+    "teacher_positive": 39,
+    "outcomes": {
+      "changed": 239,
+      "accepted": 13,
+      "rejected": 576,
+      "format_error": 91,
+      "unchanged_or_repeated": 3
+    },
+    "censored": {
+      "c27852": "terminal: TimeoutError"
+    },
+    "informative_groups": 20,
+    "loss": -6.739727483702154,
+    "gradient_norm": 3.5994374752044678
+  }
+]

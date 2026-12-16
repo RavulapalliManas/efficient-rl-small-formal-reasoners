@@ -1,0 +1,21 @@
+{
+  "round": 2,
+  "phase": "late_prefix",
+  "states": 32,
+  "attempts": 128,
+  "completed": 14,
+  "terminal_signal_states": 8,
+  "bonused_states": 22,
+  "outcomes": {
+    "rejected": 270,
+    "format_error": 39,
+    "changed": 179,
+    "accepted": 14
+  },
+  "bonused_attempts": 57,
+  "copied_fact_blocked": 2,
+  "teacher_queries": 103,
+  "weighted_moves": 158,
+  "loss": -0.7710873502110189,
+  "gradient_norm": 2.040043354034424
+}

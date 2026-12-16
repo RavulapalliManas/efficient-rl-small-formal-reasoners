@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "repo": "8ee3c1c89fa244a8c3e460925aee2b1a22d6018a",
+    "mathlib": "29dcec074de168ac2bf835a77ef68bbe069194c5",
+    "extractor_sha256": "9fed340a54e9e3327ac54cfa81dd02b67c6f94c774fbdf2b8aa0288b69fa49be",
+    "source_sha256": "f8f00f7cafd9306d5b747e8c83f04120dde956e216dcd8e1e54affc248273c65",
+    "excluded_sha256": "8611da1c0c0ca08f920d08d897a9ce310555e257a655f6946959e192d9dc3285",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "lean_sha256": "c2059c8da4034467e5f391cfd07b81c4a7b32a7e04ff7e50c7c385993cd77010",
+    "repl_sha256": "7757939118975b7e6da84e6dc6b3a0595729c8240d7ef80caa72c2a7ed83a705",
+    "eligible_count": 35828,
+    "limit": null
+  },
+  "results": {
+    "verified": 34035,
+    "rejected": 1793
+  },
+  "by_source": {
+    "stp": {
+      "verified": 14725,
+      "rejected": 1324
+    },
+    "goedel_v2_sft": {
+      "verified": 18491,
+      "rejected": 375
+    },
+    "lw_goedel": {
+      "verified": 732,
+      "rejected": 93
+    },
+    "goedel_pset_v1": {
+      "verified": 81,
+      "rejected": 1
+    },
+    "lw_lean_workbook_proof0": {
+      "verified": 6
+    }
+  },
+  "proof_checks": "live tactic replay and final proof checked in a separate process",
+  "example_counts": {
+    "rows_excluded_for_length": 17649,
+    "train_proofs": 33673,
+    "train_rows": 119265,
+    "train_tokens": 68671610,
+    "monitor_proofs": 339,
+    "monitor_rows": 1166,
+    "monitor_tokens": 669143,
+    "verified_proofs_without_fit_sized_rows": 23
+  },
+  "reference_failures": {
+    "repeated_state": 588,
+    "action_rejected": 1052,
+    "unsupported_action_blocks": 52,
+    "proof_has_trailing_actions": 270,
+    "independent_check": 18,
+    "statement_mismatch": 18,
+    "goals_still_open": 4,
+    "lean_timeout_or_closed": 4,
+    "action_round_trip_failed": 1
+  },
+  "training_files": {
+    "sft_train.jsonl": "b8ac8463f60322d860e27055ef416f25a8d96d549caf47f3e352607cda314cca",
+    "sft_val.jsonl": "90e8dcd1579d33f8db1f01981ba79166fb703e0c67770ada612e1dcd2fe7f489"
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="365" viewBox="0 0 980 365" role="img">
+<title>Exp 4 Terminal-reward GRPO and whole-proof DEV scores</title>
+<rect width="980" height="365" fill="#f8fafc"/>
+<text x="32" y="34" font-family="sans-serif" font-size="23" fill="#25364b" text-anchor="start">Exp 4 · Terminal-reward GRPO</text>
+<text x="32" y="73" font-family="sans-serif" font-size="16" fill="#25364b" text-anchor="start">DEV · Theorems solved out of 96</text>
+<text x="522" y="73" font-family="sans-serif" font-size="16" fill="#25364b" text-anchor="start">TRAIN · Completed attempts by round</text>
+<text x="32" y="106" font-family="sans-serif" font-size="14" fill="#25364b" text-anchor="start">Original SFT</text>
+<rect x="32" y="115" width="72.0" height="15" fill="#61758e"/>
+<text x="112.0" y="128" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">20  (@1)</text>
+<rect x="32" y="138" width="111.60000000000001" height="15" fill="#61758e"/>
+<text x="151.60000000000002" y="151" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">31  (@4)</text>
+<text x="32" y="175" font-family="sans-serif" font-size="14" fill="#25364b" text-anchor="start">REINFORCE (leave-one-out)</text>
+<rect x="32" y="184" width="64.8" height="15" fill="#315b9b"/>
+<text x="104.8" y="197" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">18  (@1)</text>
+<rect x="32" y="207" width="100.8" height="15" fill="#315b9b"/>
+<text x="140.8" y="220" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">28  (@4)</text>
+<text x="32" y="244" font-family="sans-serif" font-size="14" fill="#25364b" text-anchor="start">GRPO</text>
+<rect x="32" y="253" width="54.0" height="15" fill="#128173"/>
+<text x="94.0" y="266" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">15  (@1)</text>
+<rect x="32" y="276" width="93.60000000000001" height="15" fill="#128173"/>
+<text x="133.60000000000002" y="289" font-family="sans-serif" font-size="13" fill="#25364b" text-anchor="start">26  (@4)</text>
+<rect x="556" y="290.0" width="376" height="1" fill="#e0e7ee"/>
+<text x="550" y="294.0" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="end">0</text>
+<rect x="556" y="243.25" width="376" height="1" fill="#e0e7ee"/>
+<text x="550" y="247.25" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="end">7</text>
+<rect x="556" y="196.5" width="376" height="1" fill="#e0e7ee"/>
+<text x="550" y="200.5" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="end">14</text>
+<rect x="556" y="149.75" width="376" height="1" fill="#e0e7ee"/>
+<text x="550" y="153.75" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="end">22</text>
+<rect x="556" y="103.0" width="376" height="1" fill="#e0e7ee"/>
+<text x="550" y="107.0" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="end">29</text>
+<polyline points="558,103.0 611,199.72413793103448 664,225.51724137931035 717,219.0689655172414 770,199.72413793103448 823,199.72413793103448 876,251.31034482758622 929,257.7586206896552" fill="none" stroke="#315b9b" stroke-width="3"/>
+<circle cx="558" cy="103.0" r="4" fill="#315b9b"/>
+<circle cx="611" cy="199.72413793103448" r="4" fill="#315b9b"/>
+<circle cx="664" cy="225.51724137931035" r="4" fill="#315b9b"/>
+<circle cx="717" cy="219.0689655172414" r="4" fill="#315b9b"/>
+<circle cx="770" cy="199.72413793103448" r="4" fill="#315b9b"/>
+<circle cx="823" cy="199.72413793103448" r="4" fill="#315b9b"/>
+<circle cx="876" cy="251.31034482758622" r="4" fill="#315b9b"/>
+<circle cx="929" cy="257.7586206896552" r="4" fill="#315b9b"/>
+<text x="560" y="338" font-family="sans-serif" font-size="13" fill="#315b9b" text-anchor="start">REINFORCE (leave-one-out)</text>
+<polyline points="558,103.0 611,199.72413793103448 664,231.9655172413793 717,219.0689655172414 770,206.17241379310343 823,186.82758620689657 876,238.41379310344828 929,251.31034482758622" fill="none" stroke="#128173" stroke-width="3"/>
+<circle cx="558" cy="103.0" r="4" fill="#128173"/>
+<circle cx="611" cy="199.72413793103448" r="4" fill="#128173"/>
+<circle cx="664" cy="231.9655172413793" r="4" fill="#128173"/>
+<circle cx="717" cy="219.0689655172414" r="4" fill="#128173"/>
+<circle cx="770" cy="206.17241379310343" r="4" fill="#128173"/>
+<circle cx="823" cy="186.82758620689657" r="4" fill="#128173"/>
+<circle cx="876" cy="238.41379310344828" r="4" fill="#128173"/>
+<circle cx="929" cy="251.31034482758622" r="4" fill="#128173"/>
+<text x="742" y="338" font-family="sans-serif" font-size="13" fill="#128173" text-anchor="start">GRPO</text>
+<text x="558" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">1</text>
+<text x="611" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">2</text>
+<text x="664" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">3</text>
+<text x="717" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">4</text>
+<text x="770" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">5</text>
+<text x="823" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">6</text>
+<text x="876" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">7</text>
+<text x="929" y="310" font-family="sans-serif" font-size="12" fill="#25364b" text-anchor="middle">8</text>
+</svg>

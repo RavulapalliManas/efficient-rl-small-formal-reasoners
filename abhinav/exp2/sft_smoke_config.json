@@ -1,0 +1,16 @@
+{
+  "seed": 20261201,
+  "learning_rate": 0.00001,
+  "warmup_ratio": 0.0,
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum": 2,
+  "max_length": 2048,
+  "max_action_tokens": 256,
+  "gradient_checkpointing": true,
+  "logging_steps": 1,
+  "eval_steps": 2,
+  "eval_rows": 8,
+  "max_steps": 2,
+  "milestone_steps": [2]
+}

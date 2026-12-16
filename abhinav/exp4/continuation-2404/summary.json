@@ -1,0 +1,46 @@
+{
+  "duplicate_fact": {
+    "forced_move_pass1": 1,
+    "forced_move_pass4": 1,
+    "forced_move_successful_attempts": 2,
+    "student_choice_pass1": 0,
+    "student_choice_pass4": 1,
+    "student_choice_successful_attempts": 1,
+    "paired": 6,
+    "forced_only": 0,
+    "student_only": 0
+  },
+  "zero_witness": {
+    "forced_move_pass1": 0,
+    "forced_move_pass4": 0,
+    "forced_move_successful_attempts": 0,
+    "student_choice_pass1": 0,
+    "student_choice_pass4": 0,
+    "student_choice_successful_attempts": 0,
+    "paired": 3,
+    "forced_only": 0,
+    "student_only": 0
+  },
+  "other_witness": {
+    "forced_move_pass1": 0,
+    "forced_move_pass4": 1,
+    "forced_move_successful_attempts": 2,
+    "student_choice_pass1": 0,
+    "student_choice_pass4": 1,
+    "student_choice_successful_attempts": 3,
+    "paired": 3,
+    "forced_only": 0,
+    "student_only": 0
+  },
+  "endorsed": {
+    "forced_move_pass1": 7,
+    "forced_move_pass4": 10,
+    "forced_move_successful_attempts": 25,
+    "student_choice_pass1": 5,
+    "student_choice_pass4": 7,
+    "student_choice_successful_attempts": 16,
+    "paired": 36,
+    "forced_only": 3,
+    "student_only": 0
+  }
+}

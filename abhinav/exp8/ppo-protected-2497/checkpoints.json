@@ -1,0 +1,14 @@
+{
+  "sft": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp3/run-2313/student/final",
+    "sha256": "5021de177046f905043b89ab37df4cfb7118ad50ae57c25ba86cc82770065c98"
+  },
+  "ppo": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp8/ppo-full/round-08/projections.safetensors",
+    "sha256": "3e57188906aa58223f1260091952188ae0269d894ceaf688e0bee53e65a6bbd2"
+  },
+  "grpo": {
+    "path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/abhinav/exp8/full-rl-2443/grpo/round-08/projections.safetensors",
+    "sha256": "69e3ba2ba5992c15d6e000680d4dece2df7ff8748cf4a38df5ad2cdea614dc14"
+  }
+}

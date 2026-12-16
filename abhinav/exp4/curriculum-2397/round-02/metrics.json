@@ -1,0 +1,40 @@
+[
+  {
+    "round": 2,
+    "phase": "late_prefix",
+    "arm": "terminal",
+    "states": 32,
+    "attempts": 128,
+    "completed": 14,
+    "teacher_positive": 0,
+    "outcomes": {
+      "rejected": 267,
+      "format_error": 42,
+      "changed": 179,
+      "accepted": 14
+    },
+    "censored": {},
+    "informative_groups": 8,
+    "loss": -1.398820563146728,
+    "gradient_norm": 2.0302207469940186
+  },
+  {
+    "round": 2,
+    "phase": "late_prefix",
+    "arm": "teacher",
+    "states": 32,
+    "attempts": 128,
+    "completed": 15,
+    "teacher_positive": 59,
+    "outcomes": {
+      "rejected": 267,
+      "format_error": 37,
+      "changed": 183,
+      "accepted": 15
+    },
+    "censored": {},
+    "informative_groups": 23,
+    "loss": -1.5677472291863523,
+    "gradient_norm": 2.205578565597534
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "round": 8,
+  "states": 32,
+  "phase": "theorem_start",
+  "bonused_attempts": 76,
+  "copied_fact_blocked": 1,
+  "teacher_queries": 115,
+  "weighted_moves": 361,
+  "loss": -2.1292577696694934,
+  "gradient_norm": 4.557562351226807,
+  "outcomes": {
+    "completed": 15,
+    "format_error": 115,
+    "rejected": 478,
+    "changed": 343,
+    "accepted": 15,
+    "unchanged_or_repeated": 6,
+    "lean_timeout": 2
+  }
+}

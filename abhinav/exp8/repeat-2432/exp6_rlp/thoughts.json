@@ -1,0 +1,258 @@
+[
+  {
+    "problem_id": "c39744",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c25860",
+    "thought": "2 ^ (2 * n) ≥ 4 ^ n := by"
+  },
+  {
+    "problem_id": "c18166",
+    "thought": "2 ^ (p ^ (p + 1)) % 3 ≠ 0 := by"
+  },
+  {
+    "problem_id": "c9434",
+    "thought": "1 < m := by omega"
+  },
+  {
+    "problem_id": "c17201",
+    "thought": "2 ^ (p ^ 2) > p := by"
+  },
+  {
+    "problem_id": "c27946",
+    "thought": "1 < x ∨ 1 < x := by"
+  },
+  {
+    "problem_id": "c17822",
+    "thought": "1 ≤ n := by"
+  },
+  {
+    "problem_id": "c16385",
+    "thought": "2 : (2 : ℕ) ^ (2 ^ n) > 3 * n := by"
+  },
+  {
+    "problem_id": "c22372",
+    "thought": "1 ≤ 1 := by norm_num"
+  },
+  {
+    "problem_id": "c34368",
+    "thought": "intro n hn"
+  },
+  {
+    "problem_id": "c15311",
+    "thought": "1 < n := h₀"
+  },
+  {
+    "problem_id": "c22766",
+    "thought": "a ≤ 1 := by omega"
+  },
+  {
+    "problem_id": "c22101",
+    "thought": "simp [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]"
+  },
+  {
+    "problem_id": "c12010",
+    "thought": "0 ≤ 0 := by"
+  },
+  {
+    "problem_id": "c11548",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c31861",
+    "thought": "intro h₁"
+  },
+  {
+    "problem_id": "c33044",
+    "thought": "0"
+  },
+  {
+    "problem_id": "c832",
+    "thought": "have h₇ : a ^ 2 = 1 := h₂ a"
+  },
+  {
+    "problem_id": "c21397",
+    "thought": "1 ≤ n := by omega"
+  },
+  {
+    "problem_id": "c25046",
+    "thought": "1 ≤ p := Nat.Prime.one_lt (Fact.out (p := Nat.Prime p)) |>.le"
+  },
+  {
+    "problem_id": "c25925",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c30931",
+    "thought": "0 < 2 := by norm_num"
+  },
+  {
+    "problem_id": "c9200",
+    "thought": "6 ≤ (Nat.digits 10 k).length := by"
+  },
+  {
+    "problem_id": "c27386",
+    "thought": "2 ∣ z := by"
+  },
+  {
+    "problem_id": "c21770",
+    "thought": "1 ≤ 47 := by norm_num"
+  },
+  {
+    "problem_id": "c11422",
+    "thought": "0 < 0 := by"
+  },
+  {
+    "problem_id": "c24419",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c18730",
+    "thought": "4 ^ p ≥ 4 ^ 2 := by"
+  },
+  {
+    "problem_id": "c7898",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c2076",
+    "thought": "have h₅ : ∀ x : G, x ^ 2 = 1 := by"
+  },
+  {
+    "problem_id": "c60",
+    "thought": "1 ≤ n := by linarith"
+  },
+  {
+    "problem_id": "c19839",
+    "thought": "2 ^ (p + n - 1) ≥ 8 := by linarith"
+  },
+  {
+    "problem_id": "c1680",
+    "thought": "intro x"
+  },
+  {
+    "problem_id": "c15757",
+    "thought": "3 ^ n % 9 = 3 ^ n % 9 := rfl"
+  },
+  {
+    "problem_id": "c12707",
+    "thought": "2 / n.minFac < n^n := by"
+  },
+  {
+    "problem_id": "c29364",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c21140",
+    "thought": "have h3 : (a : ZMod p) ^ p = a := by"
+  },
+  {
+    "problem_id": "c11278",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c36897",
+    "thought": "2 ∣ Fintype.card G := hG"
+  },
+  {
+    "problem_id": "c36173",
+    "thought": "3"
+  },
+  {
+    "problem_id": "c2229",
+    "thought": "1 < 2 := by norm_num"
+  },
+  {
+    "problem_id": "c19765",
+    "thought": "rw [div_le_iff (by positivity)]"
+  },
+  {
+    "problem_id": "c14019",
+    "thought": "ring_nf at h₁ ⊢"
+  },
+  {
+    "problem_id": "c21338",
+    "thought": "1 < p := by"
+  },
+  {
+    "problem_id": "c23661",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c34289",
+    "thought": "intro n;"
+  },
+  {
+    "problem_id": "c250",
+    "thought": "2 < 24 := by decide"
+  },
+  {
+    "problem_id": "c19748",
+    "thought": "omega"
+  },
+  {
+    "problem_id": "c4765",
+    "thought": "7 ∣ a ^ 3 + (a + 1) ^ 3 + (a + 2) ^ 3 + (a + 3) ^ 3 + (a + 4) ^ 3 + (a + 5) ^ 3 + (a + 6)"
+  },
+  {
+    "problem_id": "c20171",
+    "thought": "exfalso"
+  },
+  {
+    "problem_id": "c16900",
+    "thought": "2 ^ (n - 1) ≡ (-1) ^ (n - 1) [ZMOD 3] := by"
+  },
+  {
+    "problem_id": "c14385",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c21294",
+    "thought": "1"
+  },
+  {
+    "problem_id": "c36786",
+    "thought": "rw [← h2]"
+  },
+  {
+    "problem_id": "c18314",
+    "thought": "intro h₁"
+  },
+  {
+    "problem_id": "c14938",
+    "thought": "norm_num"
+  },
+  {
+    "problem_id": "c16990",
+    "thought": "2 * (n + 1) * (2 * n + 1) = (n + 1) * 2 * (2 * n + 1) := by ring"
+  },
+  {
+    "problem_id": "c4223",
+    "thought": "2 ≤ a := by"
+  },
+  {
+    "problem_id": "c25495",
+    "thought": "exfalso"
+  },
+  {
+    "problem_id": "c1953",
+    "thought": "1 < 2 := by decide"
+  },
+  {
+    "problem_id": "c4632",
+    "thought": "1 ≤ a^(2*k) := by"
+  },
+  {
+    "problem_id": "c28820",
+    "thought": "2 * z = d := by tauto"
+  },
+  {
+    "problem_id": "c26307",
+    "thought": "have h2 : ∑ k in Finset.range p, k ≤ p * ∑ k in Finset.range p, k := by"
+  },
+  {
+    "problem_id": "c36480",
+    "thought": "(S.card < 2 * p) := by"
+  }
+]

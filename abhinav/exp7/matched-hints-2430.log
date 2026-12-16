@@ -1,0 +1,36 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.56it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.55it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.53it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.64it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.15it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.85it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"event": "teacher_hints", "generated": 8, "passed": 8}
+{"event": "teacher_hints", "generated": 16, "passed": 16}
+{"event": "teacher_hints", "generated": 24, "passed": 24}
+{"event": "teacher_hints", "generated": 32, "passed": 32}
+{"event": "teacher_hints", "generated": 40, "passed": 40}
+{"event": "teacher_hints", "generated": 48, "passed": 48}
+{"event": "teacher_hints", "generated": 56, "passed": 56}
+{"event": "teacher_hints", "generated": 64, "passed": 64}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{"event": "arm_progress", "arm": "relevant", "processed": 8, "states": 8, "attempts": 32, "accepted_openings": 18, "accepted_proof_attempts": 20, "proof_pass1": 5, "proof_pass4": 5}
+{"event": "arm_progress", "arm": "relevant", "processed": 16, "states": 16, "attempts": 64, "accepted_openings": 45, "accepted_proof_attempts": 42, "proof_pass1": 12, "proof_pass4": 12}
+{"event": "arm_progress", "arm": "relevant", "processed": 24, "states": 24, "attempts": 96, "accepted_openings": 68, "accepted_proof_attempts": 62, "proof_pass1": 18, "proof_pass4": 18}
+{"event": "arm_progress", "arm": "relevant", "processed": 32, "states": 32, "attempts": 128, "accepted_openings": 94, "accepted_proof_attempts": 89, "proof_pass1": 25, "proof_pass4": 25}
+{"event": "arm_progress", "arm": "relevant", "processed": 40, "states": 40, "attempts": 160, "accepted_openings": 115, "accepted_proof_attempts": 114, "proof_pass1": 30, "proof_pass4": 33}
+{"event": "arm_progress", "arm": "relevant", "processed": 48, "states": 48, "attempts": 192, "accepted_openings": 133, "accepted_proof_attempts": 131, "proof_pass1": 34, "proof_pass4": 38}
+{"event": "arm_progress", "arm": "relevant", "processed": 56, "states": 56, "attempts": 224, "accepted_openings": 153, "accepted_proof_attempts": 149, "proof_pass1": 37, "proof_pass4": 44}
+{"event": "arm_progress", "arm": "relevant", "processed": 64, "states": 64, "attempts": 256, "accepted_openings": 172, "accepted_proof_attempts": 169, "proof_pass1": 42, "proof_pass4": 49}
+{"event": "arm_progress", "arm": "neutral", "processed": 8, "states": 8, "attempts": 32, "accepted_openings": 21, "accepted_proof_attempts": 20, "proof_pass1": 5, "proof_pass4": 5}
+{"event": "arm_progress", "arm": "neutral", "processed": 16, "states": 16, "attempts": 64, "accepted_openings": 48, "accepted_proof_attempts": 45, "proof_pass1": 12, "proof_pass4": 12}
+{"event": "arm_progress", "arm": "neutral", "processed": 24, "states": 24, "attempts": 96, "accepted_openings": 71, "accepted_proof_attempts": 70, "proof_pass1": 18, "proof_pass4": 19}
+{"event": "arm_progress", "arm": "neutral", "processed": 32, "states": 32, "attempts": 128, "accepted_openings": 101, "accepted_proof_attempts": 98, "proof_pass1": 25, "proof_pass4": 26}
+{"event": "arm_progress", "arm": "neutral", "processed": 40, "states": 40, "attempts": 160, "accepted_openings": 124, "accepted_proof_attempts": 123, "proof_pass1": 30, "proof_pass4": 33}
+{"event": "arm_progress", "arm": "neutral", "processed": 48, "states": 48, "attempts": 192, "accepted_openings": 148, "accepted_proof_attempts": 140, "proof_pass1": 34, "proof_pass4": 38}
+{"event": "arm_progress", "arm": "neutral", "processed": 56, "states": 56, "attempts": 224, "accepted_openings": 170, "accepted_proof_attempts": 159, "proof_pass1": 38, "proof_pass4": 44}
+{"event": "arm_progress", "arm": "neutral", "processed": 64, "states": 64, "attempts": 256, "accepted_openings": 192, "accepted_proof_attempts": 177, "proof_pass1": 42, "proof_pass4": 49}
+{"event": "arm_progress", "arm": "shuffled", "processed": 8, "states": 8, "attempts": 32, "accepted_openings": 15, "accepted_proof_attempts": 20, "proof_pass1": 5, "proof_pass4": 6}
+{"event": "arm_progress", "arm": "shuffled", "processed": 16, "states": 16, "attempts": 64, "accepted_openings": 37, "accepted_proof_attempts": 42, "proof_pass1": 11, "proof_pass4": 13}
+{"event": "arm_progress", "arm": "shuffled", "processed": 24, "states": 24, "attempts": 96, "accepted_openings": 54, "accepted_proof_attempts": 64, "proof_pass1": 16, "proof_pass4": 19}
+{"event": "arm_progress", "arm": "shuffled", "processed": 32, "states": 32, "attempts": 128, "accepted_openings": 81, "accepted_proof_attempts": 91, "proof_pass1": 22, "proof_pass4": 27}
+{"event": "arm_progress", "arm": "shuffled", "processed": 40, "states": 40, "attempts": 160, "accepted_openings": 98, "accepted_proof_attempts": 115, "proof_pass1": 27, "proof_pass4": 34}
+{"event": "arm_progress", "arm": "shuffled", "processed": 48, "states": 48, "attempts": 192, "accepted_openings": 119, "accepted_proof_attempts": 130, "proof_pass1": 30, "proof_pass4": 38}
+{"event": "arm_progress", "arm": "shuffled", "processed": 56, "states": 56, "attempts": 224, "accepted_openings": 137, "accepted_proof_attempts": 147, "proof_pass1": 34, "proof_pass4": 44}
+{"event": "arm_progress", "arm": "shuffled", "processed": 64, "states": 64, "attempts": 256, "accepted_openings": 152, "accepted_proof_attempts": 165, "proof_pass1": 37, "proof_pass4": 49}
+{"event": "complete", "selected": 64, "paired": 64, "censored": {"relevant": {}, "neutral": {}, "shuffled": {}}, "paired_scores": {"relevant": {"states": 64, "attempts": 256, "accepted_openings": 172, "accepted_proof_attempts": 169, "proof_pass1": 42, "proof_pass4": 49}, "neutral": {"states": 64, "attempts": 256, "accepted_openings": 192, "accepted_proof_attempts": 177, "proof_pass1": 42, "proof_pass4": 49}, "shuffled": {"states": 64, "attempts": 256, "accepted_openings": 152, "accepted_proof_attempts": 165, "proof_pass1": 37, "proof_pass4": 49}}, "screened_scores": {"relevant": {"states": 64, "attempts": 256, "accepted_openings": 172, "accepted_proof_attempts": 169, "proof_pass1": 42, "proof_pass4": 49}, "neutral": {"states": 64, "attempts": 256, "accepted_openings": 192, "accepted_proof_attempts": 177, "proof_pass1": 42, "proof_pass4": 49}, "shuffled": {"states": 64, "attempts": 256, "accepted_openings": 152, "accepted_proof_attempts": 165, "proof_pass1": 37, "proof_pass4": 49}}}

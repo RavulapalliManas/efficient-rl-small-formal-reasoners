@@ -1,0 +1,163 @@
+{"setup_control": "r3519", "without_context": "error: unknown identifier 'ref'", "with_context": "initial goal and live tactic verified"}
+{"setup_control": "r2566", "without_context": "error: unknown identifier 'd'", "with_context": "initial goal and live tactic verified"}
+{"setup_control": "r2353", "without_context": "error: unknown identifier 'Icc'\nerror: unknown identifier 'Icc'", "with_context": "initial goal and live tactic verified"}
+Context control passed live Lean, fresh Lean replay, and the axiom check.
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+trained: problems 1–24, move 4/16
+trained: problems 1–24, move 8/16
+trained: problems 1–24, move 12/16
+trained: problems 1–24, move 16/16
+{"arm": "trained", "panel_processed": 24, "eligible": 24, "solved_so_far": 0}
+Lean timeout on r2865, slot 3, turn 2; restoring worker 3.
+trained: problems 25–48, move 4/16
+trained: problems 25–48, move 8/16
+trained: problems 25–48, move 12/16
+trained: problems 25–48, move 16/16
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 0}
+trained: problems 49–72, move 4/16
+Lean timeout on r6603, slot 3, turn 5; restoring worker 3.
+trained: problems 49–72, move 8/16
+trained: problems 49–72, move 12/16
+trained: problems 49–72, move 16/16
+{"arm": "trained", "panel_processed": 72, "eligible": 72, "solved_so_far": 0}
+Lean timeout on r1999, slot 4, turn 1; restoring worker 3.
+Lean timeout on r1999, slot 1, turn 2; restoring worker 3.
+Lean timeout on r1999, slot 2, turn 2; restoring worker 3.
+trained: problems 73–96, move 4/16
+trained: problems 73–96, move 8/16
+trained: problems 73–96, move 12/16
+trained: problems 73–96, move 16/16
+{"arm": "trained", "panel_processed": 96, "eligible": 96, "solved_so_far": 0}
+trained: problems 97–120, move 4/16
+trained: problems 97–120, move 8/16
+trained: problems 97–120, move 12/16
+trained: problems 97–120, move 16/16
+{"arm": "trained", "panel_processed": 120, "eligible": 120, "solved_so_far": 0}
+trained: problems 121–144, move 4/16
+trained: problems 121–144, move 8/16
+trained: problems 121–144, move 12/16
+trained: problems 121–144, move 16/16
+{"arm": "trained", "panel_processed": 144, "eligible": 144, "solved_so_far": 0}
+trained: problems 145–168, move 4/16
+trained: problems 145–168, move 8/16
+trained: problems 145–168, move 12/16
+trained: problems 145–168, move 16/16
+{"arm": "trained", "panel_processed": 168, "eligible": 168, "solved_so_far": 0}
+trained: problems 169–192, move 4/16
+trained: problems 169–192, move 8/16
+Lean timeout on r5093, slot 1, turn 12; restoring worker 1.
+trained: problems 169–192, move 12/16
+trained: problems 169–192, move 16/16
+{"arm": "trained", "panel_processed": 192, "eligible": 192, "solved_so_far": 0}
+trained: problems 193–216, move 4/16
+trained: problems 193–216, move 8/16
+trained: problems 193–216, move 12/16
+trained: problems 193–216, move 16/16
+{"arm": "trained", "panel_processed": 216, "eligible": 216, "solved_so_far": 0}
+Lean crash on r3082, slot 1, turn 1; restoring worker 3.
+Lean crash on r3082, slot 2, turn 1; restoring worker 3.
+Lean crash on r3082, slot 3, turn 1; restoring worker 3.
+Lean crash on r3082, slot 4, turn 1; restoring worker 3.
+Lean timeout on r5532, slot 2, turn 2; restoring worker 3.
+trained: problems 217–240, move 4/16
+Lean timeout on r7085, slot 3, turn 5; restoring worker 2.
+trained: problems 217–240, move 8/16
+trained: problems 217–240, move 12/16
+trained: problems 217–240, move 16/16
+{"arm": "trained", "panel_processed": 240, "eligible": 240, "solved_so_far": 0}
+trained: problems 241–264, move 4/16
+trained: problems 241–264, move 8/16
+trained: problems 241–264, move 12/16
+trained: problems 241–264, move 16/16
+{"arm": "trained", "panel_processed": 264, "eligible": 264, "solved_so_far": 0}
+Lean timeout on r1910, slot 1, turn 1; restoring worker 2.
+Lean timeout on r1910, slot 2, turn 1; restoring worker 2.
+Lean timeout on r1910, slot 3, turn 1; restoring worker 2.
+Lean timeout on r1910, slot 4, turn 1; restoring worker 2.
+trained: problems 265–288, move 4/16
+trained: problems 265–288, move 8/16
+trained: problems 265–288, move 12/16
+trained: problems 265–288, move 16/16
+{"arm": "trained", "panel_processed": 288, "eligible": 288, "solved_so_far": 0}
+Lean crash on r4542, slot 1, turn 1; restoring worker 3.
+Lean crash on r4542, slot 2, turn 1; restoring worker 3.
+Lean crash on r4542, slot 3, turn 1; restoring worker 3.
+Lean crash on r4542, slot 4, turn 1; restoring worker 3.
+trained: problems 289–312, move 4/16
+trained: problems 289–312, move 8/16
+trained: problems 289–312, move 12/16
+trained: problems 289–312, move 16/16
+{"arm": "trained", "panel_processed": 312, "eligible": 312, "solved_so_far": 1}
+Lean timeout on r2566, slot 1, turn 1; restoring worker 2.
+Lean timeout on r2566, slot 2, turn 2; restoring worker 2.
+trained: problems 313–336, move 4/16
+Lean timeout on r2566, slot 3, turn 6; restoring worker 2.
+trained: problems 313–336, move 8/16
+trained: problems 313–336, move 12/16
+trained: problems 313–336, move 16/16
+{"arm": "trained", "panel_processed": 336, "eligible": 336, "solved_so_far": 1}
+trained: problems 337–360, move 4/16
+trained: problems 337–360, move 8/16
+trained: problems 337–360, move 12/16
+trained: problems 337–360, move 16/16
+{"arm": "trained", "panel_processed": 360, "eligible": 360, "solved_so_far": 1}
+Lean timeout on r3817, slot 3, turn 1; restoring worker 3.
+trained: problems 361–384, move 4/16
+trained: problems 361–384, move 8/16
+Lean timeout on r3817, slot 1, turn 12; restoring worker 3.
+trained: problems 361–384, move 12/16
+trained: problems 361–384, move 16/16
+{"arm": "trained", "panel_processed": 384, "eligible": 384, "solved_so_far": 1}
+trained: problems 385–408, move 4/16
+trained: problems 385–408, move 8/16
+trained: problems 385–408, move 12/16
+trained: problems 385–408, move 16/16
+{"arm": "trained", "panel_processed": 408, "eligible": 408, "solved_so_far": 1}
+Lean timeout on r5717, slot 1, turn 1; restoring worker 2.
+Lean timeout on r5717, slot 4, turn 1; restoring worker 2.
+Lean crash on r5717, slot 2, turn 3; restoring worker 2.
+trained: problems 409–432, move 4/16
+Lean timeout on r5717, slot 3, turn 6; restoring worker 2.
+trained: problems 409–432, move 8/16
+trained: problems 409–432, move 12/16
+trained: problems 409–432, move 16/16
+{"arm": "trained", "panel_processed": 432, "eligible": 432, "solved_so_far": 1}
+trained: problems 433–456, move 4/16
+Lean timeout on r3140, slot 4, turn 5; restoring worker 1.
+trained: problems 433–456, move 8/16
+trained: problems 433–456, move 12/16
+trained: problems 433–456, move 16/16
+{"arm": "trained", "panel_processed": 456, "eligible": 456, "solved_so_far": 1}
+trained: problems 457–480, move 4/16
+trained: problems 457–480, move 8/16
+trained: problems 457–480, move 12/16
+trained: problems 457–480, move 16/16
+{"arm": "trained", "panel_processed": 480, "eligible": 480, "solved_so_far": 1}
+trained: problems 481–504, move 4/16
+trained: problems 481–504, move 8/16
+trained: problems 481–504, move 12/16
+trained: problems 481–504, move 16/16
+{"arm": "trained", "panel_processed": 504, "eligible": 504, "solved_so_far": 1}
+trained: problems 505–528, move 4/16
+trained: problems 505–528, move 8/16
+trained: problems 505–528, move 12/16
+trained: problems 505–528, move 16/16
+{"arm": "trained", "panel_processed": 528, "eligible": 528, "solved_so_far": 1}
+Lean timeout on r5170, slot 3, turn 1; restoring worker 3.
+trained: problems 529–552, move 4/16
+Lean timeout on r5170, slot 4, turn 7; restoring worker 3.
+trained: problems 529–552, move 8/16
+trained: problems 529–552, move 12/16
+trained: problems 529–552, move 16/16
+{"arm": "trained", "panel_processed": 552, "eligible": 551, "solved_so_far": 1}
+trained: problems 553–576, move 4/16
+trained: problems 553–576, move 8/16
+trained: problems 553–576, move 12/16
+trained: problems 553–576, move 16/16
+{"arm": "trained", "panel_processed": 576, "eligible": 575, "solved_so_far": 1}
+trained: problems 577–581, move 4/16
+trained: problems 577–581, move 8/16
+trained: problems 577–581, move 12/16
+trained: problems 577–581, move 16/16
+{"arm": "trained", "panel_processed": 581, "eligible": 580, "solved_so_far": 1}
+{"panel_size": 581, "model_path": "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/full-train/student/final", "scores": {"general": {"published": 263, "eligible": 262, "solved_at_1": ["r6788"], "solved_at_4": ["r6788"], "pass_at_1": 0.003816793893129771, "pass_at_4": 0.003816793893129771}, "number_theory": {"published": 373, "eligible": 373, "solved_at_1": [], "solved_at_4": [], "pass_at_1": 0.0, "pass_at_4": 0.0}, "unique_union": {"published": 581, "eligible": 580, "solved_at_1": ["r6788"], "solved_at_4": ["r6788"], "pass_at_1": 0.0017241379310344827, "pass_at_4": 0.0017241379310344827}}, "root_rejections": [{"problem_id": "r4967", "error": "warning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'\nwarning: declaration uses 'sorry'"}], "action_outcomes": {"rejected": 18262, "changed": 5853, "format_error": 3678, "no_progress": 77, "timeout": 23, "cycle": 6, "crash": 9, "accepted": 1}, "seconds": 6721.886232720688, "verifier": "live Lean proof states and fresh whole-proof replay with an axiom audit", "scores_with_original": {"general": {"published": 1000, "eligible": 977, "solved_at_1": ["r1018", "r1135", "r193", "r2202", "r226", "r267", "r365", "r377", "r424", "r4362", "r4491", "r5819", "r6788", "r838", "r973"], "solved_at_4": ["r1018", "r1037", "r1078", "r1135", "r1155", "r1441", "r193", "r2202", "r226", "r2485", "r267", "r2752", "r365", "r377", "r424", "r4362", "r4491", "r4564", "r5819", "r6105", "r6788", "r838", "r842", "r853", "r973"], "pass_at_1": 0.015353121801432957, "pass_at_4": 0.0255885363357216}, "number_theory": {"published": 1557, "eligible": 1548, "solved_at_1": ["r1009", "r1012", "r1016", "r1018", "r1019", "r1020", "r1027", "r1029", "r1040", "r1060", "r1063", "r1068", "r1090", "r1097", "r1104", "r123", "r127", "r20", "r267", "r271", "r292", "r365", "r394", "r424", "r4362", "r465", "r5643", "r6109", "r6578", "r814", "r834", "r838", "r841", "r862", "r868", "r878", "r883", "r888", "r892", "r914", "r925", "r941", "r943", "r945", "r972", "r973", "r975", "r980", "r984", "r991", "r996", "r998"], "solved_at_4": ["r1002", "r1004", "r1006", "r1009", "r1010", "r1012", "r1013", "r1015", "r1016", "r1018", "r1019", "r1020", "r1027", "r1029", "r1030", "r1037", "r1039", "r1040", "r1043", "r1060", "r1063", "r1066", "r1068", "r1070", "r1076", "r1078", "r1081", "r1090", "r1091", "r1097", "r1104", "r1106", "r1228", "r123", "r127", "r1899", "r1953", "r20", "r2470", "r267", "r271", "r292", "r3542", "r365", "r38", "r394", "r424", "r4362", "r447", "r465", "r5643", "r6109", "r6143", "r6578", "r6595", "r812", "r814", "r820", "r834", "r838", "r841", "r842", "r853", "r854", "r858", "r862", "r868", "r871", "r878", "r882", "r883", "r888", "r892", "r897", "r901", "r914", "r925", "r935", "r941", "r943", "r945", "r968", "r972", "r973", "r975", "r979", "r980", "r982", "r984", "r988", "r989", "r991", "r994", "r996", "r998"], "pass_at_1": 0.03359173126614987, "pass_at_4": 0.06136950904392765}, "unique_union": {"published": 2316, "eligible": 2286, "solved_at_1": ["r1009", "r1012", "r1016", "r1018", "r1019", "r1020", "r1027", "r1029", "r1040", "r1060", "r1063", "r1068", "r1090", "r1097", "r1104", "r1135", "r123", "r127", "r193", "r20", "r2202", "r226", "r267", "r271", "r292", "r365", "r377", "r394", "r424", "r4362", "r4491", "r465", "r5643", "r5819", "r6109", "r6578", "r6788", "r814", "r834", "r838", "r841", "r862", "r868", "r878", "r883", "r888", "r892", "r914", "r925", "r941", "r943", "r945", "r972", "r973", "r975", "r980", "r984", "r991", "r996", "r998"], "solved_at_4": ["r1002", "r1004", "r1006", "r1009", "r1010", "r1012", "r1013", "r1015", "r1016", "r1018", "r1019", "r1020", "r1027", "r1029", "r1030", "r1037", "r1039", "r1040", "r1043", "r1060", "r1063", "r1066", "r1068", "r1070", "r1076", "r1078", "r1081", "r1090", "r1091", "r1097", "r1104", "r1106", "r1135", "r1155", "r1228", "r123", "r127", "r1441", "r1899", "r193", "r1953", "r20", "r2202", "r226", "r2470", "r2485", "r267", "r271", "r2752", "r292", "r3542", "r365", "r377", "r38", "r394", "r424", "r4362", "r447", "r4491", "r4564", "r465", "r5643", "r5819", "r6105", "r6109", "r6143", "r6578", "r6595", "r6788", "r812", "r814", "r820", "r834", "r838", "r841", "r842", "r853", "r854", "r858", "r862", "r868", "r871", "r878", "r882", "r883", "r888", "r892", "r897", "r901", "r914", "r925", "r935", "r941", "r943", "r945", "r968", "r972", "r973", "r975", "r979", "r980", "r982", "r984", "r988", "r989", "r991", "r994", "r996", "r998"], "pass_at_1": 0.026246719160104987, "pass_at_4": 0.047681539807524057}}, "not_retried": {"r1177": "source context contains sorry", "r1401": "source contexts disagree or exact statement unavailable", "r1477": "source context contains sorry", "r3634": "source contexts disagree or exact statement unavailable", "r3839": "source contexts disagree or exact statement unavailable", "r6579": "source context contains axiom", "r6596": "source context contains axiom", "r6597": "source context contains axiom", "r6598": "source context contains axiom", "r6599": "source context contains axiom", "r6623": "source context contains axiom", "r6646": "source context contains axiom", "r6669": "source context contains axiom", "r6748": "source context contains axiom", "r6763": "source context contains axiom", "r6777": "source context contains axiom", "r6778": "source context contains axiom", "r6789": "source context contains axiom", "r6790": "source context contains axiom", "r6791": "source context contains axiom", "r6808": "source context contains axiom", "r6839": "source context contains axiom", "r6850": "source context contains axiom", "r6866": "source context contains axiom", "r6868": "source context contains axiom", "r6872": "source context contains axiom", "r6874": "source context contains axiom", "r6876": "source context contains axiom", "r6877": "source context contains axiom"}}

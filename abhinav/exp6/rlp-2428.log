@@ -1,0 +1,10 @@
+{"event": "thoughts", "processed": 8}
+{"event": "thoughts", "processed": 16}
+{"event": "thoughts", "processed": 24}
+{"event": "thoughts", "processed": 32}
+{"event": "thoughts", "processed": 40}
+{"event": "thoughts", "processed": 48}
+{"event": "thoughts", "processed": 56}
+{"event": "thoughts", "processed": 64}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[2026-12-04T15:24:42.441] error: *** JOB 2428 ON ashoka CANCELLED AT 2026-12-04T15:24:42 DUE to SIGNAL Terminated ***

@@ -1,0 +1,37 @@
+{"arm": "base", "panel_processed": 96, "eligible": 96, "solved_so_far": 0}
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+trained: problems 1–24, move 4/16
+trained: problems 1–24, move 8/16
+trained: problems 1–24, move 12/16
+trained: problems 1–24, move 16/16
+{"arm": "trained", "panel_processed": 24, "eligible": 24, "solved_so_far": 0}
+trained: problems 25–48, move 4/16
+trained: problems 25–48, move 8/16
+trained: problems 25–48, move 12/16
+trained: problems 25–48, move 16/16
+{"arm": "trained", "panel_processed": 48, "eligible": 48, "solved_so_far": 4}
+Traceback (most recent call last):
+  File "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/evaluate_dev.py", line 356, in <module>
+    main()
+  File "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/evaluate_dev.py", line 318, in main
+    trials, failures = run_block(model, arm, block, index // BLOCK)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/evaluate_dev.py", line 268, in run_block
+    list(pool.map(apply_moves, by_worker))
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/raid/home/abhinav_hari/projects/lean-prover-b200.yRKngM/evaluate_dev.py", line 260, in apply_moves
+    raise RuntimeError(f"Interrupted live REPL on {track['problem_id']}: {status}")
+RuntimeError: Interrupted live REPL on c20816: timeout
